@@ -1,0 +1,133 @@
+/* La barre noire qui reste en haut une fois le mur passé (R11, choix
+   d'Eliott du 01.12.2026) : posée juste sous le mur, elle colle au haut de
+   l'écran quand on descend. Le nom du club prend la teinte principale du
+   mur et la suit ; la date et les rubriques sont en blanc cassé, les
+   boutons gris, en lettres à points. */
+
+.barre {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: var(--e1);
+  height: var(--hauteur-barre);
+  padding-inline: var(--marge-barre);
+  background: var(--nuit);
+  color: var(--blanc-doux);
+  transition: --teinte var(--duree-couleur) ease;
+}
+
+.barre__nom {
+  flex: none;
+  color: var(--fond);
+  font-size: var(--taille-jour);
+  line-height: 1;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.barre__date {
+  font-size: var(--taille-jour);
+  line-height: 1;
+}
+
+.barre__lieu {
+  font-size: var(--taille-petit);
+  font-weight: var(--graisse-appui);
+  white-space: nowrap;
+}
+
+/* Sur un petit écran : le nom, Réserver et Menu, rien d'autre. */
+.barre__quand,
+.barre__lieu,
+.barre__liens {
+  display: none;
+}
+
+.barre__nav {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-left: auto;
+}
+
+.barre__bouton {
+  display: inline-flex;
+  gap: 0.45em;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding-inline: 0.4em;
+  border: 0;
+  background: var(--blanc-doux);
+  color: var(--nuit);
+  font-size: var(--taille-bouton);
+  line-height: 1;
+  text-decoration: none;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background-color var(--duree-survol) ease,
+    transform var(--duree-pression) var(--ease-out);
+}
+
+.barre__icone {
+  width: 1.25em;
+  fill: currentColor;
+}
+
+.barre__menu-mot {
+  font-size: var(--taille-petit);
+}
+
+.barre a:focus-visible,
+.barre__bouton:focus-visible {
+  outline: var(--filet) solid var(--fond);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .barre__bouton:hover {
+    background: var(--fond);
+  }
+
+  .barre__nom:hover,
+  .barre__liens a:hover {
+    text-decoration-line: underline;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .barre__bouton:active {
+    transform: scale(0.97);
+  }
+}
+
+@media (min-width: 36rem) {
+  .barre__quand {
+    display: block;
+  }
+}
+
+@media (min-width: 64rem) {
+  .barre__lieu {
+    display: block;
+  }
+}
+
+/* Grand écran : les rubriques sont aussi dans la barre, toujours visibles. */
+@media (min-width: 80rem) {
+  .barre__liens {
+    display: flex;
+    gap: var(--e1);
+    margin-right: var(--e1);
+    font-size: var(--taille-bouton);
+    text-transform: uppercase;
+  }
+
+  .barre__liens a {
+    text-decoration: none;
+  }
+}

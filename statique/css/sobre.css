@@ -1,0 +1,205 @@
+/* Sous le mur, la page parle bas (R15, R16, choix d'Eliott du 04.12.2026) :
+   fond noir, une seule taille de texte, les noms en points (Doto), le reste
+   en Anybody. Chaque rubrique a son intitulé dans la colonne de gauche et
+   ses lignes à filets à droite. Une ligne s'allume dans une couleur de fête
+   du mur au survol, et s'ouvre sur place sur sa fiche. */
+
+.sobre {
+  /* Une rubrique atteinte par un lien s'arrête sous la barre, pas dessous. */
+  scroll-margin-top: var(--hauteur-barre);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: 0.6em;
+  padding: calc(var(--ligne) * 2.5) var(--marge) 0;
+  font-size: var(--taille-unique);
+  line-height: 1.35;
+}
+
+@media (min-width: 64rem) {
+  .sobre {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--ligne);
+  }
+
+  .sobre__intitule {
+    grid-column: 1 / span 3;
+    grid-row: 1 / span 2;
+  }
+
+  .sobre > :not(.sobre__intitule) {
+    grid-column: 4 / -1;
+  }
+}
+
+.sobre__intitule {
+  color: var(--gris-sobre);
+  font: inherit;
+}
+
+.sobre__note {
+  color: var(--gris-sobre);
+}
+
+.sobre__liste {
+  border-bottom: 1px solid var(--filet-sobre);
+}
+
+.ligne {
+  border-top: 1px solid var(--filet-sobre);
+}
+
+/* La tête d'une ligne : le nom, deux colonnes d'infos et le signe ; sur
+   téléphone, le nom et le signe, puis les deux infos dessous. */
+.ligne__tete {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "nom signe"
+    "c1 c2";
+  column-gap: 1em;
+  padding: 0.45em 0.4em;
+  color: inherit;
+  text-decoration: none;
+  list-style: none;
+}
+
+.ligne__tete::-webkit-details-marker {
+  display: none;
+}
+
+@media (min-width: 48rem) {
+  .ligne__tete {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 4fr) minmax(0, 2fr) 1.5em;
+    grid-template-areas: "nom c1 c2 signe";
+  }
+}
+
+.ligne__nom {
+  grid-area: nom;
+}
+
+.ligne__c--1 {
+  grid-area: c1;
+}
+
+.ligne__c--2 {
+  grid-area: c2;
+  text-align: end;
+}
+
+.ligne__signe {
+  grid-area: signe;
+  text-align: end;
+}
+
+summary.ligne__tete .ligne__signe::before {
+  content: "+";
+}
+
+details[open] > summary .ligne__signe::before {
+  content: "\2212";
+}
+
+/* Une ligne qui mène ailleurs (appeler, écrire, suivre). */
+.ligne--lien .ligne__signe::before {
+  content: ">";
+}
+
+/* La ligne s'allume dans sa couleur : au survol, au focus, et tant qu'elle est ouverte. */
+.ligne > details[open],
+.ligne:not(.ligne--fixe) .ligne__tete:focus-visible {
+  background: var(--fond);
+  color: var(--nuit);
+}
+
+.ligne:has(> details[open]),
+.ligne:has(> details[open]) + .ligne {
+  border-top-color: transparent;
+}
+
+.ligne__tete:focus-visible {
+  outline: var(--filet) solid var(--blanc);
+  outline-offset: -1px;
+}
+
+summary.ligne__tete,
+a.ligne__tete {
+  cursor: pointer;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  summary.ligne__tete,
+  a.ligne__tete {
+    transition: background-color var(--duree-survol) ease, color var(--duree-survol) ease;
+  }
+
+  summary.ligne__tete:hover,
+  a.ligne__tete:hover {
+    background: var(--fond);
+    color: var(--nuit);
+  }
+}
+
+/* La fiche : les infos en colonnes sous de petits intitulés, puis la description et l'image. */
+.ligne__fiche {
+  display: grid;
+  gap: 0.9em;
+  padding: 0.3em 0.4em 1.4em;
+}
+
+.fiche__champs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: 0.8em 1.5em;
+}
+
+.fiche__intitule {
+  color: var(--encre-fiche);
+}
+
+.fiche__description {
+  max-width: var(--mesure);
+}
+
+.fiche__mention::before {
+  content: "(";
+}
+
+.fiche__mention::after {
+  content: ")";
+}
+
+.ligne__fiche a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+.ligne__fiche a:focus-visible {
+  outline-color: var(--nuit);
+}
+
+.fiche__image img {
+  width: min(100%, 40rem);
+}
+
+/* Le pied de page, à la même taille que tout le reste. */
+.sobre--pied {
+  row-gap: 0.9em;
+  padding-bottom: calc(var(--ligne) * 3);
+}
+
+.pied__liens {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3em 1.5em;
+}
+
+.pied__liens a {
+  display: inline-block;
+  padding-block: 0.3em;
+}
+
+.pied__adresse {
+  color: var(--gris-sobre);
+}

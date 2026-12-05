@@ -1,0 +1,30 @@
+{
+  "name": "noname-studio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Interface d'administration du No Name : soirées, rendez-vous réguliers, archives et réglages du club.",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "sanity dev",
+    "build": "sanity build",
+    "deploy": "sanity deploy",
+    "verifier:types": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@sanity/icons": "5.4.0",
+    "@sanity/locale-fr-fr": "1.2.37",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "sanity": "6.25.0",
+    "styled-components": "6.7.0"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.11",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "typescript": "7.0.2"
+  }
+}

@@ -1,0 +1,28 @@
+[
+  {
+    "id": "salsa",
+    "nom": "Salsa Night",
+    "frequence": { "type": "mensuelle", "rang": 2, "jour": 4 },
+    "ouverture": "20:30",
+    "fermeture": "00:00",
+    "description": "Cours de salsa cubaine de 20h30 à 21h30, puis Salsa Night jusqu’à minuit.",
+    "aConfirmer": true
+  },
+  {
+    "id": "26-minutes",
+    "nom": "26 Minutes",
+    "frequence": { "type": "hebdomadaire", "jour": 5 },
+    "ouverture": "19:00",
+    "description": "Enregistrement live. Portes à 19h, enregistrement à 20h.",
+    "aConfirmer": true
+  },
+  {
+    "id": "comedy-club",
+    "nom": "The International Comedy Club",
+    "frequence": { "type": "mensuelle", "rang": "dernier", "jour": 5 },
+    "ouverture": "20:00",
+    "lien": "http://internationalcomedy.club/",
+    "description": "Spectacles vers 20h.",
+    "aConfirmer": true
+  }
+]

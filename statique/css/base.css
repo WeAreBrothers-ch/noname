@@ -1,0 +1,181 @@
+/* No Name : remise à zéro, texte courant, liens, focus, utilitaires. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scrollbar-color: var(--blanc-doux) var(--nuit);
+  background: var(--nuit);
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  background: var(--nuit);
+  color: var(--blanc);
+  font-family: var(--police);
+  font-size: var(--taille-texte);
+  font-weight: var(--graisse-texte);
+  font-stretch: var(--chasse-normale);
+  line-height: 1.5;
+  font-kerning: normal;
+  font-optical-sizing: auto;
+  -webkit-tap-highlight-color: transparent;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+dl,
+dd,
+figure,
+address {
+  margin: 0;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-weight: var(--graisse-titre);
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+  hyphens: auto;
+}
+
+/* Les titres d'affichage et les boutons ne se coupent jamais en fin de ligne. */
+h1,
+h2,
+h3,
+h4,
+.lien-action {
+  hyphens: manual;
+}
+
+address {
+  font-style: normal;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+/* L'attribut hidden l'emporte toujours sur un display posé par une classe. */
+[hidden] {
+  display: none !important;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+/* Liens : soulignés, le trait s'épaissit au survol (aucun déplacement). */
+a {
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.2em;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  a:hover {
+    text-decoration-thickness: 0.18em;
+  }
+}
+
+:focus-visible {
+  outline: var(--filet) solid currentColor;
+  outline-offset: 0.2em;
+}
+
+::selection {
+  background: var(--blanc);
+  color: var(--nuit);
+}
+
+.ligne > details[open] ::selection,
+.introuvable ::selection {
+  background: var(--nuit);
+  color: var(--fond);
+}
+
+/* Lien d'évitement : visible dès qu'il reçoit le focus clavier. */
+.evitement {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  padding: var(--e-demi) var(--marge);
+  background: var(--blanc);
+  color: var(--nuit);
+  font-weight: var(--graisse-appui);
+  transform: translateY(-120%);
+}
+
+.evitement:focus-visible {
+  transform: none;
+  outline-offset: -0.4em;
+}
+
+.visuellement-cache {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Lien d'action : un bloc d'encre, comme les bandeaux noirs de l'affiche
+   Pretty Vacant (D3). Pressé, il s'enfonce à peine. */
+.lien-action {
+  display: inline-block;
+  min-height: 2.75rem;
+  padding: 0.55em 0.9em;
+  background: var(--nuit);
+  color: var(--fond, var(--blanc));
+  font-weight: var(--graisse-appui);
+  font-stretch: 110%;
+  text-decoration: none;
+  transition:
+    background-color var(--duree-survol) ease,
+    color var(--duree-survol) ease,
+    transform var(--duree-pression) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .lien-action:hover {
+    background: transparent;
+    color: var(--nuit);
+    box-shadow: inset 0 0 0 var(--filet) var(--nuit);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lien-action:active {
+    transform: scale(0.97);
+  }
+}

@@ -1,0 +1,26 @@
+# Reconstruit le site chaque matin, après la fermeture du club (5h) : le mur
+# passe alors à la nuit suivante, même si personne n'a rien modifié dans Sanity.
+# 4h15 UTC = 5h15 en hiver, 6h15 en été à Lausanne.
+name: Reconstruction quotidienne
+
+on:
+  schedule:
+    - cron: "15 4 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  reconstruire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Demander un nouveau déploiement à Vercel
+        env:
+          CROCHET_VERCEL: ${{ secrets.VERCEL_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$CROCHET_VERCEL" ]; then
+            echo "::error::Le secret VERCEL_DEPLOY_HOOK manque dans les réglages du dépôt GitHub."
+            exit 1
+          fi
+          curl --fail --silent --show-error --max-time 30 -X POST "$CROCHET_VERCEL"

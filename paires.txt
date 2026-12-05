@@ -1,0 +1,30 @@
+# texte | fond | rôle
+# Mur, pied de page et mentions, sur le noir des alvéoles
+--blanc | --nuit | courant
+--blanc-doux | --nuit | courant
+# Boutons gris de la barre du haut (R11), lettres à points de 22 px au moins
+--nuit | --blanc-doux | contenu
+# Lien d'évitement (focus clavier)
+--nuit | --blanc | courant
+# Rubriques : texte noir sur chacune des dix teintes du cycle du mur (courant),
+# et la teinte sur le noir des liens d'action, libellés courts en graisse 650 (contenu)
+--nuit | oklch(0.822 0.16 152.6) | courant
+oklch(0.822 0.16 152.6) | --nuit | contenu
+--nuit | oklch(0.825 0.13 204.6) | courant
+oklch(0.825 0.13 204.6) | --nuit | contenu
+--nuit | oklch(0.837 0.09 237.5) | courant
+oklch(0.837 0.09 237.5) | --nuit | contenu
+--nuit | oklch(0.842 0.075 266.5) | courant
+oklch(0.842 0.075 266.5) | --nuit | contenu
+--nuit | oklch(0.852 0.109 317.4) | courant
+oklch(0.852 0.109 317.4) | --nuit | contenu
+--nuit | oklch(0.852 0.089 354.1) | courant
+oklch(0.852 0.089 354.1) | --nuit | contenu
+--nuit | oklch(0.847 0.081 22.7) | courant
+oklch(0.847 0.081 22.7) | --nuit | contenu
+--nuit | oklch(0.85 0.081 36.3) | courant
+oklch(0.85 0.081 36.3) | --nuit | contenu
+--nuit | oklch(0.847 0.1 59.9) | courant
+oklch(0.847 0.1 59.9) | --nuit | contenu
+--nuit | oklch(0.84 0.156 94) | courant
+oklch(0.84 0.156 94) | --nuit | contenu

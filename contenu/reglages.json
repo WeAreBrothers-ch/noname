@@ -1,0 +1,17 @@
+{
+  "adresse": { "rue": "Chauderon 18", "npa": "1003", "ville": "Lausanne" },
+  "telephones": [
+    { "numero": "021 311 95 30" },
+    { "numero": "079 798 68 68", "libelle": "le soir" },
+    { "numero": "077 410 19 91", "libelle": "réservations" }
+  ],
+  "telephoneReservation": "077 410 19 91",
+  "email": "contact@chauderon18.ch",
+  "instagram": "chauderon18",
+  "horaires": [
+    { "jour": 4, "ouverture": "22:00", "fermeture": "04:00" },
+    { "jour": 5, "ouverture": "22:00", "fermeture": "05:00" },
+    { "jour": 6, "ouverture": "22:00", "fermeture": "05:00" }
+  ],
+  "horairesAConfirmer": true
+}
