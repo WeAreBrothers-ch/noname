@@ -4,7 +4,7 @@
    pendant que les autres baissent, et la très faible vague qui traverse le
    mur hors des mots. Sans mouvement, tout est fixe et immédiat. */
 
-import { allumage } from "./spectacle.ts";
+import { allumage } from "./allumage.ts";
 import { TEINTES } from "./teintes.ts";
 import type { Sortie } from "./types.ts";
 import type { Lettre } from "./coulisse-grille.ts";

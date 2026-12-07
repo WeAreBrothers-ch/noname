@@ -8,20 +8,23 @@ changent avec lui quand on le touche. Tout le raisonnement est dans `DIRECTION-A
 
 ## Ce que fait le site, sans que personne n'y touche
 
-- **À l'arrivée, le mur danse** : pendant quatre secondes, des silhouettes de danseurs en boules
-  occupent tout le mur, puis il écrit le menu, NO NAME et la prochaine nuit. Une seule fois par
-  visite ; un toucher ou une touche la coupe. Pour la rejouer (la montrer au club, par exemple),
-  ajouter `?intro` à l'adresse : `https://chauderon18.ch/?intro`.
-- **Le mur écrit la prochaine nuit d'ouverture** : une soirée annoncée, sinon le prochain soir
-  d'ouverture habituel. Le lendemain matin, il passe tout seul à la suivante.
+- **À l'arrivée, le mur s'allume** : ses boules de verre s'allument en vague depuis le centre,
+  puis il enchaîne six tableaux de lumière en rythme (bandes, anneaux, chenillard, damier,
+  paillettes, projecteurs), à 120 battements par minute. Toucher le mur le repeint : un anneau
+  part du doigt et décale toutes ses couleurs. Avec « réduire les animations » (réglage du
+  téléphone ou de l'ordinateur), il reste allumé d'une seule couleur.
+- **Un cœur bat au milieu du mur tant que la musique attend**, et explose quand elle part :
+  voir « La musique », plus bas. Ensuite, la musique joue sur tout le site et le mur danse dessus.
+- **La barre noire reste en haut de l'écran** dès qu'on a passé le mur : le nom du club dans la
+  couleur du mur (il la suit), la date de la prochaine nuit d'ouverture, les rubriques, les
+  boutons Son, Réserver et Menu. Le menu pousse la page de côté et écrit les rubriques en
+  boules dans le mur.
+- **La prochaine nuit se met à jour seule** : une soirée annoncée, sinon le prochain soir
+  d'ouverture habituel. Le lendemain matin, la barre passe toute seule à la suivante.
 - **Une soirée passée disparaît du programme** dès l'heure de fermeture. Si elle avait une
   affiche, elle rejoint les archives.
-- **La couleur du site change d'une soirée à l'autre**, dans l'ordre des couleurs du vrai mur.
-  Sous le mur, chaque case du damier prend une autre couleur du mur que sa voisine. Quand un
-  visiteur touche le mur, la couleur suivante y tombe en pluie, de haut en bas ; chaque case
-  avance alors d'une couleur.
-- **Une barre noire reste en haut de l'écran** dès qu'on a passé le mur : le nom du club, la
-  date de la prochaine nuit (la même que sur le mur), les rubriques et le bouton Réserver.
+- **Chaque ligne du programme a sa couleur**, prise dans celles du mur : elle s'allume dans
+  cette couleur au survol et s'ouvre sur place au clic.
 - **La typographie se corrige seule** : guillemets « », apostrophes ’, espaces avant : ; ! ?.
   Le club tape ses textes normalement.
 
@@ -84,13 +87,56 @@ npm run deploy       # met l'interface en ligne sur noname-chauderon18.sanity.st
 Après le premier `deploy`, ajouter l'`appId` affiché dans `studio/sanity.cli.ts`
 (section `deployment`).
 
+### La musique
+
+Le site joue « Everybody Dance (12" Mix) » de Chic (demande d'Eliott du 07.12.2026).
+- Elle part au premier clic ou toucher sur la page : les navigateurs refusent le son avant un
+  geste du visiteur. Pas à la première touche du clavier : quelqu'un qui navigue avec un
+  lecteur d'écran l'entendrait parler sous la musique ; il la lance avec le bouton Son.
+- En attendant ce geste, un cœur rose bat au milieu du mur sombre (demande d'Eliott du
+  07.12.2026). Au clic, il se gonfle ; quand le son part, d'un coup, il explose : il blanchit,
+  une onde rose semée d'étincelles court jusqu'aux bords, puis le mur repart sur un temps de
+  la musique. Sans geste possible (musique coupée lors d'une visite précédente, économiseur
+  de données), pas de cœur. Avec « réduire les animations », il reste immobile et disparaît
+  d'un coup.
+- Elle continue pendant qu'on navigue, et reprend où elle en était si on recharge la page.
+- Le bouton Son de la barre la coupe et la remet. Coupée, elle le reste, même en revenant plus
+  tard. Avec l'économiseur de données du téléphone, elle attend le bouton.
+
+Pendant qu'elle joue, le mur suit ses temps. Il reste presque noir et des boules s'allument d'un
+coup sur chaque temps : plus fort quand la grosse caisse tape, en blanc sur les claps, plus
+nombreuses dans les passages pleins. Six tableaux se partagent les phrases de seize temps
+(étincelles, ondes, balayage dans les passages calmes ; coups de mesure, grappes, colonnes dans
+les passages pleins). À la fin de chaque phrase, le mur retient son souffle un temps, puis
+s'allume tout entier. Rien ne s'allume entre deux temps : jamais plus de trois éclats par
+seconde sur une zone du mur (WCAG 2.3.1), vérifié par `tests/lumieres-eclats.test.ts` et sur
+le morceau entier.
+
+Préparer un morceau (il faut ffmpeg : `brew install ffmpeg`) :
+
+```bash
+npm run musique -- "/chemin/vers/le morceau.mp3"
+```
+
+L'outil écrit `musique/piste.m4a` (le son, compressé pour le web, sans le silence du début :
+il part avec l'explosion du cœur) et `musique/piste.json` (ses temps, ses phrases, son énergie,
+sa grosse caisse et ses claps). Il refuse un morceau sans
+battement assez marqué. Sans dossier `musique/`, le site se construit sans musique ni bouton Son.
+
+**Droits d'auteur** : le dossier `musique/` n'est pas dans Git. Un morceau du commerce ne se met
+pas en ligne sans les droits : une licence SUISA pour l'œuvre, et l'accord de la maison de
+disques pour l'enregistrement. Tant qu'ils ne sont pas obtenus, la musique reste sur l'aperçu
+local.
+
 ### Où est quoi
 
 | Dossier | Contenu |
 |---|---|
 | `src/commun/` | Ce qui sert à la construction et au navigateur : dates à l'heure de Lausanne, calendrier des nuits, police et dessin du mur, couleurs, typographie |
 | `src/construction/` | La construction : lecture du contenu (Sanity ou `contenu/`), validation, gabarits HTML, aperçu local |
-| `src/navigateur/` | Le JavaScript de la page : l'intro des danseurs (`intro/` : décision avant affichage, mannequin, poses, montage, trame, toile), couleur du mur et sa pluie (`pluie/` : calcul, profil, boules, toile), boules et mesure du mur partagées par les deux toiles, cadence des changements de couleur, retrait des soirées passées, menu de la barre du haut |
+| `src/navigateur/` | Le JavaScript de la page : le mur de lumières (`lumieres/` : allumage, cœur qui attend la musique, tableaux sans musique et sur la musique, anneaux, menu écrit dans le mur), la musique (`musique/` : lecteur, bouton Son, horloge, cadence que le mur suit), retrait des soirées passées, menu de la barre du haut |
+| `src/outils/` | La préparation de la musique (`npm run musique`) : conversion pour le web avec ffmpeg, analyse du rythme (`rythme/`) |
+| `musique/` | Le morceau préparé et son rythme, hors Git (voir « La musique ») |
 | `statique/` | CSS (un fichier par partie, jetons dans `jetons.css`), polices Anybody et Doto et leurs licences, icônes, image de partage |
 | `contenu/` | Le contenu de départ, repris de l'ancien site |
 | `studio/` | L'interface d'administration Sanity |
@@ -118,5 +164,5 @@ node ~/.claude/skills/anti-slop/scripts/scan.mjs .
 
 `paires.txt` liste chaque couple couleur du texte / couleur du fond utilisé sur le site.
 `.anti-slop-exceptions` justifie le mur de boules (choix écrit d'Eliott du 29.11.2026), la
-police Doto, la pluie du mur, les couleurs côte à côte du damier (demande du 01.12.2026) et
-l'intro des danseurs (demande du 04.12.2026).
+police Doto, les couleurs côte à côte du damier (demande du 01.12.2026) et les lumières du mur
+qui bougent seules, sur la musique et avec le cœur (demandes des 04.12.2026 et 07.12.2026).

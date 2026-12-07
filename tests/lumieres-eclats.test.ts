@@ -6,113 +6,21 @@
    changements opposés de 10 % de la luminance ou plus. On compte boule par
    boule (plus sévère que la règle, une boule étant plus petite que la zone
    qu'elle vise), puis par blocs de 2 × 2 et 3 × 3 boules, qui couvrent le
-   quart d'un champ de vision de 10° à distance d'écran ou plus. */
+   quart d'un champ de vision de 10° à distance d'écran ou plus.
+   Avec la musique aussi : au tempo le plus rapide que le mur suit
+   (TEMPO_MAX), sur une musique dont l'énergie, la grosse caisse et les
+   claps changent au hasard à chaque battement, et quand on la coupe et la
+   remet sans cesse en touchant le mur. Coupée, elle s'arrête où elle en
+   est, comme l'élément audio du navigateur. */
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { construireGrille } from "../src/navigateur/lumieres/grille.ts";
-import { creerSpectacle, INTERVALLE_TOUCHER_MS } from "../src/navigateur/lumieres/spectacle.ts";
-import { BLANCHE, PANNEAU, TEINTES, teinteAuRang } from "../src/navigateur/lumieres/teintes.ts";
-import { sortieEteinte, type Sortie } from "../src/navigateur/lumieres/types.ts";
-
-const IMAGES_PAR_SECONDE = 60;
-const SEUIL = 0.1;
-/** Un éclat = deux changements opposés : plus de trois éclats, c'est huit changements ou plus dans une seconde. */
-const CHANGEMENTS_PERMIS = 7;
-
-/** Luminance relative approchée d'une couleur OKLCH : le cube de sa clarté. */
-const luminance = (clarte: number): number => clarte ** 3;
-const encoder = (y: number): number => y ** (1 / 2.2);
-const CLARTE_PANNEAU = Number(/oklch\(([\d.]+)/.exec(PANNEAU)?.[1] ?? "0");
-
-/** Les couches posées comme poserBoule les pose, composées comme sur une toile (valeurs encodées). */
-function luminanceDeBoule(sortie: Sortie): number {
-  const partB = sortie.niveau * sortie.melange;
-  const partA = sortie.melange > 0.999 ? 0 : (sortie.niveau * (1 - sortie.melange)) / (1 - partB);
-  const poser = (dessous: number, clarte: number, opacite: number): number => {
-    const alpha = Math.min(1, Math.max(0, opacite));
-    return dessous * (1 - alpha) + encoder(luminance(clarte)) * alpha;
-  };
-  let valeur = encoder(luminance(CLARTE_PANNEAU));
-  valeur = poser(valeur, teinteAuRang(sortie.a).clarte, partA);
-  valeur = poser(valeur, teinteAuRang(sortie.b).clarte, partB);
-  valeur = poser(valeur, BLANCHE.clarte, sortie.blanc);
-  return valeur ** 2.2;
-}
-
-/** Les instants (en images) où la luminance change de sens d'au moins SEUIL. */
-function changements(serie: readonly number[]): number[] {
-  const instants: number[] = [];
-  let bas = serie[0] ?? 0;
-  let haut = bas;
-  let sens = 0;
-  serie.forEach((y, image) => {
-    bas = Math.min(bas, y);
-    haut = Math.max(haut, y);
-    if (sens !== 1 && y - bas >= SEUIL) {
-      instants.push(image);
-      sens = 1;
-      bas = y;
-      haut = y;
-    } else if (sens !== -1 && haut - y >= SEUIL) {
-      instants.push(image);
-      sens = -1;
-      bas = y;
-      haut = y;
-    }
-  });
-  return instants;
-}
-
-/** Le plus grand nombre de changements dans une même seconde. */
-function pireSeconde(instants: readonly number[]): number {
-  let pire = 0;
-  let debut = 0;
-  instants.forEach((instant, fin) => {
-    while ((instants[debut] ?? instant) <= instant - IMAGES_PAR_SECONDE) debut += 1;
-    pire = Math.max(pire, fin - debut + 1);
-  });
-  return pire;
-}
-
-/** Rejoue le mur et renvoie la luminance de chaque boule, image par image. */
-function rejouer(secondes: number, touchers: readonly number[] = []): { series: number[][]; colonnes: number; rangees: number } {
-  const grille = construireGrille(1440, 820, 1);
-  const spectacle = creerSpectacle(0, false);
-  const sortie = sortieEteinte();
-  const series = grille.boules.map(() => [] as number[]);
-  spectacle.commencer(0, grille);
-  const aToucher = [...touchers];
-  for (let image = 0; image < secondes * IMAGES_PAR_SECONDE; image += 1) {
-    const maintenant = (image / IMAGES_PAR_SECONDE) * 1000;
-    while ((aToucher[0] ?? Number.POSITIVE_INFINITY) <= maintenant) {
-      spectacle.toucher(0, 0, aToucher.shift() ?? maintenant);
-    }
-    spectacle.avancer(maintenant, grille);
-    grille.boules.forEach((boule, rang) => {
-      spectacle.etat(boule, maintenant, sortie, grille);
-      series[rang]?.push(luminanceDeBoule(sortie));
-    });
-  }
-  return { series, colonnes: grille.colonnes, rangees: grille.rangees };
-}
-
-function pireBoule(series: readonly number[][]): number {
-  return Math.max(...series.map((serie) => pireSeconde(changements(serie))));
-}
-
-function pireBloc({ series, colonnes, rangees }: ReturnType<typeof rejouer>, taille: number): number {
-  const cote = Array.from({ length: taille }, (_, n) => n);
-  let pire = 0;
-  for (let rang = 0; rang + taille <= rangees; rang += 1) {
-    for (let col = 0; col + taille <= colonnes; col += 1) {
-      const membres = cote.flatMap((dy) => cote.map((dx) => series[(rang + dy) * colonnes + col + dx] ?? []));
-      const moyenne = (membres[0] ?? []).map((_, image) => membres.reduce((somme, serie) => somme + (serie[image] ?? 0), 0) / membres.length);
-      pire = Math.max(pire, pireSeconde(changements(moyenne)));
-    }
-  }
-  return pire;
-}
+import { INTERVALLE_TOUCHER_MS } from "../src/navigateur/lumieres/spectacle.ts";
+import { PROGRAMME_MUSICAL } from "../src/navigateur/lumieres/tableaux-musique.ts";
+import { TEINTES } from "../src/navigateur/lumieres/teintes.ts";
+import { cadenceMusicale, TEMPO_MAX } from "../src/navigateur/musique/cadence-musicale.ts";
+import { CHANGEMENTS_PERMIS, pireBloc, pireBoule, rejouer } from "./aides/eclats.ts";
+import { hasard, pisteDeSynthese } from "./aides/piste.ts";
 
 /* Le programme complet : l'allumage, puis les six tableaux de seize battements (48 s), et le retour au premier. */
 const DUREE_PROGRAMME = 3 + (TEINTES.length * 16) / 2 + 2;
@@ -133,9 +41,52 @@ describe("le mur ne clignote jamais plus de trois fois par seconde", () => {
 
   it("même quand on touche le mur aussi vite que possible", () => {
     const touchers = Array.from({ length: 40 }, (_, n) => 2000 + n * 250);
-    const touche = rejouer(14, touchers);
+    const touche = rejouer(14, { touchers });
     assert.ok(pireBoule(touche.series) <= CHANGEMENTS_PERMIS, `${pireBoule(touche.series)} changements dans une seconde`);
     for (const taille of [2, 3]) assert.ok(pireBloc(touche, taille) <= CHANGEMENTS_PERMIS, `${pireBloc(touche, taille)} changements, blocs de ${taille}`);
     assert.equal(INTERVALLE_TOUCHER_MS, 1000);
+  });
+});
+
+describe("le mur ne clignote jamais plus de trois fois par seconde sur la musique", () => {
+  /* La musique la plus rapide que le mur suit battement par battement, et la plus capricieuse. */
+  const piste = pisteDeSynthese({
+    bpm: TEMPO_MAX, duree: 150, energie: (rang) => hasard(rang), frappe: (rang) => hasard(rang + 5000), claque: (rang) => hasard(rang + 9000),
+  });
+  const PHRASES = 11;
+  const DUREE = 3 + (PHRASES * 16 * 60) / TEMPO_MAX + 2;
+
+  it("suit cette musique temps par temps, et passe par tous ses tableaux pendant l'essai", () => {
+    let lecture = 10;
+    const cadence = cadenceMusicale(piste, () => lecture);
+    const avant = cadence.battement(0);
+    lecture = 11;
+    assert.ok(Math.abs(cadence.battement(1) - avant - TEMPO_MAX / 60) < 1e-6, "un battement du mur par temps de la musique");
+    const joues = new Set(Array.from({ length: PHRASES }, (_, k) => cadence.tableau(k + 1)));
+    assert.equal(joues.size, PROGRAMME_MUSICAL.length);
+  });
+
+  it("de l'allumage à la fin du programme, sur une boule et sur des blocs", () => {
+    const spectacle = rejouer(DUREE, { musique: { piste, bascules: [0] } });
+    assert.ok(pireBoule(spectacle.series) <= CHANGEMENTS_PERMIS, `${pireBoule(spectacle.series)} changements dans une seconde`);
+    for (const taille of [2, 3]) {
+      const pire = pireBloc(spectacle, taille);
+      assert.ok(pire <= CHANGEMENTS_PERMIS, `${pire} changements dans une seconde, blocs de ${taille}`);
+    }
+  });
+
+  it("même quand on touche le mur sans cesse pendant la musique", () => {
+    const touchers = Array.from({ length: 60 }, (_, n) => 4000 + n * 230);
+    const touche = rejouer(20, { touchers, musique: { piste, bascules: [0] } });
+    assert.ok(pireBoule(touche.series) <= CHANGEMENTS_PERMIS, `${pireBoule(touche.series)} changements dans une seconde`);
+    for (const taille of [2, 3]) assert.ok(pireBloc(touche, taille) <= CHANGEMENTS_PERMIS, `${pireBloc(touche, taille)} changements, blocs de ${taille}`);
+  });
+
+  it("même quand on coupe et remet la musique sans cesse en touchant le mur", () => {
+    const bascules = Array.from({ length: 40 }, (_, n) => 2500 + n * 300);
+    const touchers = Array.from({ length: 40 }, (_, n) => 2000 + n * 250);
+    const agite = rejouer(16, { touchers, musique: { piste, bascules } });
+    assert.ok(pireBoule(agite.series) <= CHANGEMENTS_PERMIS, `${pireBoule(agite.series)} changements dans une seconde`);
+    for (const taille of [2, 3]) assert.ok(pireBloc(agite, taille) <= CHANGEMENTS_PERMIS, `${pireBloc(agite, taille)} changements, blocs de ${taille}`);
   });
 });

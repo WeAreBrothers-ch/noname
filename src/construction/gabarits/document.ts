@@ -8,7 +8,7 @@ import { rubriquesDuSite, type Presences } from "./navigation.ts";
 import { echapper, lienTelephone, texteClub } from "./outils.ts";
 import type { Reglages } from "../../commun/types.ts";
 
-const FEUILLES = ["jetons", "base", "rubriques", "mur", "coulisse", "barre", "sobre", "archives"] as const;
+const FEUILLES = ["jetons", "base", "rubriques", "mur", "coulisse", "barre", "barre-petite", "sobre", "fiche", "archives"] as const;
 
 /** Les feuilles de style, liées une par une. `racine` vaut "" ou "/". */
 export function feuillesDeStyle(racine: string, feuilles: readonly string[] = FEUILLES): string {

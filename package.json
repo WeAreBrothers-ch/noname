@@ -11,6 +11,7 @@
     "construire": "node src/construction/construire.ts && tsc -p tsconfig.navigateur.json",
     "build": "npm run verifier:types && npm test && npm run construire",
     "apercu": "npm run construire && node src/construction/serveur.ts",
+    "musique": "node src/outils/musique.ts",
     "verifier:types": "tsc -p tsconfig.json && tsc -p tsconfig.navigateur.json --noEmit",
     "test": "node --test \"tests/**/*.test.ts\""
   },

@@ -3,8 +3,9 @@ import { describe, it } from "node:test";
 import { approcherEclats, couleursDeLettre, eclairerLettre } from "../src/navigateur/lumieres/coulisse-eclairage.ts";
 import { construireCoulisse, ecartEntreMots } from "../src/navigateur/lumieres/coulisse-grille.ts";
 import { bouleSousLePoint, construireGrille } from "../src/navigateur/lumieres/grille.ts";
-import { allumage, creerSpectacle } from "../src/navigateur/lumieres/spectacle.ts";
-import { teintesDuTableau } from "../src/navigateur/lumieres/tableaux.ts";
+import { allumage } from "../src/navigateur/lumieres/allumage.ts";
+import { creerSpectacle } from "../src/navigateur/lumieres/spectacle.ts";
+import { teintesDuTableau } from "../src/navigateur/lumieres/programme.ts";
 import { sortieEteinte } from "../src/navigateur/lumieres/types.ts";
 
 describe("la grille du grand mur", () => {

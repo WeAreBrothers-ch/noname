@@ -4,6 +4,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, before, describe, it } from "node:test";
 import { construire } from "../src/construction/construire.ts";
+import { serialiserPiste } from "../src/outils/musique.ts";
+import { pisteDeSynthese } from "./aides/piste.ts";
 
 /** Un dimanche à midi. */
 const MAINTENANT = new Date("2026-11-29T12:00:00Z");
@@ -39,7 +41,7 @@ describe("construction du site", () => {
     const contenu = join(dossier, "contenu");
     await mkdir(contenu);
     await Promise.all(Object.entries(CONTENU).map(([nom, valeur]) => writeFile(join(contenu, nom), JSON.stringify(valeur))));
-    await construire({ maintenant: MAINTENANT, env: {}, dossierContenu: contenu, sortie: join(dossier, "dist") });
+    await construire({ maintenant: MAINTENANT, env: {}, dossierContenu: contenu, dossierMusique: join(dossier, "sans-musique"), sortie: join(dossier, "dist") });
     html = await readFile(join(dossier, "dist", "index.html"), "utf8");
     introuvable = await readFile(join(dossier, "dist", "404.html"), "utf8");
     programme = JSON.parse(await readFile(join(dossier, "dist", "programme.json"), "utf8")) as typeof programme;
@@ -72,6 +74,7 @@ describe("construction du site", () => {
     assert.match(html, /<span class="visuellement-cache">Prochaine nuit : <\/span><span class="barre__date"><time datetime="2026-12-03">JEU 03\.12<\/time><\/span>/);
     assert.match(html, /<a class="barre__bouton" href="tel:\+41774101991" aria-label="Réserver au 077 410 19 91">Réserver<\/a>/);
     assert.match(html, /<a class="barre__bouton barre__menu" href="#pied">/);
+    assert.doesNotMatch(html, /barre__son/, "sans musique préparée, pas de bouton Son");
     assert.match(html, /<footer id="pied" class="sobre sobre--pied">/);
   });
 
@@ -131,5 +134,52 @@ describe("construction du site", () => {
       assert.doesNotMatch(page, /<style/);
       assert.equal([...page.matchAll(/<script(?![^>]*(?:src=|type="application\/ld\+json"))/g)].length, 0);
     }
+  });
+});
+
+describe("construction du site avec sa musique", () => {
+  let dossier = "";
+  const SON = Buffer.from("son de test");
+
+  /** Construit le site avec une musique préparée ; `rythme` remplace piste.json, `avecSon` retire le fichier son. */
+  async function construireAvecMusique(nom: string, rythme?: string, avecSon = true): Promise<{ rapport: string; sortie: string }> {
+    const musique = join(dossier, nom);
+    await mkdir(musique);
+    await writeFile(join(musique, "piste.json"), rythme ?? serialiserPiste(pisteDeSynthese({ bpm: 120, duree: 60 })));
+    if (avecSon) await writeFile(join(musique, "piste.m4a"), SON);
+    const sortie = join(dossier, `dist-${nom}`);
+    const rapport = await construire({ maintenant: MAINTENANT, env: {}, dossierContenu: join(dossier, "contenu"), dossierMusique: musique, sortie });
+    return { rapport, sortie };
+  }
+
+  before(async () => {
+    dossier = await mkdtemp(join(tmpdir(), "noname-musique-"));
+    await mkdir(join(dossier, "contenu"));
+    await Promise.all(Object.entries(CONTENU).map(([nom, valeur]) => writeFile(join(dossier, "contenu", nom), JSON.stringify(valeur))));
+  });
+
+  after(async () => {
+    await rm(dossier, { recursive: true, force: true });
+  });
+
+  it("met le bouton Son dans la barre, avant Réserver, éteint jusqu'au départ de la musique", async () => {
+    const { rapport, sortie } = await construireAvecMusique("valide");
+    const page = await readFile(join(sortie, "index.html"), "utf8");
+    assert.match(page, /<button class="barre__bouton barre__son" type="button" aria-pressed="false" data-son="musique\/piste\.m4a" data-rythme="musique\/piste\.json"><svg [^>]+>(<circle[^>]*\/>){11}<\/svg><span class="barre__mot">Son<\/span><\/button>\s*<a class="barre__bouton" href="tel:/);
+    assert.match(rapport, /avec la musique : Batterie, « Essai »/);
+  });
+
+  it("copie la musique dans le site", async () => {
+    const { sortie } = await construireAvecMusique("copie");
+    assert.deepEqual(await readFile(join(sortie, "musique", "piste.m4a")), SON);
+    assert.match(await readFile(join(sortie, "musique", "piste.json"), "utf8"), /"battements":\[0\.5,/);
+  });
+
+  it("refuse un rythme abîmé, en disant comment le refaire", async () => {
+    await assert.rejects(construireAvecMusique("abime", "{\"version\":1}"), /musique\/piste\.json est abîmé .*npm run musique/);
+  });
+
+  it("refuse une musique sans son fichier son", async () => {
+    await assert.rejects(construireAvecMusique("sans-son", undefined, false), /musique\/piste\.m4a manque/);
   });
 });

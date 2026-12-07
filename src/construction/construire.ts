@@ -1,6 +1,7 @@
 /* Construit le site dans `dist/` : lit le contenu du club (Sanity ou fichiers
    locaux), calcule la prochaine nuit et le programme à l'instant de la
-   construction, écrit la page et copie les fichiers statiques. Le JavaScript
+   construction, écrit la page et copie les fichiers statiques, et la musique
+   si elle a été préparée (construction/musique.ts). Le JavaScript
    du navigateur est compilé ensuite par `tsc -p tsconfig.navigateur.json`. */
 
 import { cp, mkdir, rm, writeFile } from "node:fs/promises";
@@ -19,6 +20,7 @@ import { gabaritProgramme } from "./gabarits/programme.ts";
 import { gabaritRendezVous } from "./gabarits/rendez-vous.ts";
 import { gabaritTete } from "./gabarits/tete.ts";
 import { gabaritVenir } from "./gabarits/venir.ts";
+import { adressesMusique, chargerMusique, publierMusique, type MusiqueDuSite } from "./musique.ts";
 import { chargerContenuLocal, chargerContenuSanity, configurationSanity } from "./sources.ts";
 
 const RACINE = fileURLToPath(new URL("../../", import.meta.url));
@@ -28,6 +30,8 @@ export interface OptionsConstruction {
   readonly env: NodeJS.ProcessEnv;
   /** Dossier des fichiers JSON, utilisé quand Sanity n'est pas configuré. */
   readonly dossierContenu: string;
+  /** Dossier de la musique préparée par npm run musique ; s'il n'existe pas, le site n'a pas de musique. */
+  readonly dossierMusique: string;
   readonly sortie: string;
 }
 
@@ -57,8 +61,13 @@ function description(contenu: ContenuClub): string {
   return `Le No Name, bar et club au ${rue} à ${ville}. Programme des soirées, horaires d’ouverture, adresse et réservations.`;
 }
 
-export async function construire({ maintenant, env, dossierContenu, sortie }: OptionsConstruction): Promise<string> {
+function rapportMusique(musique: MusiqueDuSite | undefined): string {
+  return musique === undefined ? "sans musique" : `avec la musique : ${musique.piste.artiste}, « ${musique.piste.titre} »`;
+}
+
+export async function construire({ maintenant, env, dossierContenu, dossierMusique, sortie }: OptionsConstruction): Promise<string> {
   const { contenu, origine } = await chargerContenu(env, dossierContenu);
+  const musique = await chargerMusique(dossierMusique);
   const { reglages } = contenu;
   const nuit = prochaineNuit(reglages.horaires, contenu.soirees, maintenant);
   const aVenir = soireesAVenir(contenu.soirees, maintenant);
@@ -80,7 +89,7 @@ export async function construire({ maintenant, env, dossierContenu, sortie }: Op
     reglages,
     presences,
     coulisse: gabaritCoulisse(presences, reglages.telephoneReservation),
-    entete: `${gabaritTete(nuit)}\n${gabaritBarre({ nuit, reglages, presences })}`,
+    entete: `${gabaritTete(nuit)}\n${gabaritBarre({ nuit, reglages, presences, ...(musique === undefined ? {} : { musique: adressesMusique(musique) }) })}`,
     corps,
     jsonLd: donneesStructurees(contenu.reglages, aVenir, url),
   });
@@ -88,17 +97,18 @@ export async function construire({ maintenant, env, dossierContenu, sortie }: Op
   await rm(sortie, { recursive: true, force: true });
   await mkdir(sortie, { recursive: true });
   await cp(join(RACINE, "statique"), sortie, { recursive: true });
+  if (musique !== undefined) await publierMusique(musique, sortie);
   await writeFile(join(sortie, "index.html"), html, "utf8");
   await writeFile(join(sortie, "404.html"), gabaritIntrouvable(), "utf8");
   await writeFile(join(sortie, "programme.json"), donneesNavigateur(contenu, maintenant), "utf8");
   await writeFile(join(sortie, "robots.txt"), `User-agent: *\nAllow: /\nSitemap: ${url}sitemap.xml\n`, "utf8");
   await writeFile(join(sortie, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${url}</loc></url></urlset>\n`, "utf8");
 
-  return `Site construit dans ${sortie} à partir de ${origine} : ${aVenir.length} soirée(s) à venir, ${contenu.rendezVous.length} rendez-vous régulier(s), ${pieces.length} affiche(s) d'archives.\n`;
+  return `Site construit dans ${sortie} à partir de ${origine} : ${aVenir.length} soirée(s) à venir, ${contenu.rendezVous.length} rendez-vous régulier(s), ${pieces.length} affiche(s) d'archives, ${rapportMusique(musique)}.\n`;
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  construire({ maintenant: new Date(), env: process.env, dossierContenu: join(RACINE, "contenu"), sortie: join(RACINE, "dist") })
+  construire({ maintenant: new Date(), env: process.env, dossierContenu: join(RACINE, "contenu"), dossierMusique: join(RACINE, "musique"), sortie: join(RACINE, "dist") })
     .then((rapport) => process.stdout.write(rapport))
     .catch((erreur: unknown) => {
       process.stderr.write(`Construction impossible : ${erreur instanceof Error ? erreur.message : String(erreur)}\n`);

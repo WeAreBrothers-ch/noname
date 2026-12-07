@@ -10,9 +10,9 @@
   z-index: 10;
   display: flex;
   align-items: center;
-  gap: var(--e1);
+  gap: var(--ecart-barre-serre);
   height: var(--hauteur-barre);
-  padding-inline: var(--marge-barre);
+  padding-inline: var(--marge-barre-serree);
   background: var(--nuit);
   color: var(--blanc-doux);
   transition: --teinte var(--duree-couleur) ease;
@@ -21,7 +21,7 @@
 .barre__nom {
   flex: none;
   color: var(--fond);
-  font-size: var(--taille-jour);
+  font-size: var(--taille-nom-serre);
   line-height: 1;
   text-decoration: none;
   text-transform: uppercase;
@@ -54,12 +54,13 @@
 
 .barre__bouton {
   display: inline-flex;
+  flex: none;
   gap: 0.45em;
   align-items: center;
   justify-content: center;
   min-width: 2.75rem;
   min-height: 2.75rem;
-  padding-inline: 0.4em;
+  padding-inline: 0.3em;
   border: 0;
   background: var(--blanc-doux);
   color: var(--nuit);
@@ -78,8 +79,29 @@
   fill: currentColor;
 }
 
-.barre__menu-mot {
+.barre__mot {
   font-size: var(--taille-petit);
+}
+
+/* Le bouton Son n'existe qu'avec le script, qui seul joue la musique : la
+   classe avec-script est posée avant le premier affichage (avant.ts), le
+   bouton est donc là dès la première image, sans décaler ses voisins. */
+.barre__son {
+  display: none;
+}
+
+.avec-script .barre__son:not([hidden]) {
+  display: inline-flex;
+}
+
+/* Musique coupée, le haut des colonnes de points s'estompe : l'égaliseur
+   reste lisible, éteint. */
+.barre__onde {
+  transition: opacity var(--duree-survol) ease;
+}
+
+.barre__son[aria-pressed="false"] .barre__onde {
+  opacity: var(--opacite-onde-coupee);
 }
 
 .barre a:focus-visible,
@@ -105,7 +127,7 @@
   }
 }
 
-@media (min-width: 36rem) {
+@media (min-width: 40rem) {
   .barre__quand {
     display: block;
   }

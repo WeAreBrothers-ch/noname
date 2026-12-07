@@ -493,6 +493,34 @@ Remesuré le 01.12.2026 avec le damier, toujours à 60 images par seconde : 21 %
 19 % et 22 % pour la même pluie sans le damier (mesures prises le même jour, sur une machine
 occupée par ailleurs). Les cases qui suivent le mur ne coûtent donc que 2 à 4 points.
 
+### Mise à jour du 07.12.2026 : la musique
+
+Demande d'Eliott : « Everybody Dance » de Chic joue sur tout le site, se coupe dans la barre, et
+le mur danse dessus ; puis « beaucoup plus spectaculaire […] quelques lumières tout d'un coup ».
+Sur la musique, le mur reste presque noir, dans la plus sombre des deux teintes du tableau, et
+la lumière tombe sur les temps, dans la plus claire : des boules qui s'allument d'un coup puis
+retombent avant le temps suivant. La grosse caisse donne la force, les claps le blanc,
+l'énergie du passage le nombre de boules. Six tableaux (`src/navigateur/lumieres/tableaux-musique.ts`) ;
+le dernier temps d'une phrase, le mur s'éteint presque, le premier de la suivante, il s'allume
+tout entier. Un toucher attend le temps suivant, et l'anneau qui part du doigt avance d'un bond
+à chaque temps. Rien ne s'allume entre deux temps : trois éclats par seconde au plus sur une
+zone (WCAG 2.3.1, retour « trop épileptique » du 30.11.2026), vérifié image par image. Sous
+`prefers-reduced-motion`, le mur reste d'une seule couleur et la musique joue quand même.
+
+Puis, le même jour : « au début, il faudrait faire un cœur qui explose et la musique
+commence ». Les navigateurs refusent le son avant un geste du visiteur : le cœur devient
+l'invitation. Tant que la musique attend, un cœur rose vif bat au milieu du mur sombre (bleu
+électrique à peine allumé), au rythme d'un cœur au repos, 64 battements par minute :
+boum, le cœur s'éclaire ; boum, son bord s'allume, il se gonfle. Le plus grand des trois
+cœurs dessinés (5, 7 ou 9 boules de large) qui tient dans les boules qu'on voit en entier.
+Au clic, il se gonfle et retient son souffle ; quand le son part, d'un coup et sans fondu
+(le silence du début du morceau est coupé), il blanchit et explose : une onde rose part de
+son centre et ralentit vers les bords, sombre derrière elle, semée d'étincelles blanches qui
+s'éteignent plus lentement. Une seconde au moins après, le mur repart sur un temps de la
+musique. Chaque boule s'allume au plus une fois par battement de cœur et une fois dans
+l'explosion (vérifié par `tests/lumieres-coeur-eclats.test.ts`, en cliquant à chaque moment
+du battement). Réglages dans `src/navigateur/lumieres/coeur-lumiere.ts` et `coeur-forme.ts`.
+
 ## 10. Le programme publié par le club
 
 Le club ajoute ses soirées seul, depuis une interface d'administration (réponse d'Eliott).
@@ -529,3 +557,5 @@ du programme pour le club.
 - Droit d'utiliser les anciennes affiches dans les archives.
 - Contenu de la rubrique objets perdus.
 - Nom de domaine conservé : chauderon18.ch.
+- Musique (07.12.2026) : licence SUISA et accord de la maison de disques avant toute mise en
+  ligne ; d'ici là, le morceau reste sur l'aperçu local (`musique/`, hors Git).

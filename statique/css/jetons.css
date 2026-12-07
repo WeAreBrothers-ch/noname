@@ -124,6 +124,12 @@
      un bord intérieur serré. */
   --hauteur-barre: clamp(3.5rem, 2.75rem + 2vw, 4.5rem);
   --marge-barre: calc(var(--ligne) * 0.75);
+  /* Sur un téléphone, elle se resserre pour loger Son, Réserver et Menu. */
+  --marge-barre-serree: calc(var(--ligne) * 0.5);
+  --ecart-barre-serre: calc(var(--ligne) * 0.5);
+  --taille-nom-serre: calc(var(--taille-jour) * 0.75);
+  /* Le bouton Son, musique coupée : le haut de son égaliseur, estompé. */
+  --opacite-onde-coupee: 0.3;
   --mesure: 34em;
   /* Le menu : sur téléphone, la page part presque entière (toucher le mur la
      ramène) ; sur grand écran, elle découvre les trois quarts du mur. */

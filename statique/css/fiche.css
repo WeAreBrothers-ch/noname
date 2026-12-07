@@ -1,0 +1,45 @@
+/* La fiche d'une soirée ou d'un rendez-vous, ouverte sur place sous sa
+   ligne (sobre.css) : les infos en colonnes sous de petits intitulés, puis
+   la description et l'image. */
+
+.ligne__fiche {
+  display: grid;
+  gap: 0.9em;
+  padding: 0.3em 0.4em 1.4em;
+}
+
+.fiche__champs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: 0.8em 1.5em;
+}
+
+.fiche__intitule {
+  color: var(--encre-fiche);
+}
+
+.fiche__description {
+  max-width: var(--mesure);
+}
+
+.fiche__mention::before {
+  content: "(";
+}
+
+.fiche__mention::after {
+  content: ")";
+}
+
+.ligne__fiche a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+.ligne__fiche a:focus-visible {
+  outline-color: var(--nuit);
+}
+
+.fiche__image img {
+  width: min(100%, 40rem);
+}
