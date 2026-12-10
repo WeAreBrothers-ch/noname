@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
-  joursOuverture, lireFrequence, nuitsDuProgramme, prochaineNuit, prochaineOccurrence, regleEnFrancais, soireesAVenir, soireesPassees,
+  lireFrequence, prochaineNuit, prochaineOccurrence, regleEnFrancais, soireesAVenir, soireesPassees,
 } from "../src/commun/calendrier.ts";
 import type { Horaire, Soiree } from "../src/commun/types.ts";
 
@@ -74,28 +74,17 @@ describe("règles écrites en français", () => {
     assert.equal(regleEnFrancais({ type: "mensuelle", rang: 1, jour: 6 }), "le 1er samedi du mois");
     assert.equal(regleEnFrancais({ type: "mensuelle", rang: "dernier", jour: 5 }), "le dernier vendredi du mois");
   });
-
-  it("regroupe les jours d'ouverture", () => {
-    assert.equal(joursOuverture(HORAIRES), "jeudi, vendredi et samedi");
-    assert.equal(joursOuverture([HORAIRES[1] as Horaire]), "vendredi");
-  });
 });
 
-describe("nuits du programme", () => {
-  it("liste les soirs habituels des deux prochaines semaines, une soirée prenant la place du soir habituel", () => {
-    const nuits = nuitsDuProgramme(HORAIRES, [soiree("b", "2026-12-03", "23:00", "05:00")], new Date("2026-11-29T12:00:00Z"));
-    assert.deepEqual(nuits.map((n) => n.date), ["2026-12-03", "2026-12-04", "2026-12-05", "2026-12-10", "2026-12-11", "2026-12-12"]);
-    assert.equal(nuits[0]?.soiree?.id, "b");
-  });
-
-  it("garde une soirée annoncée plus loin que deux semaines", () => {
-    const nuits = nuitsDuProgramme([], [soiree("loin", "2027-02-12")], new Date("2026-11-29T12:00:00Z"));
-    assert.deepEqual(nuits.map((n) => n.date), ["2027-02-12"]);
+describe("prochaine nuit d'ouverture", () => {
+  it("prend une soirée annoncée à la place du soir habituel", () => {
+    const nuit = prochaineNuit(HORAIRES, [soiree("b", "2026-12-03", "23:00", "05:00")], new Date("2026-11-29T12:00:00Z"));
+    assert.equal(nuit?.date, "2026-12-03");
+    assert.equal(nuit?.soiree?.id, "b");
   });
 
   it("garde la nuit en cours après minuit", () => {
-    const nuits = nuitsDuProgramme(HORAIRES, [], new Date("2026-12-05T01:00:00Z"));
-    assert.equal(nuits[0]?.date, "2026-12-04");
+    assert.equal(prochaineNuit(HORAIRES, [], new Date("2026-12-05T01:00:00Z"))?.date, "2026-12-04");
   });
 });
 

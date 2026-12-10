@@ -1,0 +1,49 @@
+/* Une case d'image de la page des infos : une affiche ou une photo que le
+   club a mise dans l'interface, sans titre ni trait, aux coins arrondis
+   comme les autres cases (carre.css). Le navigateur ne l'élargit ni ne
+   l'allonge jamais : elle serait recadrée (navigateur/rangement.ts). */
+
+/* Une affiche ou une photo remplit sa case jusqu'au bord. */
+.carre--image {
+  padding: 0;
+  overflow: hidden;
+}
+
+.carre--image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--cadre-x, 50%) var(--cadre-y, 40%);
+}
+
+.carre--affiche img {
+  object-position: 50% 50%;
+}
+
+/* Le recadrage d'une photo : le point que le club a posé dans l'interface
+   (le « hotspot » de Sanity) reste visible, arrondi au dixième. Sans point
+   choisi, la photo est cadrée un peu au-dessus du milieu, là où sont les
+   visages sur une photo de soirée. */
+.cadre-x-0 { --cadre-x: 0%; }
+.cadre-x-1 { --cadre-x: 10%; }
+.cadre-x-2 { --cadre-x: 20%; }
+.cadre-x-3 { --cadre-x: 30%; }
+.cadre-x-4 { --cadre-x: 40%; }
+.cadre-x-5 { --cadre-x: 50%; }
+.cadre-x-6 { --cadre-x: 60%; }
+.cadre-x-7 { --cadre-x: 70%; }
+.cadre-x-8 { --cadre-x: 80%; }
+.cadre-x-9 { --cadre-x: 90%; }
+.cadre-x-10 { --cadre-x: 100%; }
+
+.cadre-y-0 { --cadre-y: 0%; }
+.cadre-y-1 { --cadre-y: 10%; }
+.cadre-y-2 { --cadre-y: 20%; }
+.cadre-y-3 { --cadre-y: 30%; }
+.cadre-y-4 { --cadre-y: 40%; }
+.cadre-y-5 { --cadre-y: 50%; }
+.cadre-y-6 { --cadre-y: 60%; }
+.cadre-y-7 { --cadre-y: 70%; }
+.cadre-y-8 { --cadre-y: 80%; }
+.cadre-y-9 { --cadre-y: 90%; }
+.cadre-y-10 { --cadre-y: 100%; }

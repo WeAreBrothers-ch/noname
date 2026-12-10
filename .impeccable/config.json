@@ -11,6 +11,15 @@
         ],
         "createdAt": "2026-12-04T15:16:51.995Z",
         "reason": "agent: src is built by sourcesImage() in the template literal, the static scan cannot see it"
+      },
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "src/construction/gabarits/carre.ts"
+        ],
+        "createdAt": "2026-12-08T17:42:10.245Z",
+        "reason": "Claude: src et srcset sont écrits par sourcesImage() dans le gabarit, le détecteur ne lit pas l'interpolation"
       }
     ]
   }

@@ -62,6 +62,13 @@ export function passageVide(): Passage {
   return { derriere: false, front: false, crete: 0 };
 }
 
+/** Aucun anneau ne passe : la boule reste comme elle est. */
+export function viderPassage(ici: Passage): void {
+  ici.derriere = false;
+  ici.front = false;
+  ici.crete = 0;
+}
+
 /** Ce que l'anneau fait à la boule en (x, y) à cet instant. */
 export function passer(anneau: Anneau, x: number, y: number, maintenant: number, temps: Temps, ici: Passage): void {
   const distance = Math.hypot(x - anneau.x, y - anneau.y);

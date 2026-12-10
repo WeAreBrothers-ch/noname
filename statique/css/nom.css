@@ -1,0 +1,77 @@
+/* Le gros bouton NO NAME (demande d'Eliott du 08.12.2026), devenu une
+   gélule le 09.12.2026 (« plus goodies, plus arrondi », puis « le bouton
+   sur une ligne ») : le noir des alvéoles du mur (D1), long de cinq boules
+   et haut de deux, au milieu des trois rangées qu'il tient sur la grille
+   (la boule du milieu, et une demi-boule au-dessus et au-dessous), une
+   boule géante coupée en deux à chaque bout. Le navigateur lui donne sa
+   largeur en boules, --largeur-nom (trois sur un écran trop étroit pour
+   cinq). Ses deux mots sur une ligne, à la machine à écrire du club (Special
+   Elite, comme le « No name » de son site actuel), dans la teinte
+   vive du mur, qu'ils suivent en douceur ; à plat, jamais penchée, sans
+   lettre sur fond de couleur (distance avec R17 et R18,
+   DIRECTION-ARTISTIQUE.md).
+   Sur la musique, les lettres battent à chaque temps : le navigateur écrit
+   --pouls, de 1 au temps à 0 avant le suivant (lumieres/suiveurs.ts).
+   Au survol, la gélule prend la teinte du mur et les lettres passent au
+   noir ; une vague part d'elle dans le mur (navigateur/nom.ts). */
+
+.nom {
+  grid-column: var(--colonne-nom, auto) / span var(--largeur-nom, 5);
+  grid-row: var(--rang-nom, auto) / span 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  justify-self: start;
+  align-self: start;
+  width: calc(var(--cote) * var(--largeur-nom, 5));
+  max-width: 100%;
+  height: calc(var(--haut) * 2);
+  margin-top: calc(var(--haut) / 2);
+  border-radius: var(--haut);
+  background: var(--nuit);
+  /* Sur le temps, les lettres s'éclaircissent et perdent un peu de couleur, pour rester dans ce qu'un écran courant (sRGB) affiche. */
+  color: oklch(min(0.97, var(--clarte-vive) + var(--pouls, 0) * 0.12) calc(var(--chroma-vive) * (1 - var(--pouls, 0) * 0.55)) var(--teinte));
+  /* « NO NAME » couvre presque les quatre cinquièmes de la gélule (4,05 em de long en Special Elite) : du noir tout autour, plus aux deux bouts. */
+  font-size: calc(var(--cote) * var(--largeur-nom, 5) * 0.195);
+  line-height: 1;
+  white-space: nowrap;
+  text-decoration: none;
+  text-transform: uppercase;
+  view-transition-name: nom;
+  transition:
+    --teinte var(--duree-couleur) ease,
+    --clarte-vive var(--duree-couleur) ease,
+    --chroma-vive var(--duree-couleur) ease,
+    background-color var(--duree-survol) ease,
+    transform var(--duree-pression) var(--ease-out);
+}
+
+.nom__mots {
+  display: block;
+  transform: scale(calc(1 + var(--pouls, 0) * 0.05));
+}
+
+.nom:focus-visible {
+  outline: var(--filet) solid var(--vive);
+  outline-offset: var(--filet);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .nom:hover {
+    background: var(--vive);
+    color: var(--nuit);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .nom:active {
+    transform: scale(0.97);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nom__mots {
+    transform: none;
+  }
+}

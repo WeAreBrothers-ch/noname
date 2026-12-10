@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
-  dateChiffres, dateCourte, dateLausanne, dateLongue, estDateLocale, estHeure, finDeNuit, heureClub,
+  dateChiffres, dateLausanne, dateLongue, jourEtMois, estDateLocale, estHeure, finDeNuit, heureClub,
   instantLausanne, jourSemaine, plageHoraire,
 } from "../src/commun/dates.ts";
 
@@ -54,8 +54,8 @@ describe("fin de nuit", () => {
 });
 
 describe("dates écrites comme le club", () => {
-  it("écrit la date du mur", () => {
-    assert.equal(dateCourte("2026-12-03"), "JEU 03.12");
+  it("écrit la date en grand des carrés", () => {
+    assert.equal(jourEtMois("2026-12-03"), "03.12");
   });
 
   it("écrit la date longue, avec « 1er »", () => {

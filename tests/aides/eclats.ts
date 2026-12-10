@@ -5,6 +5,7 @@
 
 import type { Piste } from "../../src/commun/piste.ts";
 import { construireGrille } from "../../src/navigateur/lumieres/grille.ts";
+import type { Source } from "../../src/navigateur/lumieres/rayons.ts";
 import { creerScene } from "../../src/navigateur/lumieres/scene.ts";
 import { BLANCHE, PANNEAU, teinteAuRang } from "../../src/navigateur/lumieres/teintes.ts";
 import { sortieEteinte, type AppelMusique, type Sortie } from "../../src/navigateur/lumieres/types.ts";
@@ -88,10 +89,12 @@ export interface Essai {
   readonly appels?: readonly Appel[];
   /** La taille du mur, en pixels : un écran de bureau par défaut. */
   readonly ecran?: readonly [number, number];
+  /** La place du bouton NO NAME à cet instant (ms), en boules depuis le centre : il envoie ses rayons sur la musique. */
+  readonly bouton?: (maintenant: number) => Source | null;
 }
 
 /** Rejoue le mur (le cœur, puis le spectacle) et renvoie la luminance de chaque boule, image par image. */
-export function rejouer(secondes: number, { touchers = [], musique, appels = [], ecran = [1440, 820] }: Essai = {}): { series: number[][]; colonnes: number; rangees: number } {
+export function rejouer(secondes: number, { touchers = [], musique, appels = [], ecran = [1440, 820], bouton }: Essai = {}): { series: number[][]; colonnes: number; rangees: number } {
   const grille = construireGrille(ecran[0], ecran[1], 1);
   const spectacle = creerScene(0, false);
   const sortie = sortieEteinte();
@@ -119,6 +122,7 @@ export function rejouer(secondes: number, { touchers = [], musique, appels = [],
       spectacle.suivre(joue ? cadence : null, maintenant);
     }
     if (joue) lecture += 1 / IMAGES_PAR_SECONDE;
+    if (bouton !== undefined) spectacle.viser(bouton(maintenant));
     spectacle.avancer(maintenant, grille);
     grille.boules.forEach((boule, rang) => {
       spectacle.etat(boule, maintenant, sortie, grille);

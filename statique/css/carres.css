@@ -1,0 +1,117 @@
+/* La page : le bouton NO NAME et les cases posées sur le mur. Sur
+   l'accueil, seul le bouton est là, au milieu du mur. Sur la page des
+   infos, il monte en haut, et les cases se rangent dessous (demandes
+   d'Eliott du 09.12.2026 : un quadrillage « bien ordonné », des cases de
+   tailles différentes, « pas coller ») : une grille dont chaque piste est
+   une boule du mur, chaque case couvrant des boules entières, moins un
+   petit jeu où l'on voit le mur. Le navigateur mesure le mur et cale la
+   grille dessus (navigateur/carres.ts) : taille des boules, bord de la
+   première colonne et de la première rangée entières, place du bouton,
+   place et taille de chaque case (navigateur/rangement.ts). Sans script,
+   la grille range les cases seule, sans les caler. Les clics passent entre
+   les cases jusqu'au mur, qui se repeint. */
+
+.carres {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, var(--cote));
+  grid-auto-rows: minmax(var(--haut), auto);
+  grid-auto-flow: row dense;
+  justify-content: center;
+  min-height: 100svh;
+  padding-block: var(--haut);
+  pointer-events: none;
+  /* Les cases prennent la teinte principale du mur, comme le bouton, et la suivent en douceur (lumieres/suiveurs.ts). */
+  transition:
+    --teinte var(--duree-couleur) ease,
+    --clarte-fond var(--duree-couleur) ease,
+    --chroma-fond var(--duree-couleur) ease;
+  /* Pendant le passage d'une vue à l'autre, les carrés apparaissent en fondu par-dessus le mur. */
+  view-transition-name: carres;
+}
+
+.carres > * {
+  pointer-events: auto;
+}
+
+/* Le lien d'évitement mène ici : au clavier, un cadre montre où l'on est arrivé. */
+.carres:focus-visible {
+  outline: var(--filet) solid var(--blanc);
+  outline-offset: calc(-1 * var(--filet));
+}
+
+/* Sans script, la grille se cale seule sur le motif du mur (mur.css) : un
+   nombre impair de colonnes entières, centrées comme ses boules. Le
+   bouton est seul en haut, au milieu ; sur un téléphone (sept colonnes au
+   plus, comme navigateur/calage.ts), chaque case de texte prend toute la
+   largeur. */
+.carres:not(.carres--calees) {
+  justify-content: start;
+  padding-left: calc((100% - var(--cote) - round(down, 100% - var(--cote), 2 * var(--cote))) / 2);
+}
+
+.carres:not(.carres--calees) .nom {
+  grid-column: 1 / -1;
+  justify-self: center;
+}
+
+@media (width < 36rem) {
+  .carres:not(.carres--calees) .carre:not(.carre--image) {
+    grid-column: 1 / -1;
+  }
+}
+
+.carres--calees {
+  grid-template-columns: repeat(var(--pistes), var(--cote));
+  grid-auto-rows: var(--haut);
+  justify-content: start;
+  padding: var(--dessus) 0 var(--haut) var(--gauche);
+}
+
+/* L'accueil : le bouton seul, au milieu du mur, et rien ne défile. */
+[data-vue="accueil"] .carre {
+  display: none;
+}
+
+[data-vue="accueil"] .carres {
+  height: 100svh;
+  min-height: 0;
+  overflow: clip;
+}
+
+/* Sans script, le bouton est centré à la main sur la boule du milieu du mur en CSS (mur.css). */
+[data-vue="accueil"] .carres:not(.carres--calees) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+[data-vue="accueil"] .carres:not(.carres--calees) .nom {
+  align-self: center;
+  margin-top: 0;
+}
+
+/* Le passage d'une vue à l'autre (navigateur/vues.ts) : les cases en
+   fondu, le bouton qui glisse à sa nouvelle place (en haut de la page des
+   infos) ; le mur, lui, ne s'arrête pas de danser. */
+::view-transition-group(carres),
+::view-transition-group(nom) {
+  animation-duration: var(--duree-vue);
+  animation-timing-function: var(--ease-in-out);
+}
+
+::view-transition-old(carres),
+::view-transition-new(carres) {
+  animation-duration: var(--duree-vue);
+  animation-timing-function: var(--ease-out);
+}
+
+::view-transition-old(mur) {
+  display: none;
+}
+
+::view-transition-new(mur) {
+  animation: none;
+}

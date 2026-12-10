@@ -1,0 +1,72 @@
+/* Le bouton Son, dans le coin de l'écran, au-dessus du mur et des carrés :
+   une petite gélule noire comme le bouton NO NAME (l'arrondi d'une boule,
+   plus haut que lui, en fait deux bouts ronds), son mot et ses points dans
+   la teinte claire des carrés : en petit, la teinte vive ne se lirait pas
+   assez (paires.txt). Il n'existe qu'avec le script, qui seul joue la musique :
+   la classe avec-script est posée avant le premier affichage (avant.ts),
+   le bouton est donc là dès la première image. */
+
+.son {
+  position: fixed;
+  top: max(var(--e-demi), env(safe-area-inset-top));
+  right: max(var(--e-demi), env(safe-area-inset-right));
+  z-index: 2;
+  display: none;
+  gap: 0.45em;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding-inline: 0.9em;
+  border: 0;
+  border-radius: var(--rayon-boule);
+  background: var(--nuit);
+  color: var(--fond);
+  font-family: inherit;
+  font-size: var(--taille-petit);
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    --teinte var(--duree-couleur) ease,
+    --clarte-fond var(--duree-couleur) ease,
+    --chroma-fond var(--duree-couleur) ease,
+    background-color var(--duree-survol) ease,
+    transform var(--duree-pression) var(--ease-out);
+}
+
+.avec-script .son:not([hidden]) {
+  display: inline-flex;
+}
+
+.son__icone {
+  width: 1.25rem;
+  fill: currentColor;
+}
+
+/* Musique coupée, le haut des colonnes de points s'estompe : l'égaliseur
+   reste lisible, éteint. */
+.son__onde {
+  transition: opacity var(--duree-survol) ease;
+}
+
+.son[aria-pressed="false"] .son__onde {
+  opacity: var(--opacite-onde-coupee);
+}
+
+.son:focus-visible {
+  outline: var(--filet) solid var(--fond);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .son:hover {
+    background: var(--fond);
+    color: var(--nuit);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .son:active {
+    transform: scale(0.97);
+  }
+}

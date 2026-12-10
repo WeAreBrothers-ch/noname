@@ -4,6 +4,7 @@
 
 import { finDeNuit, instantLausanne } from "../../commun/dates.ts";
 import type { Reglages, Soiree } from "../../commun/types.ts";
+import { idDeSoiree } from "./carres-nuits.ts";
 
 const JOURS_SCHEMA = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"] as const;
 
@@ -27,7 +28,7 @@ function evenement(soiree: Soiree, reglages: Reglages, url: string): Record<stri
     eventStatus: "https://schema.org/EventScheduled",
     eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
     location: { "@type": "NightClub", name: "No Name", address: lieu(reglages) },
-    url: `${url}#programme`,
+    url: `${url}infos/#${idDeSoiree(soiree.id)}`,
     ...(soiree.description === undefined ? {} : { description: soiree.description }),
     ...(soiree.affiche === undefined ? {} : { image: soiree.affiche.url }),
     ...(soiree.entree?.libre ? { isAccessibleForFree: true } : {}),

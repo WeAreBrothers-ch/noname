@@ -103,25 +103,20 @@ export function finDeNuit(date: DateLocale, ouverture: Heure, fermeture: Heure |
   return instantLausanne(lendemain ? ajouterJours(date, 1) : date, fermeture);
 }
 
-const JOURS_COURTS = ["LUN", "MAR", "MER", "JEU", "VEN", "SAM", "DIM"] as const;
 const JOURS_LONGS = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"] as const;
 const MOIS = [
   "janvier", "février", "mars", "avril", "mai", "juin",
   "juillet", "août", "septembre", "octobre", "novembre", "décembre",
 ] as const;
 
-export function nomJourCourt(jour: JourSemaine): string {
-  return JOURS_COURTS[jour - 1] ?? "";
-}
-
 export function nomJour(jour: JourSemaine): string {
   return JOURS_LONGS[jour - 1] ?? "";
 }
 
-/** « JEU 03.12 », pour le mur. */
-export function dateCourte(date: DateLocale): string {
+/** « 03.12 », la date en grand sur la page des infos. */
+export function jourEtMois(date: DateLocale): string {
   const [, mois, jour] = partiesDate(date);
-  return `${nomJourCourt(jourSemaine(date))} ${String(jour).padStart(2, "0")}.${String(mois).padStart(2, "0")}`;
+  return `${String(jour).padStart(2, "0")}.${String(mois).padStart(2, "0")}`;
 }
 
 /** « jeudi 3 décembre ». */

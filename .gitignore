@@ -9,7 +9,9 @@ studio/.sanity/
 # La musique du site (npm run musique) : un morceau sous droits d'auteur.
 # Elle reste sur l'ordinateur de l'agence tant que le club n'a pas les droits
 # de la diffuser en ligne (voir README) ; le site se construit sans elle.
-musique/
+# Le dossier à la racine seulement : le code de la musique
+# (src/navigateur/musique/) est publié, lui.
+/musique/
 
 # Réglages locaux, jamais publiés
 .env

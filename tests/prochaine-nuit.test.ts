@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { prochaineNuit } from "../src/commun/calendrier.ts";
-import { libelleDeNuit, phraseProchaineNuit } from "../src/commun/prochaine-nuit.ts";
+import { libelleDeNuit, phraseProchaineNuit, titreDeNuit } from "../src/commun/prochaine-nuit.ts";
 
 describe("la prochaine nuit en mots", () => {
   it("dit la soirée, ou à défaut que le club est ouvert", () => {
@@ -19,5 +19,14 @@ describe("la prochaine nuit en mots", () => {
     assert.equal(libelleDeNuit("2026-12-05", vendrediMidi), "Demain");
     assert.equal(libelleDeNuit("2026-12-11", vendrediMidi), "");
     assert.equal(libelleDeNuit("2026-12-04", new Date("2026-12-05T01:00:00Z")), "Cette nuit");
+  });
+
+  it("titre le carré de la prochaine nuit : ce soir, demain, ce jeudi dans la semaine, jeudi au-delà", () => {
+    const dimancheMidi = new Date("2026-11-29T11:00:00Z");
+    assert.equal(titreDeNuit("2026-11-29", dimancheMidi), "Ce soir");
+    assert.equal(titreDeNuit("2026-11-30", dimancheMidi), "Demain");
+    assert.equal(titreDeNuit("2026-12-03", dimancheMidi), "Ce jeudi");
+    assert.equal(titreDeNuit("2026-12-05", dimancheMidi), "Ce samedi");
+    assert.equal(titreDeNuit("2026-12-10", dimancheMidi), "Jeudi");
   });
 });

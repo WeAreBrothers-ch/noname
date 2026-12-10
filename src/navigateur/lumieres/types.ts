@@ -1,4 +1,4 @@
-/* Les formes partagées par le mur de lumières et le menu derrière la page. */
+/* Les formes partagées par les parties du mur de lumières. */
 
 /**
  * Ce qu'une boule affiche à un instant : deux teintes (rangs dans TEINTES),

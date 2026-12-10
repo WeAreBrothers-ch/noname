@@ -1,0 +1,164 @@
+/* Une case de la page des infos (demandes d'Eliott du 09.12.2026, d'après
+   Holly+ et lebassis : « des cases vraiment bien ordonnées », « quelque
+   chose de clean », puis « pas forcément des carrés de toujours la même
+   taille », « pas coller ») : le noir des alvéoles du mur (D1), un trait
+   d'un pixel dans la couleur du mur, des coins à peine arrondis. Elle
+   couvre ses boules, moins un petit jeu tout autour où l'on voit le mur.
+   En haut à gauche, toujours au même endroit, ce dont elle parle, dans une
+   pastille de la couleur du mur ; juste dessous, l'info en blanc, de la
+   plus grande à la plus petite. Tout à la machine à écrire du club
+   (Special Elite, jetons.css), dans sa seule graisse : la taille fait la
+   hiérarchie. Une seule couleur à la fois sur toute la page, celle du mur,
+   qui change avec lui (navigateur/lumieres/suiveurs.ts, carres.css). Une
+   case qui mène quelque part y mène tout entière, et s'allume au survol. */
+
+.carre {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  margin: calc(var(--jeu) / 2);
+  padding: var(--marge-carre);
+  border-radius: var(--rayon-case);
+  background: var(--nuit);
+  /* Le trait, dessiné en dedans, sans flou : il ne change ni la taille de la case, ni la place de son texte. */
+  box-shadow: inset 0 0 0 var(--trait) var(--fond);
+  /* Les lettres en blanc : la couleur est dans le trait et la pastille. */
+  color: var(--blanc);
+  overflow-wrap: break-word;
+  /* La date en grand se mesure sur la largeur de la case (--taille-grosse). */
+  container-type: inline-size;
+  transition:
+    background-color var(--duree-survol) ease,
+    color var(--duree-survol) ease;
+}
+
+/* Les tailles voulues, en boules : sans script, la grille les prend telles
+   quelles ; le navigateur les recalcule et range les cases (navigateur/
+   carres.ts). */
+.carre--l2 { grid-column-end: span 2; }
+.carre--l3 { grid-column-end: span 3; }
+.carre--l4 { grid-column-end: span 4; }
+.carre--l5 { grid-column-end: span 5; }
+.carre--l6 { grid-column-end: span 6; }
+.carre--h2 { grid-row-end: span 2; }
+.carre--h3 { grid-row-end: span 3; }
+.carre--h4 { grid-row-end: span 4; }
+
+/* La pastille : ce dont parle la case, arrondie comme une boule du mur, de sa couleur. */
+.carre__titre {
+  align-self: flex-start;
+  max-width: 100%;
+  padding: 0.28em 0.75em;
+  border-radius: var(--rayon-boule);
+  background: var(--fond);
+  color: var(--nuit);
+  font-size: var(--taille-etiquette);
+  line-height: 1.1;
+  text-wrap: balance;
+  transition:
+    background-color var(--duree-survol) ease,
+    color var(--duree-survol) ease;
+}
+
+.carre__bas {
+  padding-top: var(--marge-carre);
+}
+
+.carre__gros {
+  font-size: var(--taille-grosse);
+  line-height: 0.86;
+  letter-spacing: -0.01em;
+}
+
+.carre__moyen {
+  display: block;
+  font-size: var(--taille-moyenne);
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+.carre__gros + .carre__moyen {
+  margin-top: 0.15em;
+}
+
+.carre__petit {
+  display: block;
+  font-size: var(--taille-info);
+  line-height: 1.25;
+}
+
+.carre__moyen + .carre__petit,
+.carre__petit + .carre__petit {
+  margin-top: 0.3em;
+}
+
+.carre__texte {
+  max-width: var(--mesure);
+  margin-top: 0.6em;
+  font-size: var(--taille-info);
+  line-height: 1.3;
+}
+
+.carre__note {
+  margin-top: 0.6em;
+  font-size: var(--taille-petit);
+}
+
+.carre__liste li + li {
+  margin-top: 0.3em;
+}
+
+.carre__precision {
+  display: block;
+}
+
+.carre__heures {
+  white-space: nowrap;
+}
+
+/* Un numéro, une adresse, un compte ne se coupent jamais d'un tiret. */
+.carre a {
+  hyphens: manual;
+}
+
+.carre ::selection {
+  background: var(--fond);
+  color: var(--nuit);
+}
+
+.carre a:focus-visible {
+  outline: var(--filet) solid currentColor;
+  outline-offset: 0.15em;
+}
+
+/* Le lien qui fait de toute la case une cible : sa surface la couvre, arrondi compris. */
+.carre__lien::after {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  content: "";
+}
+
+.carre--lien:has(.carre__lien:focus-visible) {
+  outline: var(--filet) solid var(--fond);
+  outline-offset: calc(-1 * var(--filet));
+}
+
+/* Le contour du lien est remplacé par celui de la case entière : un seul cadre, autour de toute la cible. */
+.carre--lien .carre__lien:focus-visible {
+  outline: none;
+}
+
+/* Au survol, la case s'allume de la couleur du mur, et sa pastille passe au noir. */
+@media (hover: hover) and (pointer: fine) {
+  .carre--lien:hover {
+    background: var(--fond);
+    color: var(--nuit);
+  }
+
+  .carre--lien:hover .carre__titre {
+    background: var(--nuit);
+    color: var(--fond);
+  }
+}

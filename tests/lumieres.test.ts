@@ -1,7 +1,5 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { approcherEclats, couleursDeLettre, eclairerLettre } from "../src/navigateur/lumieres/coulisse-eclairage.ts";
-import { construireCoulisse, ecartEntreMots } from "../src/navigateur/lumieres/coulisse-grille.ts";
 import { bouleSousLePoint, construireGrille } from "../src/navigateur/lumieres/grille.ts";
 import { allumage } from "../src/navigateur/lumieres/allumage.ts";
 import { creerSpectacle } from "../src/navigateur/lumieres/spectacle.ts";
@@ -92,54 +90,3 @@ describe("le spectacle du mur", () => {
   });
 });
 
-describe("le menu écrit dans le mur", () => {
-  const MOTS = ["PROGRAMME", "RENDEZ-VOUS", "VENIR", "RÉSERVER"];
-
-  it("écrit une lettre par boule, un mot par rangée, à partir de la deuxième colonne", () => {
-    const grille = construireCoulisse(390, 780, MOTS, 370);
-    const lettres = grille.boules.filter((b) => b.lettre !== null);
-    assert.equal(lettres.length, MOTS.join("").length);
-    MOTS.forEach((mot, numero) => {
-      const place = grille.places[numero];
-      assert.ok(place !== undefined);
-      const ecrit = lettres.filter((b) => b.lettre?.mot === numero).sort((a, b) => a.col - b.col);
-      assert.equal(ecrit.map((b) => b.lettre?.caractere).join(""), mot);
-      assert.ok(ecrit.every((b) => b.rang === place.rang));
-      assert.equal(ecrit[0]?.col, 1);
-    });
-  });
-
-  it("fait tenir le mot le plus long dans la partie du mur que la page découvre", () => {
-    for (const [largeur, decouverte] of [[390, 370], [1440, 1036.8]] as const) {
-      const grille = construireCoulisse(largeur, 800, MOTS, decouverte);
-      const fin = grille.origineX + (1 + "RENDEZ-VOUS".length) * grille.cote;
-      assert.ok(fin <= decouverte, `${fin} > ${decouverte}`);
-    }
-  });
-
-  it("laisse des rangées vides entre les mots quand l'écran est haut, aucune s'il est très bas", () => {
-    assert.equal(ecartEntreMots(4, 20), 3);
-    assert.equal(ecartEntreMots(4, 10), 2);
-    assert.equal(ecartEntreMots(4, 6), 1);
-    assert.equal(ecartEntreMots(4, 3), 1);
-  });
-
-  it("change la couleur des mots lettre après lettre, sauf sans mouvement", () => {
-    assert.deepEqual(couleursDeLettre(1, 0, 3.5, true), [1, 1, 0]);
-    const [a, b] = couleursDeLettre(0, 0, 3.05, false);
-    assert.notEqual(a, b);
-    assert.ok((couleursDeLettre(0, 0, 3.1, false)[2]) > (couleursDeLettre(0, 5, 3.1, false)[2]));
-  });
-
-  it("éclaire le mot visé et baisse les autres", () => {
-    const eclats = [0, 0, 0];
-    approcherEclats(eclats, 1, 1, false);
-    assert.ok((eclats[1] ?? 0) > 0.99 && eclats[0] === 0);
-    const sortie = sortieEteinte();
-    const lettre = (mot: number) => ({ mot, place: 0, caractere: "A", ordre: 0 });
-    eclairerLettre(lettre(1), 5, eclats, false, sortie);
-    const vise = sortie.niveau;
-    eclairerLettre(lettre(0), 5, eclats, false, sortie);
-    assert.ok(vise > sortie.niveau);
-  });
-});

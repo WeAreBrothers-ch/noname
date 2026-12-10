@@ -140,13 +140,13 @@ function poser(ctx: CanvasRenderingContext2D, image: HTMLCanvasElement | undefin
 
 /**
  * Une case : le fond, la teinte a, la teinte b mélangée par-dessus, le
- * blanc, ce qui est dans la boule (une lettre du menu), puis les reflets.
+ * blanc, puis les reflets.
  * Les parts sont calculées pour que la somme donne exactement le niveau
  * voulu de chaque teinte.
  */
 export function poserBoule(
   ctx: CanvasRenderingContext2D, images: ImagesBoule, px: number, py: number, l: number, h: number,
-  sortie: Sortie, dedans?: () => void,
+  sortie: Sortie,
 ): void {
   ctx.globalAlpha = 1;
   ctx.drawImage(images.fond, px, py, l, h);
@@ -155,7 +155,6 @@ export function poserBoule(
   poser(ctx, images.couleurs[sortie.a], partA, px, py, l, h);
   poser(ctx, images.couleurs[sortie.b], partB, px, py, l, h);
   poser(ctx, images.blanche, sortie.blanc, px, py, l, h);
-  dedans?.();
   ctx.globalAlpha = 1;
   ctx.drawImage(images.reflets, px, py, l, h);
 }

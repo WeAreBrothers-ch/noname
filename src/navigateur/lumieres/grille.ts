@@ -1,8 +1,11 @@
 /* La grille du grand mur : des boules de 64 à 128 pixels, quatorze sur la
    largeur d'un écran moyen, avec une rangée et une colonne qui débordent de
    chaque côté pour que le mur continue au-delà du bord. Une boule est
-   toujours au centre exact du mur, comme dans le mur dessiné en CSS
-   (mur.css) : la toile prend sa place sans que rien ne bouge. */
+   toujours au milieu de l'écran visible, comme dans le mur dessiné en CSS
+   (mur.css) : la toile prend sa place sans que rien ne bouge. Sur un
+   téléphone, le mur est aussi haut que l'écran barres repliées, mais sa
+   boule du milieu est au milieu de l'écran barres dépliées, là où est le
+   bouton NO NAME (carres.css). */
 
 import type { BouleMur, GrilleMur } from "./types.ts";
 
@@ -17,14 +20,24 @@ function impair(n: number): number {
   return n % 2 === 0 ? n + 1 : n;
 }
 
-/** `finesse` : pixels de toile par pixel CSS. */
-export function construireGrille(largeur: number, hauteur: number, finesse: number): GrilleMur {
-  const cote = Math.min(COTE_MAX, Math.max(COTE_MIN, largeur / BOULES_SUR_LA_LARGEUR));
+/** La largeur d'une boule, en pixels CSS, sur un mur de cette largeur. */
+export function coteDesBoules(largeur: number): number {
+  return Math.min(COTE_MAX, Math.max(COTE_MIN, largeur / BOULES_SUR_LA_LARGEUR));
+}
+
+/**
+ * `finesse` : pixels de toile par pixel CSS ; `centreY` : la hauteur (pixels
+ * CSS) du milieu de la boule centrale, au milieu du mur par défaut.
+ */
+export function construireGrille(largeur: number, hauteur: number, finesse: number, centreY = hauteur / 2): GrilleMur {
+  const cote = coteDesBoules(largeur);
   const haut = cote * RAPPORT_HAUTEUR;
   const colonnes = impair(Math.ceil(largeur / cote) + 2);
-  const rangees = impair(Math.ceil(hauteur / haut) + 2);
+  /* Autant de rangées au-dessus qu'au-dessous de la boule centrale, plus une qui déborde. */
+  const demi = Math.ceil((Math.max(centreY, hauteur - centreY) - haut / 2) / haut) + 1;
+  const rangees = demi * 2 + 1;
   const origineX = (largeur - colonnes * cote) / 2;
-  const origineY = (hauteur - rangees * haut) / 2;
+  const origineY = centreY - haut / 2 - demi * haut;
   const boules: BouleMur[] = [];
   let distanceMax = 0;
   let etendue = 0;

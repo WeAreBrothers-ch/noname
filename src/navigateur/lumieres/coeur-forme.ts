@@ -1,8 +1,10 @@
 /* La forme du cœur que le mur dessine en attendant la musique (coeur.ts).
    Trois cœurs en boules, du plus petit au plus grand : le mur prend le plus
-   grand qui tient dans les boules qu'on voit en entier, au milieu. Autour,
-   le bord : les boules où le cœur se gonfle quand il bat. */
+   grand qui tient dans les boules qu'on voit en entier, autour du bouton NO
+   NAME (au milieu de l'écran, ou en haut de la page des infos d'un
+   téléphone). Autour, le bord : les boules où le cœur se gonfle quand il bat. */
 
+import type { Source } from "./rayons.ts";
 import type { GrilleMur } from "./types.ts";
 
 export const DEHORS = 0;
@@ -29,15 +31,24 @@ export interface FormeCoeur {
   readonly portee: number;
 }
 
-/** Combien de boules d'une rangée, ou d'une colonne, on voit presque en entier. */
-function vues(nombre: number, cote: number, origine: number): number {
+/** Les colonnes, ou les rangées, qu'on voit presque en entier : de la première à la dernière. */
+interface Plage {
+  readonly premier: number;
+  readonly dernier: number;
+}
+
+/** L'écran visible est centré sur le mur : il s'étend de 0 à la taille du mur moins deux fois sa marge. */
+function vues(nombre: number, cote: number, origine: number): Plage {
   const etendue = nombre * cote + 2 * origine;
-  let n = 0;
+  let premier = nombre;
+  let dernier = -1;
   for (let i = 0; i < nombre; i += 1) {
     const debut = origine + i * cote;
-    if (Math.min(debut + cote, etendue) - Math.max(debut, 0) >= cote * PART_VUE) n += 1;
+    if (Math.min(debut + cote, etendue) - Math.max(debut, 0) < cote * PART_VUE) continue;
+    premier = Math.min(premier, i);
+    dernier = i;
   }
-  return n;
+  return { premier, dernier };
 }
 
 const largeurDe = (coeur: readonly string[]): number => coeur[0]?.length ?? 0;
@@ -54,21 +65,31 @@ function rangeeDuMilieu(coeur: readonly string[]): number {
   return total === 0 ? 0 : Math.round(somme / total);
 }
 
-/** Le cœur tient dans les boules vues, posé au milieu, son centre de gravité sur la rangée du milieu. */
-function tient(coeur: readonly string[], colonnesVues: number, rangeesVues: number): boolean {
-  const milieu = rangeeDuMilieu(coeur);
-  return largeurDe(coeur) <= colonnesVues && 2 * Math.max(milieu, coeur.length - 1 - milieu) + 1 <= rangeesVues;
+/** La boule du milieu du bouton : la colonne et la rangée du mur où tombe le centre du cœur. */
+interface Milieu {
+  readonly col: number;
+  readonly rang: number;
 }
 
-function choisir(grille: GrilleMur): readonly string[] {
-  const colonnesVues = vues(grille.colonnes, grille.cote, grille.origineX);
-  const rangeesVues = vues(grille.rangees, grille.haut, grille.origineY);
-  return COEURS.filter((coeur) => tient(coeur, colonnesVues, rangeesVues)).at(-1) ?? COEURS[0] ?? [];
+/** La première colonne et la première rangée du cœur : son milieu sur celui du bouton, son centre de gravité sur sa rangée. */
+function coin(coeur: readonly string[], milieu: Milieu): Milieu {
+  return { col: milieu.col - (largeurDe(coeur) - 1) / 2, rang: milieu.rang - rangeeDuMilieu(coeur) };
 }
 
-function poserLeCoeur(grille: GrilleMur, coeur: readonly string[], roles: Uint8Array): void {
-  const premiereCol = (grille.colonnes - 1) / 2 - (largeurDe(coeur) - 1) / 2;
-  const premierRang = (grille.rangees - 1) / 2 - rangeeDuMilieu(coeur);
+/** Le cœur, posé sur le bouton, tient dans les boules vues. */
+function tient(coeur: readonly string[], milieu: Milieu, colonnes: Plage, rangees: Plage): boolean {
+  const { col, rang } = coin(coeur, milieu);
+  return col >= colonnes.premier && col + largeurDe(coeur) - 1 <= colonnes.dernier && rang >= rangees.premier && rang + coeur.length - 1 <= rangees.dernier;
+}
+
+function choisir(grille: GrilleMur, milieu: Milieu): readonly string[] {
+  const colonnes = vues(grille.colonnes, grille.cote, grille.origineX);
+  const rangees = vues(grille.rangees, grille.haut, grille.origineY);
+  return COEURS.filter((coeur) => tient(coeur, milieu, colonnes, rangees)).at(-1) ?? COEURS[0] ?? [];
+}
+
+function poserLeCoeur(grille: GrilleMur, coeur: readonly string[], milieu: Milieu, roles: Uint8Array): void {
+  const { col: premiereCol, rang: premierRang } = coin(coeur, milieu);
   coeur.forEach((ligne, j) => {
     [...ligne].forEach((signe, i) => {
       const col = premiereCol + i;
@@ -88,9 +109,11 @@ function poserLeBord(grille: GrilleMur, roles: Uint8Array): void {
   }
 }
 
-export function formeDuCoeur(grille: GrilleMur): FormeCoeur {
+/** Le cœur autour du bouton, dont `centre` donne la place en boules depuis le centre du mur (au centre par défaut). */
+export function formeDuCoeur(grille: GrilleMur, centre: Source = { x: 0, y: 0 }): FormeCoeur {
   const roles = new Uint8Array(grille.boules.length);
-  poserLeCoeur(grille, choisir(grille), roles);
+  const milieu: Milieu = { col: (grille.colonnes - 1) / 2 + Math.round(centre.x), rang: (grille.rangees - 1) / 2 + Math.round(centre.y) };
+  poserLeCoeur(grille, choisir(grille, milieu), milieu, roles);
   poserLeBord(grille, roles);
   const membres = grille.boules.filter((boule) => roles[boule.index] === DEDANS);
   const x = membres.reduce((somme, boule) => somme + boule.x, 0) / Math.max(1, membres.length);

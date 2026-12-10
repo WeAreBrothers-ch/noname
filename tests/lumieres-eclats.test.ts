@@ -82,6 +82,21 @@ describe("le mur ne clignote jamais plus de trois fois par seconde sur la musiqu
     for (const taille of [2, 3]) assert.ok(pireBloc(touche, taille) <= CHANGEMENTS_PERMIS, `${pireBloc(touche, taille)} changements, blocs de ${taille}`);
   });
 
+  it("avec le bouton NO NAME qui envoie ses rayons à chaque temps, au milieu du mur", () => {
+    const rayons = rejouer(20, { musique: { piste, bascules: [0] }, bouton: () => ({ x: 0, y: 0 }) });
+    assert.ok(pireBoule(rayons.series) <= CHANGEMENTS_PERMIS, `${pireBoule(rayons.series)} changements dans une seconde`);
+    for (const taille of [2, 3]) assert.ok(pireBloc(rayons, taille) <= CHANGEMENTS_PERMIS, `${pireBloc(rayons, taille)} changements, blocs de ${taille}`);
+  });
+
+  it("même quand la page des infos défile et emmène le bouton, et qu'on le survole sans cesse", () => {
+    /* Le bouton monte d'une boule tous les dixièmes de seconde, puis redescend : ses anneaux ne bougent qu'aux temps. */
+    const bouton = (maintenant: number): { x: number; y: number } => ({ x: 0, y: 4 - Math.abs(((maintenant / 100) % 16) - 8) });
+    const touchers = Array.from({ length: 60 }, (_, n) => 4000 + n * 230);
+    const defile = rejouer(20, { musique: { piste, bascules: [0] }, bouton, touchers });
+    assert.ok(pireBoule(defile.series) <= CHANGEMENTS_PERMIS, `${pireBoule(defile.series)} changements dans une seconde`);
+    for (const taille of [2, 3]) assert.ok(pireBloc(defile, taille) <= CHANGEMENTS_PERMIS, `${pireBloc(defile, taille)} changements, blocs de ${taille}`);
+  });
+
   it("même quand on coupe et remet la musique sans cesse en touchant le mur", () => {
     const bascules = Array.from({ length: 40 }, (_, n) => 2500 + n * 300);
     const touchers = Array.from({ length: 40 }, (_, n) => 2000 + n * 250);

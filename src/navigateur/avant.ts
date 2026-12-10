@@ -7,7 +7,7 @@
    erreur), la classe tombe et le mur en CSS s'allume. Une fois la toile en
    place, elle recouvre le mur en CSS : la classe n'y change plus rien.
    Il pose aussi la classe avec-script, qui fait paraître le bouton Son
-   (barre.css) : sans script, pas de musique, donc pas de bouton. */
+   (son.css) : sans script, pas de musique, donc pas de bouton. */
 
 {
   const SECOURS_MS = 4000;

@@ -7,10 +7,12 @@
    - Sur la musique, la cadence choisit pour chaque phrase un des tableaux
      qui frappent (tableaux-musique.ts). Le dernier temps d'une phrase, le
      mur retient son souffle ; le premier de la suivante, il s'allume tout
-     entier. */
+     entier. Entre les deux, le bouton NO NAME envoie ses anneaux de
+     couleur autour de lui (rayons.ts) et bat sur chaque temps. */
 
 import { borner, frac, instantNul, type Tableau } from "./motifs.ts";
 import { anneaux, bandes, chenillard, damier, paillettes, phares, uni } from "./tableaux.ts";
+import { rayonner, type Source } from "./rayons.ts";
 import { etincelles, ouverture, PROGRAMME_MUSICAL, souffle } from "./tableaux-musique.ts";
 import { teinteAuRang } from "./teintes.ts";
 import type { BouleMur, Cadence, GrilleMur, Sortie } from "./types.ts";
@@ -65,8 +67,14 @@ function sombrePuisVive([a, b]: readonly [number, number]): readonly [number, nu
   return teinteAuRang(a).clarte <= teinteAuRang(b).clarte ? [a, b] : [b, a];
 }
 
+/** Le dernier temps d'une phrase : le mur retient son souffle, le bouton aussi. */
+const estUnSouffle = (t: number): boolean => t - Math.floor(t / DUREE_TABLEAU) * DUREE_TABLEAU >= DUREE_TABLEAU - 1;
+
+/** La lumière d'un temps tient jusqu'au suivant ; plus longtemps dans les passages calmes. */
+const sursautDuTemps = (t: number, energie: number): number => Math.exp(-frac(t) * (1.4 + energie));
+
 /** Sur la musique : tout ce qui s'allume part d'un temps. */
-function jouerSurLaMusique(t: number, base: number, boule: BouleMur, sortie: Sortie, grille: GrilleMur, cadence: Cadence): void {
+function jouerSurLaMusique(t: number, base: number, boule: BouleMur, sortie: Sortie, grille: GrilleMur, cadence: Cadence, source: Source | null): void {
   const k = Math.floor(t / DUREE_TABLEAU);
   const local = t - k * DUREE_TABLEAU;
   const n = Math.floor(t);
@@ -75,19 +83,26 @@ function jouerSurLaMusique(t: number, base: number, boule: BouleMur, sortie: Sor
   instant.energie = borner(cadence.energie(n));
   instant.force = borner(cadence.frappe(n));
   instant.claque = borner(cadence.claque(n));
-  /* La lumière d'un temps tient jusqu'au suivant ; plus longtemps dans les passages calmes. */
-  instant.sursaut = Math.exp(-frac(t) * (1.4 + instant.energie));
+  instant.sursaut = sursautDuTemps(t, instant.energie);
   const [sombre, vive] = sombrePuisVive(teintesDuTableau(k, base));
   let tableau = PROGRAMME_MUSICAL[cadence.tableau(k) % PROGRAMME_MUSICAL.length] ?? etincelles;
   if (local < 1) tableau = ouverture;
-  else if (local >= DUREE_TABLEAU - 1) tableau = souffle;
+  else if (estUnSouffle(t)) tableau = souffle;
   tableau(boule, instant, sombre, vive, sortie, grille);
+  if (source !== null && tableau !== souffle) rayonner(n, instant.sursaut, base, boule, source, sortie);
 }
 
-/** Le mur au battement t de la cadence qu'il suit. */
-export function jouerSpectacle(t: number, base: number, boule: BouleMur, sortie: Sortie, grille: GrilleMur, cadence: Cadence): void {
-  if (cadence.musicale) jouerSurLaMusique(t, base, boule, sortie, grille, cadence);
+/** Le mur au battement t de la cadence qu'il suit ; `source` : le bouton qui envoie ses rayons sur la musique, s'il y en a un. */
+export function jouerSpectacle(t: number, base: number, boule: BouleMur, sortie: Sortie, grille: GrilleMur, cadence: Cadence, source: Source | null): void {
+  if (cadence.musicale) jouerSurLaMusique(t, base, boule, sortie, grille, cadence, source);
   else jouerSansMusique(t, base, boule, sortie, grille, cadence);
+}
+
+/** Le battement du bouton sur la musique, de 0 à 1 : plein au temps, plus fort quand la grosse caisse tape ; rien pendant le souffle. */
+export function poulsSurLaMusique(t: number, cadence: Cadence): number {
+  if (estUnSouffle(t)) return 0;
+  const n = Math.floor(t);
+  return sursautDuTemps(t, borner(cadence.energie(n))) * (0.55 + 0.45 * borner(cadence.frappe(n)));
 }
 
 /** L'éclat blanc d'une boule que l'anneau d'un toucher atteint sur la musique : plein au temps, puis retombe. */

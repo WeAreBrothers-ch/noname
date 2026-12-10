@@ -1,22 +1,21 @@
-/* Le spectacle du mur : à l'arrivée, il s'allume en vague depuis le centre
-   (« Le mur s'allume », choix d'Eliott du 04.12.2026), puis ses tableaux
-   s'enchaînent en rythme : à 120 battements par minute, ou sur la musique
-   quand elle joue (demande d'Eliott du 07.12.2026). Toucher le mur le
-   repeint : un anneau part du doigt et décale toutes ses teintes. Quand la
-   musique part ou s'arrête, un anneau part du centre, sans changer les
-   teintes : derrière lui, le mur a pris la nouvelle cadence (anneau.ts) ;
-   au premier départ, l'explosion du cœur en tient lieu (scene.ts).
-   Sur la musique, un toucher attend le temps suivant. Un anneau par
-   seconde au plus : plus rapprochés, ils feraient clignoter l'écran
-   (WCAG 2.3.1). Sans mouvement (réglage du système), le mur reste allumé
-   d'une seule teinte et le toucher la change. Rien ici ne touche à la
-   page : le temps est donné en paramètre. */
+/* Le spectacle du mur : il s'allume en vague depuis le centre (choix
+   d'Eliott du 04.12.2026), puis ses tableaux s'enchaînent à 120 battements
+   par minute, ou sur la musique quand elle joue (07.12.2026). Toucher le
+   mur le repeint : un anneau part du doigt et décale ses teintes. Quand la
+   musique part ou s'arrête, un anneau part du centre et le mur prend la
+   nouvelle cadence derrière lui (anneau.ts) ; au premier départ,
+   l'explosion du cœur en tient lieu (scene.ts). Sur la musique, un toucher
+   attend le temps suivant, et le bouton NO NAME envoie ses rayons à chaque
+   temps (rayons.ts). Un anneau par seconde au plus (WCAG 2.3.1). Sans
+   mouvement, le mur reste d'une seule teinte et le toucher la change. Le
+   temps et la place du bouton sont donnés en paramètre. */
 
 import { allumageDeLaBoule, finDeLAllumage } from "./allumage.ts";
-import { anneauFini, creerAnneau, passageVide, passer, type Anneau } from "./anneau.ts";
+import { anneauFini, creerAnneau, passageVide, passer, viderPassage, type Anneau } from "./anneau.ts";
 import { cadenceLibre } from "./cadence.ts";
 import { instantNul } from "./motifs.ts";
-import { DUREE_TABLEAU, eclatDeFront, jouerSpectacle, teintesDuTableau } from "./programme.ts";
+import { DUREE_TABLEAU, eclatDeFront, jouerSpectacle, poulsSurLaMusique, teintesDuTableau } from "./programme.ts";
+import { creerVisee, type Source } from "./rayons.ts";
 import { uni } from "./tableaux.ts";
 import { suivreLesTemps } from "./temps.ts";
 import type { BouleMur, Cadence, GrilleMur, Sortie } from "./types.ts";
@@ -36,8 +35,12 @@ export interface Spectacle {
   toucher(x: number, y: number, maintenant: number): boolean;
   /** Le mur suit cette cadence (la musique), ou reprend la sienne (null), derrière un anneau parti du centre, ou aussitôt. */
   suivre(cadence: Cadence | null, maintenant: number, aussitot?: boolean): void;
-  /** La teinte principale du moment (rang dans TEINTES), que la barre reprend. */
+  /** La teinte principale du moment (rang dans TEINTES), que le bouton NO NAME reprend. */
   teinte(maintenant: number): number;
+  /** Le battement du bouton NO NAME sur la musique, de 0 (sans musique, sans mouvement) à 1. */
+  pouls(maintenant: number): number;
+  /** Le bouton NO NAME est là, en boules depuis le centre du mur, ou nulle part. */
+  viser(source: Source | null): void;
   etat(boule: BouleMur, maintenant: number, sortie: Sortie, grille: GrilleMur): void;
 }
 
@@ -59,6 +62,7 @@ export function creerSpectacle(baseDepart: number, sansMouvementDepart: boolean)
   let dernierAnneau = Number.NEGATIVE_INFINITY;
   const suivi = suivreLesTemps();
   const ici = passageVide();
+  const visee = creerVisee();
 
   const secondes = (maintenant: number): number => (maintenant - debut) / 1000;
   /** Ce vers quoi va le mur : la cadence demandée, celle de l'anneau qui passe, ou la sienne. */
@@ -115,7 +119,6 @@ export function creerSpectacle(baseDepart: number, sansMouvementDepart: boolean)
     },
 
     immobile: () => sansMouvement,
-
     regler(reduit) {
       sansMouvement = reduit;
       valider();
@@ -129,6 +132,7 @@ export function creerSpectacle(baseDepart: number, sansMouvementDepart: boolean)
     avancer(maintenant, grille) {
       const musique = [anneau?.cadence, enAttente, cadence].find((c) => c?.musicale === true) ?? null;
       const auTemps = suivi.regarder(musique, maintenant);
+      if (auTemps) visee.retenir();
       if (anneau !== null && anneauFini(anneau, maintenant, suivi.temps, grille.distanceMax)) valider();
       lancerLeToucher(maintenant, auTemps);
       lancerSiPossible(maintenant, auTemps);
@@ -164,14 +168,16 @@ export function creerSpectacle(baseDepart: number, sansMouvementDepart: boolean)
       return teintesDuTableau(k, base + decalage)[0];
     },
 
+    pouls(maintenant) {
+      if (sansMouvement || !cadence.musicale || secondes(maintenant) < finIntro) return 0;
+      return poulsSurLaMusique(cadence.battement(maintenant), cadence);
+    },
+
+    viser: (source) => visee.viser(source),
     etat(boule, maintenant, sortie, grille) {
       const s = secondes(maintenant);
       if (anneau !== null) passer(anneau, boule.x, boule.y, maintenant, suivi.temps, ici);
-      else {
-        ici.derriere = false;
-        ici.front = false;
-        ici.crete = 0;
-      }
+      else viderPassage(ici);
       const baseIci = ici.derriere && anneau !== null ? base + anneau.decalage : base;
       const cadenceIci = ici.derriere && anneau !== null ? anneau.cadence : cadence;
       const [a, b] = teintesDuTableau(0, baseIci);
@@ -181,7 +187,7 @@ export function creerSpectacle(baseDepart: number, sansMouvementDepart: boolean)
         sortie.niveau = allumageDeLaBoule(boule, s);
       } else {
         const t = cadenceIci.battement(maintenant);
-        jouerSpectacle(t, baseIci, boule, sortie, grille, cadenceIci);
+        jouerSpectacle(t, baseIci, boule, sortie, grille, cadenceIci, visee.source());
         if (ici.front) eclatDeFront(t, sortie);
       }
       if (ici.crete > 0) {

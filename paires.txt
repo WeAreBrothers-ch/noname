@@ -1,30 +1,41 @@
 # texte | fond | rôle
-# Mur, pied de page et mentions, sur le noir des alvéoles
+# Texte de la page sur le noir des alvéoles du mur (aperçu sans police, mentions)
+--blanc | --panneau | courant
 --blanc | --nuit | courant
---blanc-doux | --nuit | courant
-# Boutons gris de la barre du haut (R11), lettres à points de 22 px au moins
---nuit | --blanc-doux | contenu
 # Lien d'évitement (focus clavier)
 --nuit | --blanc | courant
-# Rubriques : texte noir sur chacune des dix teintes du cycle du mur (courant),
-# et la teinte sur le noir des liens d'action, libellés courts en graisse 650 (contenu)
+# Carrés de la page des infos (09.12.2026) : lettres blanches sur le noir, bordure dans la teinte claire (ligne « --blanc | --nuit » plus haut) ;
+# un carré qui mène quelque part se remplit de sa teinte claire au survol, lettres noires (courant), comme la page introuvable ;
+# le bouton Son : lettres dans la teinte claire, sur le noir (courant)
 --nuit | oklch(0.822 0.16 152.6) | courant
-oklch(0.822 0.16 152.6) | --nuit | contenu
---nuit | oklch(0.825 0.13 204.6) | courant
-oklch(0.825 0.13 204.6) | --nuit | contenu
---nuit | oklch(0.837 0.09 237.5) | courant
-oklch(0.837 0.09 237.5) | --nuit | contenu
---nuit | oklch(0.842 0.075 266.5) | courant
-oklch(0.842 0.075 266.5) | --nuit | contenu
---nuit | oklch(0.852 0.109 317.4) | courant
-oklch(0.852 0.109 317.4) | --nuit | contenu
---nuit | oklch(0.852 0.089 354.1) | courant
-oklch(0.852 0.089 354.1) | --nuit | contenu
---nuit | oklch(0.847 0.081 22.7) | courant
-oklch(0.847 0.081 22.7) | --nuit | contenu
---nuit | oklch(0.85 0.081 36.3) | courant
-oklch(0.85 0.081 36.3) | --nuit | contenu
---nuit | oklch(0.847 0.1 59.9) | courant
-oklch(0.847 0.1 59.9) | --nuit | contenu
---nuit | oklch(0.84 0.156 94) | courant
-oklch(0.84 0.156 94) | --nuit | contenu
+oklch(0.822 0.16 152.6) | --nuit | courant
+--nuit | oklch(0.83 0.13 204.6) | courant
+oklch(0.83 0.13 204.6) | --nuit | courant
+--nuit | oklch(0.846 0.074 266.5) | courant
+oklch(0.846 0.074 266.5) | --nuit | courant
+--nuit | oklch(0.856 0.107 317.4) | courant
+oklch(0.856 0.107 317.4) | --nuit | courant
+--nuit | oklch(0.856 0.087 354.1) | courant
+oklch(0.856 0.087 354.1) | --nuit | courant
+--nuit | oklch(0.853 0.078 22.7) | courant
+oklch(0.853 0.078 22.7) | --nuit | courant
+# Bouton NO NAME : lettres vives sur le noir, au repos et au plus fort du temps (pouls : plus claires, moins colorées),
+# et noires sur le vif au survol (gros)
+oklch(0.8 0.2 152.6) | --nuit | gros
+oklch(0.92 0.09 152.6) | --nuit | gros
+--nuit | oklch(0.8 0.2 152.6) | gros
+oklch(0.8 0.135 204.6) | --nuit | gros
+oklch(0.92 0.0608 204.6) | --nuit | gros
+--nuit | oklch(0.8 0.135 204.6) | gros
+oklch(0.72 0.14 266.5) | --nuit | gros
+oklch(0.84 0.063 266.5) | --nuit | gros
+--nuit | oklch(0.72 0.14 266.5) | gros
+oklch(0.72 0.22 317.4) | --nuit | gros
+oklch(0.84 0.099 317.4) | --nuit | gros
+--nuit | oklch(0.72 0.22 317.4) | gros
+oklch(0.74 0.18 354.1) | --nuit | gros
+oklch(0.86 0.081 354.1) | --nuit | gros
+--nuit | oklch(0.74 0.18 354.1) | gros
+oklch(0.7 0.19 22.7) | --nuit | gros
+oklch(0.82 0.0855 22.7) | --nuit | gros
+--nuit | oklch(0.7 0.19 22.7) | gros
