@@ -14,6 +14,7 @@ import { demarrerMur, type MurAllume } from "./lumieres/mur.ts";
 import { initSon } from "./musique/son.ts";
 import { initNom } from "./nom.ts";
 import type { Vue } from "../commun/vues.ts";
+import { initTheme } from "./theme.ts";
 import { initVues } from "./vues.ts";
 
 function signaler(nom: string, erreur: unknown): void {
@@ -72,4 +73,5 @@ lancer("musique", () =>
     attenteDuCoeur: () => mur?.attenteDuCoeur() ?? 0,
   }),
 );
+lancer("pastille clair / sombre", initTheme);
 lancer("fraîcheur du programme", () => initFraicheur(new Date(), recaler));

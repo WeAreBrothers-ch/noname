@@ -12,7 +12,7 @@ import { ADRESSE_DE_LA_VUE, TITRE_DE_LA_VUE, type Vue } from "../../commun/vues.
 import { gabaritNom, TEINTE_DE_DEPART } from "./nom.ts";
 import { echapper } from "./outils.ts";
 
-const FEUILLES = ["polices", "jetons", "base", "mur", "nom", "son", "infos", "bloc", "bloc-image", "signes"] as const;
+const FEUILLES = ["polices", "jetons", "base", "mur", "nom", "son", "infos", "bloc", "bloc-image", "signes", "arrivee"] as const;
 
 /** Les feuilles de style, liées une par une depuis la racine du site. */
 export function feuillesDeStyle(feuilles: readonly string[] = FEUILLES): string {
@@ -28,6 +28,8 @@ export interface DonneesDocument {
   readonly phrase: string;
   readonly valableJusquA?: Date;
   readonly blocs: string;
+  /** La page d'arrivée (gabarits/arrivee.ts) : adresse, horaires, e-mail, Instagram, pastille clair / sombre. */
+  readonly arrivee: string;
   /** Le bouton Son (gabarits/son.ts) : vide sans musique. */
   readonly son: string;
   readonly jsonLd: string;
@@ -39,7 +41,7 @@ function entete(d: DonneesDocument, titre: string, adresse: string): string {
 <title>${echapper(titre)}</title>
 <meta name="description" content="${echapper(d.description)}">
 <link rel="canonical" href="${echapper(adresse)}">
-<meta name="theme-color" content="#040404">
+<meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_CH">
 <meta property="og:site_name" content="No Name">
@@ -53,6 +55,7 @@ function entete(d: DonneesDocument, titre: string, adresse: string): string {
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/polices/swissposters-vf.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/polices/special-elite.woff2" as="font" type="font/woff2" crossorigin>
 <script src="/js/navigateur/avant.js"></script>
 ${feuillesDeStyle()}
@@ -75,6 +78,7 @@ ${entete(d, titre, adresse)}
 <h1 class="visuellement-cache">No Name</h1>
 <p class="tete__phrase visuellement-cache">${echapper(d.phrase)}</p>
 </header>
+${d.arrivee}
 <main id="contenu" class="infos ${TEINTE_DE_DEPART}" tabindex="-1">
 ${gabaritNom(d.vue)}
 ${d.blocs}

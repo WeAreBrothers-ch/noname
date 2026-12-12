@@ -50,3 +50,16 @@
   descent-override: 18%;
   line-gap-override: 0%;
 }
+
+/* Swissposters VAR (newglyph), la police du bouton NO NAME (maquette
+   d'Anaïs du 12.12.2026) : variable, réglée en Semi Condensed Semi Bold
+   Tall Italic dans nom.css. Seulement pour le nom : attendre la police (block)
+   évite d'afficher NO NAME dans une autre police une fraction de seconde. */
+@font-face {
+  font-family: "Swissposters";
+  src: url("../polices/swissposters-vf.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 50% 100%;
+  font-style: normal;
+  font-display: block;
+}

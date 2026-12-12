@@ -12,6 +12,7 @@ import { prochaineNuit, soireesAVenir, soireesPassees } from "../commun/calendri
 import { phraseProchaineNuit } from "../commun/prochaine-nuit.ts";
 import type { ContenuClub, Nuit } from "../commun/types.ts";
 import { ADRESSE_DE_LA_VUE, type Vue } from "../commun/vues.ts";
+import { gabaritArrivee } from "./gabarits/arrivee.ts";
 import { blocsArchives, piecesArchives } from "./gabarits/archives.ts";
 import { rendreLesBlocs, type Morceau } from "./gabarits/bloc.ts";
 import { blocAppeler, blocEcrire, blocInstagram, blocOuvert, blocReserver, blocsVenir } from "./gabarits/blocs-club.ts";
@@ -94,6 +95,7 @@ export async function construire({ maintenant, env, dossierContenu, dossierMusiq
     phrase: phraseProchaineNuit(nuit),
     ...(nuit === undefined ? {} : { valableJusquA: nuit.fin }),
     blocs: lesBlocs(contenu, nuit, maintenant),
+    arrivee: gabaritArrivee(reglages),
     son: gabaritSon(musique === undefined ? undefined : adressesMusique(musique)),
     jsonLd: donneesStructurees(reglages, aVenir, url),
   };

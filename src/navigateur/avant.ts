@@ -13,5 +13,11 @@
   const SECOURS_MS = 4000;
   const racine = document.documentElement;
   racine.classList.add("mur-a-allumer", "avec-script");
+  /* Le mode choisi avec la pastille lors d'une visite précédente (theme.ts), posé avant le premier affichage : pas d'éclair blanc en mode sombre. */
+  try {
+    if (localStorage.getItem("noname-theme") === "sombre") racine.dataset["theme"] = "sombre";
+  } catch {
+    /* Stockage refusé : le mode clair, celui de la maquette. */
+  }
   setTimeout(() => racine.classList.remove("mur-a-allumer"), SECOURS_MS);
 }

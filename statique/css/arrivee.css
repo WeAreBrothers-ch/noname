@@ -1,0 +1,330 @@
+/* La page d'arrivée (maquette d'Anaïs du 12.12.2026, gabarits/arrivee.ts) :
+   une grille de huit colonnes, marges et gouttières de 20 px, en Helvetica
+   Neue grasse, noir sur blanc (mode clair) ou blanc sur noir (mode
+   sombre, avec la pastille). La pastille en haut à gauche ; l'adresse sur
+   la 4e colonne, les horaires à côté, sur la 7e ; en bas, l'e-mail sous
+   l'adresse et Instagram sous les horaires. Le bouton NO NAME au milieu.
+   Le mur de boules reste caché ici : il revient sur la page des infos. */
+
+:root {
+  --papier: #fff;
+  --encre: #000;
+  --gouttiere: 20px;
+  --taille-arrivee: clamp(1rem, 2.35vw, 2.25rem);
+}
+
+[data-theme="sombre"] {
+  --papier: #000;
+  --encre: #fff;
+}
+
+.arrivee {
+  display: none;
+}
+
+html[data-vue="accueil"],
+[data-vue="accueil"] body {
+  background: var(--papier);
+  scrollbar-color: var(--encre) var(--papier);
+}
+
+[data-vue="accueil"] .grand-mur,
+[data-vue="accueil"] .son {
+  visibility: hidden;
+}
+
+[data-vue="accueil"] .arrivee {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  grid-template-rows: auto 1fr auto;
+  column-gap: var(--gouttiere);
+  padding: var(--gouttiere);
+  color: var(--encre);
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: var(--taille-arrivee);
+  font-weight: 700;
+  line-height: 1.2;
+  pointer-events: none;
+  view-transition-name: arrivee;
+}
+
+.arrivee > * {
+  pointer-events: auto;
+}
+
+.arrivee a {
+  text-decoration: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .arrivee a:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 0.08em;
+  }
+}
+
+/* La pastille : un rond plein percé au milieu, encre sur papier ; en mode sombre, les deux s'inversent. */
+.pastille {
+  grid-column: 1;
+  grid-row: 1;
+  align-self: start;
+  width: calc(var(--taille-arrivee) * 2.55);
+  min-width: 2.75rem;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle closest-side, var(--papier) 0 36%, var(--encre) 37%);
+  color: var(--encre);
+  cursor: pointer;
+  transition: transform var(--duree-pression) var(--ease-out);
+}
+
+.pastille:focus-visible {
+  outline: var(--filet) solid var(--encre);
+  outline-offset: var(--filet);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pastille:active {
+    transform: scale(0.94);
+  }
+}
+
+/* La pastille ne marche qu'avec le script. */
+html:not(.avec-script) .pastille {
+  visibility: hidden;
+}
+
+.arrivee__adresse {
+  grid-column: 4 / span 3;
+  grid-row: 1;
+  font-style: normal;
+  white-space: nowrap;
+}
+
+/* Les horaires : le jour, l'ouverture, un trait qui prend la place libre, la fermeture. */
+.arrivee__horaires {
+  grid-column: 7 / -1;
+  grid-row: 1;
+  display: grid;
+  grid-template-columns: max-content max-content minmax(1em, 1fr) max-content;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.arrivee__jour,
+.arrivee__horaires dd {
+  display: contents;
+}
+
+.arrivee__horaires dt abbr {
+  text-decoration: none;
+}
+
+.arrivee__heure:first-child {
+  margin-left: 0.4em;
+}
+
+.arrivee__trait {
+  align-self: center;
+  height: 0;
+  margin-top: 0.08em;
+  border-top: max(2px, 0.07em) solid currentColor;
+}
+
+.arrivee__mail,
+.arrivee__instagram {
+  grid-row: 3;
+  align-self: end;
+  white-space: nowrap;
+}
+
+.arrivee__mail {
+  grid-column: 4 / span 3;
+}
+
+.arrivee__instagram {
+  grid-column: 7 / -1;
+}
+
+/* Le bouton NO NAME, au milieu de l'écran, aux proportions de la maquette. */
+[data-vue="accueil"] .nom {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  z-index: 3;
+  width: clamp(17.5rem, 58.75vw, 64rem);
+  height: auto;
+  margin: 0;
+  aspect-ratio: 698 / 213;
+  translate: -50% -50%;
+}
+
+[data-theme="sombre"][data-vue="accueil"] .nom {
+  --gelule: #fff;
+}
+
+/* Sur un téléphone, les huit colonnes sont trop étroites pour les infos côte
+   à côte : tout part de la 4e colonne, les horaires sous l'adresse,
+   Instagram sous l'e-mail. */
+@media (width < 48rem) {
+  [data-vue="accueil"] .arrivee {
+    grid-template-rows: auto auto 1fr auto auto;
+  }
+
+  .arrivee__adresse,
+  .arrivee__horaires,
+  .arrivee__mail,
+  .arrivee__instagram {
+    grid-column: 4 / -1;
+  }
+
+  .arrivee__horaires {
+    grid-row: 2;
+    margin-top: 0.8em;
+  }
+
+  .pastille {
+    grid-row: 1 / span 2;
+  }
+
+  .arrivee__mail {
+    grid-row: 4;
+  }
+
+  .arrivee__instagram {
+    grid-row: 5;
+  }
+}
+
+/* Le mur de boules irisées (image d'Anaïs du 12.12.2026, gabarits/arrivee.ts),
+   derrière tout le reste de l'accueil : des disques couleur papier au
+   liseré gris, traversés d'une bande arc-en-ciel granuleuse qui glisse
+   lentement d'un bord à l'autre, sur 8 temps à 124 BPM (3,87 s), chaque
+   boule à son propre moment. */
+.mur-irise {
+  display: none;
+}
+
+[data-vue="accueil"] .mur-irise {
+  /* Cinq boules sur la largeur d'un téléphone, comme sur l'image ; 9rem au plus sur un grand écran. */
+  --boule: min(9rem, (100vw - 4 * 4px) / 5);
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, var(--boule));
+  grid-auto-rows: var(--boule);
+  gap: 4px;
+  justify-content: center;
+  align-content: center;
+  overflow: clip;
+  pointer-events: none;
+}
+
+.boule {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--papier);
+  --lisere-fonce: #8f949e;
+  --lisere-clair: #c9ccd4;
+}
+
+/* Le liseré, par-dessus la bande. */
+.boule::after {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: 50%;
+  box-shadow:
+    inset 0 0 0 max(2px, calc(var(--boule) * 0.022)) var(--lisere-fonce),
+    inset 0 0 0 max(3px, calc(var(--boule) * 0.034)) var(--lisere-clair);
+  content: "";
+}
+
+/* La bande : un grand carré penché, dégradé en arc-en-ciel, avec le grain du site par-dessus. */
+.boule__bande {
+  position: absolute;
+  inset: -50%;
+  background:
+    linear-gradient(
+      var(--angle),
+      transparent calc(28% + var(--place)),
+      #fff4a3 calc(33% + var(--place)),
+      #ff9ec4 calc(37% + var(--place)),
+      #ff5fa0 calc(40% + var(--place)),
+      #8f6bff calc(44% + var(--place)),
+      #4f8dff calc(47% + var(--place)),
+      #4fe0ff calc(51% + var(--place)),
+      #b4ff8a calc(55% + var(--place)),
+      transparent calc(61% + var(--place))
+    );
+}
+
+/* Le grain, en lumière douce : il ne prend que sur la bande, le blanc (ou le noir) de la boule reste pur. */
+.boule::before {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: url("../grain.png") 0 0 / 128px 128px;
+  content: "";
+  mix-blend-mode: soft-light;
+  opacity: 0.9;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .boule__bande {
+    animation: bande 3.87s ease-in-out var(--retard) infinite alternate;
+  }
+}
+
+@keyframes bande {
+  from {
+    translate: calc(sin(var(--angle)) * -14%) calc(cos(var(--angle)) * 14%);
+  }
+
+  to {
+    translate: calc(sin(var(--angle)) * 14%) calc(cos(var(--angle)) * -14%);
+  }
+}
+
+/* En mode sombre, les boules sont noires et la bande garde ses couleurs. */
+[data-theme="sombre"] .boule {
+  --lisere-fonce: #5d616b;
+  --lisere-clair: #2c2f36;
+}
+
+
+/* Les variations des boules, tirées une fois pour toutes : l'angle de la bande
+   (en biais ou presque debout) sur un cycle de 5, sa place sur un cycle de 7,
+   le retard de son mouvement sur un cycle de 11. Les cycles premiers entre
+   eux évitent que deux boules voisines se répètent. */
+.boule:nth-child(5n + 1) { --angle: 152deg; }
+.boule:nth-child(5n + 2) { --angle: 96deg; }
+.boule:nth-child(5n + 3) { --angle: 165deg; }
+.boule:nth-child(5n + 4) { --angle: 84deg; }
+.boule:nth-child(5n + 5) { --angle: 141deg; }
+.boule:nth-child(7n + 1) { --place: -18%; }
+.boule:nth-child(7n + 2) { --place: 6%; }
+.boule:nth-child(7n + 3) { --place: -4%; }
+.boule:nth-child(7n + 4) { --place: 20%; }
+.boule:nth-child(7n + 5) { --place: -12%; }
+.boule:nth-child(7n + 6) { --place: 12%; }
+.boule:nth-child(7n + 7) { --place: 0%; }
+.boule:nth-child(11n + 1) { --retard: -0.00s; }
+.boule:nth-child(11n + 2) { --retard: -0.35s; }
+.boule:nth-child(11n + 3) { --retard: -0.70s; }
+.boule:nth-child(11n + 4) { --retard: -1.06s; }
+.boule:nth-child(11n + 5) { --retard: -1.41s; }
+.boule:nth-child(11n + 6) { --retard: -1.76s; }
+.boule:nth-child(11n + 7) { --retard: -2.11s; }
+.boule:nth-child(11n + 8) { --retard: -2.46s; }
+.boule:nth-child(11n + 9) { --retard: -2.82s; }
+.boule:nth-child(11n + 10) { --retard: -3.17s; }
+.boule:nth-child(11n + 11) { --retard: -3.52s; }

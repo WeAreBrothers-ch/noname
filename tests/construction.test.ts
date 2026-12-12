@@ -90,7 +90,9 @@ describe("construction du site", () => {
   it("garde l'ordre de lecture : la nuit, Réserver, Instagram, les soirées, les rendez-vous, Ouvert, Venir, Écrire", () => {
     /* Le contenu d'essai n'a que le numéro des réservations : pas de bloc Appeler. */
     const reperes = ["bloc--nuit", ">Réserver<", ">Instagram<", 'id="soiree-proche"', ">Salsa Night<", ">Ouvert<", ">Venir<", ">Écrire<"];
-    const places = reperes.map((repere) => infos.indexOf(repere));
+    /* Dans les infos seulement : la page d'arrivée, avant elles, a aussi son lien Instagram. */
+    const debut = infos.indexOf("<main");
+    const places = reperes.map((repere) => infos.indexOf(repere, debut));
     assert.ok(places.every((place) => place > 0), `absent : ${reperes.filter((_, rang) => (places[rang] ?? -1) < 0).join(", ")}`);
     assert.deepEqual([...places].sort((a, b) => a - b), places);
   });
