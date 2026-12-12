@@ -54,7 +54,7 @@ describe("fin de nuit", () => {
 });
 
 describe("dates écrites comme le club", () => {
-  it("écrit la date en grand des carrés", () => {
+  it("écrit la date en grand de la prochaine nuit", () => {
     assert.equal(jourEtMois("2026-12-03"), "03.12");
   });
 

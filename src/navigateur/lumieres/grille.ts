@@ -5,7 +5,7 @@
    (mur.css) : la toile prend sa place sans que rien ne bouge. Sur un
    téléphone, le mur est aussi haut que l'écran barres repliées, mais sa
    boule du milieu est au milieu de l'écran barres dépliées, là où est le
-   bouton NO NAME (carres.css). */
+   bouton NO NAME (infos.css). */
 
 import type { BouleMur, GrilleMur } from "./types.ts";
 

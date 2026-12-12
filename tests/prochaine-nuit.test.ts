@@ -21,7 +21,7 @@ describe("la prochaine nuit en mots", () => {
     assert.equal(libelleDeNuit("2026-12-04", new Date("2026-12-05T01:00:00Z")), "Cette nuit");
   });
 
-  it("titre le carré de la prochaine nuit : ce soir, demain, ce jeudi dans la semaine, jeudi au-delà", () => {
+  it("titre le bloc de la prochaine nuit : ce soir, demain, ce jeudi dans la semaine, jeudi au-delà", () => {
     const dimancheMidi = new Date("2026-11-29T11:00:00Z");
     assert.equal(titreDeNuit("2026-11-29", dimancheMidi), "Ce soir");
     assert.equal(titreDeNuit("2026-11-30", dimancheMidi), "Demain");

@@ -1,4 +1,4 @@
-/* Les cases de la page des infos se posent sur des boules entières du
+/* Les blocs de la page des infos se posent sur des boules entières du
    mur, sous le bouton NO NAME ; sur l'accueil, le bouton reste sur la
    boule du milieu de l'écran (navigateur/calage.ts, lumieres/grille.ts). */
 
@@ -6,13 +6,14 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
   calerSurLeMur,
-  colonneDesCases,
+  colonneDesBlocs,
   colonneDuNom,
-  colonnesDesCases,
-  hauteurDuCarre,
-  largeurDuCarre,
+  colonnesDesBlocs,
+  hauteurDuBloc,
+  margeDuBord,
+  largeurDuBloc,
   largeurDuNom,
-  rangDesCases,
+  rangDesBlocs,
   rangDuNom,
 } from "../src/navigateur/calage.ts";
 import { construireGrille } from "../src/navigateur/lumieres/grille.ts";
@@ -23,8 +24,8 @@ const ECRANS = [[1440, 900, 900], [1425, 780, 780], [2560, 1300, 1300], [390, 66
 const presque = (a: number, b: number): boolean => Math.abs(a - b) < 1e-6;
 const entier = (v: number): boolean => presque(v, Math.round(v));
 
-describe("le calage des carrés sur le mur", () => {
-  it("pose les colonnes et les rangées des carrés sur celles des boules du mur", () => {
+describe("le calage des blocs sur le mur", () => {
+  it("pose les colonnes et les rangées des blocs sur celles des boules du mur", () => {
     for (const [largeur, visible, hauteur] of ECRANS) {
       const calage = calerSurLeMur(largeur, visible);
       const grille = construireGrille(largeur, hauteur, 1, visible / 2);
@@ -45,7 +46,7 @@ describe("le calage des carrés sur le mur", () => {
     }
   });
 
-  it("monte le bouton en haut de la page des infos, et range les cases dessous après une rangée de mur", () => {
+  it("monte le bouton en haut de la page des infos, et pose les blocs dessous après une rangée de mur", () => {
     const telephone = calerSurLeMur(390, 664);
     assert.equal(telephone.colonnes, 5);
     assert.equal(telephone.telephone, true);
@@ -55,20 +56,20 @@ describe("le calage des carrés sur le mur", () => {
     for (const calage of [telephone, bureau]) {
       assert.equal(rangDuNom(calage, true), 2);
       assert.equal(rangDuNom(calage, false), calage.rangsAuDessus);
-      /* Une rangée de mur, la gélule sur trois rangées, une rangée de mur : les cases commencent à la sixième. */
-      assert.equal(rangDesCases(calage), 6);
+      /* Une rangée de mur, la gélule sur trois rangées, une rangée de mur : les blocs commencent à la sixième. */
+      assert.equal(rangDesBlocs(calage), 6);
     }
   });
 
-  it("range les cases sur onze colonnes au plus, centrées sous le bouton", () => {
+  it("pose les blocs sur onze colonnes au plus, centrées sous le bouton", () => {
     const zones = [[390, 5, 1], [768, 11, 1], [1440, 11, 2], [2560, 11, 5]] as const;
     for (const [largeur, colonnes, premiere] of zones) {
       const calage = calerSurLeMur(largeur, 900);
-      assert.equal(colonnesDesCases(calage), colonnes, `zone à ${largeur} px`);
-      assert.equal(colonneDesCases(calage), premiere, `première colonne à ${largeur} px`);
-      const centreDesCases = colonneDesCases(calage) - 1 + colonnesDesCases(calage) / 2;
+      assert.equal(colonnesDesBlocs(calage), colonnes, `zone à ${largeur} px`);
+      assert.equal(colonneDesBlocs(calage), premiere, `première colonne à ${largeur} px`);
+      const centreDesBlocs = colonneDesBlocs(calage) - 1 + colonnesDesBlocs(calage) / 2;
       const centreDuNom = colonneDuNom(calage) - 1 + largeurDuNom(calage) / 2;
-      assert.equal(centreDesCases, centreDuNom, `cases décentrées à ${largeur} px`);
+      assert.equal(centreDesBlocs, centreDuNom, `blocs décentrés à ${largeur} px`);
     }
   });
 
@@ -81,29 +82,44 @@ describe("le calage des carrés sur le mur", () => {
     assert.equal(colonneDuNom(etroit), 1);
   });
 
-  it("garde les largeurs voulues sur onze colonnes, et donne toute la largeur d'un téléphone à une case de texte", () => {
+  it("garde les largeurs voulues sur onze colonnes, et laisse sur un téléphone une boule pour le retrait", () => {
     const bureau = calerSurLeMur(1440, 900);
-    assert.deepEqual([6, 5, 3].map((voulue) => largeurDuCarre(voulue, bureau)), [6, 5, 3]);
+    assert.deepEqual([6, 5, 3].map((voulue) => largeurDuBloc(voulue, bureau)), [6, 5, 3]);
     const telephone = calerSurLeMur(390, 664);
-    assert.deepEqual([6, 5, 3].map((voulue) => largeurDuCarre(voulue, telephone)), [5, 5, 5]);
-    assert.equal(largeurDuCarre(2, telephone, true), 2, "une affiche garde sa largeur");
+    assert.deepEqual([6, 5, 3].map((voulue) => largeurDuBloc(voulue, telephone)), [4, 4, 4]);
+    assert.equal(largeurDuBloc(2, telephone, true), 2, "une affiche garde sa largeur");
+    assert.equal(largeurDuBloc(4, calerSurLeMur(280, 560)), 3, "un écran de trois colonnes : toute la largeur");
   });
 
-  it("réduit les largeurs dans la même proportion sur une zone plus étroite : deux voisines le restent", () => {
+  it("réduit les largeurs dans la même proportion sur une zone plus étroite, jamais sous trois boules", () => {
     const etroit = calerSurLeMur(600, 800);
-    assert.equal(colonnesDesCases(etroit), 9);
+    assert.equal(colonnesDesBlocs(etroit), 9);
     assert.equal(etroit.telephone, false);
-    assert.equal(largeurDuCarre(6, etroit) + largeurDuCarre(5, etroit), 9);
-    assert.equal(largeurDuCarre(3, etroit), 3, "jamais moins de trois boules");
+    assert.deepEqual([6, 5, 3].map((voulue) => largeurDuBloc(voulue, etroit)), [5, 4, 3]);
   });
 
-  it("agrandit une case dont le texte déborde, jeu compris, sans compter un pixel d'arrondi", () => {
+  it("compte les rangées d'un bloc sur son texte, sans compter un pixel d'arrondi", () => {
     const calage = calerSurLeMur(1440, 900);
-    const deuxRangs = calage.haut * 2 - calage.jeu;
-    assert.ok(calage.jeu > 0);
-    assert.equal(hauteurDuCarre(2, deuxRangs, calage), 2);
-    assert.equal(hauteurDuCarre(2, Math.ceil(deuxRangs), calage), 2);
-    assert.equal(hauteurDuCarre(2, deuxRangs + 12, calage), 3);
-    assert.equal(hauteurDuCarre(3, 40, calage), 3);
+    assert.equal(hauteurDuBloc(1, calage.haut * 2, calage), 2);
+    assert.equal(hauteurDuBloc(1, Math.ceil(calage.haut * 2), calage), 2);
+    assert.equal(hauteurDuBloc(1, calage.haut * 2 + 12, calage), 3);
+    assert.equal(hauteurDuBloc(1, 10, calage), 1);
+    assert.equal(hauteurDuBloc(3, 40, calage), 3, "une image garde ses rangées");
+  });
+
+  it("n'a plus de jeu autour des blocs : ils sont posés sur le mur, sans cadre", () => {
+    assert.equal("jeu" in calerSurLeMur(1440, 900), false);
+  });
+
+  it("ne colle jamais le texte au bord de l'écran : un rem de marge au moins, mur compris", () => {
+    assert.equal(margeDuBord(calerSurLeMur(320, 700)), 16);
+    for (let largeur = 280; largeur <= 1600; largeur += 1) {
+      const calage = calerSurLeMur(largeur, 800);
+      const toucheLeBord = colonnesDesBlocs(calage) === calage.colonnes;
+      const marge = margeDuBord(calage);
+      assert.ok(marge >= 0, `${largeur} px : ${marge}`);
+      if (toucheLeBord) assert.ok(calage.gauche + marge >= 16 - 1e-9, `${largeur} px : bord ${calage.gauche} + marge ${marge}`);
+      else assert.equal(marge, 0, `${largeur} px : la zone ne touche pas le bord`);
+    }
   });
 });

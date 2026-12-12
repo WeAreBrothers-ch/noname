@@ -1,0 +1,129 @@
+/* La page : le bouton NO NAME et les blocs d'infos posés sur le mur. Sur
+   l'accueil, seul le bouton est là, au milieu du mur. Sur la page des
+   infos, il monte en haut, et les blocs descendent dessous en escalier
+   (demande d'Eliott du 10.12.2026, d'après counterarchiving.xyz : « texte
+   libre en escalier ») : une grille dont chaque piste est une boule du mur,
+   chaque bloc partant d'une colonne et d'une rangée entières, seul sur sa
+   rangée, décalé selon une suite fixe (navigateur/escalier.ts,
+   placement.ts). Sans script, les blocs se posent l'un sous l'autre avec
+   des retraits fixes, sans se caler sur le mur. Les clics passent entre les
+   blocs jusqu'au mur, qui se repeint. */
+
+.infos {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, var(--cote));
+  grid-auto-rows: minmax(var(--haut), auto);
+  justify-content: center;
+  min-height: 100svh;
+  padding-block: var(--haut);
+  pointer-events: none;
+  /* Les titres prennent la teinte principale du mur, comme le bouton, et la suivent en douceur (lumieres/suiveurs.ts). */
+  transition:
+    --teinte var(--duree-couleur) ease,
+    --clarte-fond var(--duree-couleur) ease,
+    --chroma-fond var(--duree-couleur) ease;
+  /* Pendant le passage d'une vue à l'autre, les infos apparaissent en fondu par-dessus le mur. */
+  view-transition-name: infos;
+}
+
+.infos > * {
+  pointer-events: auto;
+}
+
+/* Le lien d'évitement mène ici : au clavier, un cadre montre où l'on est arrivé. */
+.infos:focus-visible {
+  outline: var(--filet) solid var(--blanc);
+  outline-offset: calc(-1 * var(--filet));
+}
+
+/* Sans script, la grille se cale seule sur le motif du mur (mur.css) : un
+   nombre impair de colonnes entières, centrées comme ses boules. Le
+   bouton est seul en haut, au milieu ; les blocs se suivent, chacun sur sa
+   ligne, avec des retraits fixes qui reprennent l'escalier. */
+.infos:not(.infos--calees) {
+  justify-content: start;
+  padding-left: calc((100% - var(--cote) - round(down, 100% - var(--cote), 2 * var(--cote))) / 2);
+}
+
+.infos:not(.infos--calees) .nom {
+  grid-column: 1 / -1;
+  justify-self: center;
+}
+
+.infos:not(.infos--calees) .bloc {
+  grid-column: 1 / -1;
+  width: min(100% - var(--retrait-fixe, 0%), 34rem);
+  margin: 0 0 var(--haut) var(--retrait-fixe, 0%);
+}
+
+.infos:not(.infos--calees) .bloc:nth-child(4n + 2) { --retrait-fixe: 30%; }
+.infos:not(.infos--calees) .bloc:nth-child(4n + 3) { --retrait-fixe: 8%; }
+.infos:not(.infos--calees) .bloc:nth-child(4n + 4) { --retrait-fixe: 45%; }
+
+@media (width < 36rem) {
+  .infos:not(.infos--calees) .bloc:nth-child(odd) { --retrait-fixe: 12%; }
+  .infos:not(.infos--calees) .bloc:nth-child(even) { --retrait-fixe: 0%; }
+}
+
+.infos--calees {
+  grid-template-columns: repeat(var(--pistes), var(--cote));
+  grid-auto-rows: var(--haut);
+  justify-content: start;
+  padding: var(--dessus) 0 var(--haut) var(--gauche);
+}
+
+/* Quand les boules remplissent l'écran d'un bord à l'autre, le texte s'en
+   écarte d'un rem (calage.ts, margeDuBord) ; une image garde ses boules. */
+.infos--calees .bloc:not(.bloc--image) {
+  padding-inline: var(--marge-du-bord, 0px);
+}
+
+/* L'accueil : le bouton seul, au milieu du mur, et rien ne défile. */
+[data-vue="accueil"] .bloc {
+  display: none;
+}
+
+[data-vue="accueil"] .infos {
+  height: 100svh;
+  min-height: 0;
+  overflow: clip;
+}
+
+/* Sans script, le bouton est centré à la main sur la boule du milieu du mur en CSS (mur.css). */
+[data-vue="accueil"] .infos:not(.infos--calees) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+[data-vue="accueil"] .infos:not(.infos--calees) .nom {
+  align-self: center;
+  margin-top: 0;
+}
+
+/* Le passage d'une vue à l'autre (navigateur/vues.ts) : les infos en
+   fondu, le bouton qui glisse à sa nouvelle place (en haut de la page des
+   infos) ; le mur, lui, ne s'arrête pas de danser. Les signes du mélange
+   (signes.css) sont tous là dès la première image. */
+::view-transition-group(infos),
+::view-transition-group(nom) {
+  animation-duration: var(--duree-vue);
+  animation-timing-function: var(--ease-in-out);
+}
+
+::view-transition-old(infos),
+::view-transition-new(infos) {
+  animation-duration: var(--duree-vue);
+  animation-timing-function: var(--ease-out);
+}
+
+::view-transition-old(mur) {
+  display: none;
+}
+
+::view-transition-new(mur) {
+  animation: none;
+}

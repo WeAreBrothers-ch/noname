@@ -12,10 +12,10 @@ import { prochaineNuit, soireesAVenir, soireesPassees } from "../commun/calendri
 import { phraseProchaineNuit } from "../commun/prochaine-nuit.ts";
 import type { ContenuClub, Nuit } from "../commun/types.ts";
 import { ADRESSE_DE_LA_VUE, type Vue } from "../commun/vues.ts";
-import { carresArchives, piecesArchives } from "./gabarits/archives.ts";
-import { rendreLesCarres, type Morceau } from "./gabarits/carre.ts";
-import { carreAppeler, carreEcrire, carreInstagram, carreOuvert, carreReserver, carresVenir } from "./gabarits/carres-club.ts";
-import { carreNuit, carresRendezVous, carresSoirees } from "./gabarits/carres-nuits.ts";
+import { blocsArchives, piecesArchives } from "./gabarits/archives.ts";
+import { rendreLesBlocs, type Morceau } from "./gabarits/bloc.ts";
+import { blocAppeler, blocEcrire, blocInstagram, blocOuvert, blocReserver, blocsVenir } from "./gabarits/blocs-club.ts";
+import { blocNuit, blocsRendezVous, blocsSoirees } from "./gabarits/blocs-nuits.ts";
 import { donneesStructurees } from "./gabarits/donnees-structurees.ts";
 import { gabaritDocument } from "./gabarits/document.ts";
 import { gabaritIntrouvable } from "./gabarits/introuvable.ts";
@@ -61,21 +61,21 @@ function description(contenu: ContenuClub, vue: Vue): string {
   return `Prochaine nuit, soirées, rendez-vous, horaires d’ouverture, adresse et réservations du No Name, ${rue}, ${ville}.`;
 }
 
-/** Les carrés dans l'ordre de lecture : la prochaine nuit d'abord, les archives en dernier. */
-function lesCarres(contenu: ContenuClub, nuit: Nuit | undefined, maintenant: Date): string {
+/** Les blocs dans l'ordre de lecture : la prochaine nuit d'abord, les archives en dernier. */
+function lesBlocs(contenu: ContenuClub, nuit: Nuit | undefined, maintenant: Date): string {
   const { reglages } = contenu;
   const pieces = piecesArchives(soireesPassees(contenu.soirees, maintenant), contenu.archives);
   const presents = <T>(liste: readonly (T | undefined)[]): T[] => liste.filter((element): element is T => element !== undefined);
   const morceaux: Morceau[] = [
-    ...presents([nuit === undefined ? undefined : carreNuit(nuit, maintenant), carreReserver(reglages), carreInstagram(reglages)]),
-    ...carresSoirees(soireesAVenir(contenu.soirees, maintenant)),
-    ...carresRendezVous(contenu.rendezVous, maintenant),
-    ...presents([carreOuvert(reglages)]),
-    ...carresVenir(reglages),
-    ...presents([carreAppeler(reglages), carreEcrire(reglages)]),
-    ...carresArchives(pieces),
+    ...presents([nuit === undefined ? undefined : blocNuit(nuit, maintenant), blocReserver(reglages), blocInstagram(reglages)]),
+    ...blocsSoirees(soireesAVenir(contenu.soirees, maintenant)),
+    ...blocsRendezVous(contenu.rendezVous, maintenant),
+    ...presents([blocOuvert(reglages)]),
+    ...blocsVenir(reglages),
+    ...presents([blocAppeler(reglages), blocEcrire(reglages)]),
+    ...blocsArchives(pieces),
   ];
-  return rendreLesCarres(morceaux);
+  return rendreLesBlocs(morceaux);
 }
 
 function rapportMusique(musique: MusiqueDuSite | undefined): string {
@@ -93,7 +93,7 @@ export async function construire({ maintenant, env, dossierContenu, dossierMusiq
     url,
     phrase: phraseProchaineNuit(nuit),
     ...(nuit === undefined ? {} : { valableJusquA: nuit.fin }),
-    carres: lesCarres(contenu, nuit, maintenant),
+    blocs: lesBlocs(contenu, nuit, maintenant),
     son: gabaritSon(musique === undefined ? undefined : adressesMusique(musique)),
     jsonLd: donneesStructurees(reglages, aVenir, url),
   };

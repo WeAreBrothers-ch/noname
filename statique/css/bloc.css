@@ -1,0 +1,105 @@
+/* Un bloc de la page des infos (demande d'Eliott du 10.12.2026, d'après
+   counterarchiving.xyz : « texte libre en escalier ») : sans fond, sans
+   bord, sans ombre, posé à même le mur, qui baisse la lumière derrière lui
+   (mur.css). D'abord ce dont il parle, dans la teinte claire du mur, qui
+   change avec lui (navigateur/lumieres/suiveurs.ts, infos.css) ; dessous,
+   l'info en blanc, de la plus grande à la plus petite. Tout à la machine à
+   écrire du club (Special Elite, jetons.css), dans sa seule graisse : la
+   taille fait la hiérarchie. Seul le texte d'un lien se touche, souligné ;
+   au survol, il prend la teinte du mur. */
+
+.bloc {
+  position: relative;
+  /* La hauteur d'un bloc est celle de son texte : le navigateur la mesure pour lui donner ses rangées (navigateur/escalier.ts). */
+  align-self: start;
+  min-width: 0;
+  color: var(--blanc);
+  overflow-wrap: break-word;
+  /* La date en grand se mesure sur la largeur du bloc (--taille-grosse). */
+  container-type: inline-size;
+}
+
+.bloc__titre {
+  color: var(--fond);
+  font-size: var(--taille-moyenne);
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+.bloc__info {
+  padding-top: var(--e-demi);
+}
+
+.bloc__gros {
+  font-size: var(--taille-grosse);
+  line-height: 0.86;
+  letter-spacing: -0.01em;
+}
+
+.bloc__moyen {
+  display: block;
+  font-size: var(--taille-moyenne);
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+.bloc__gros + .bloc__moyen {
+  margin-top: 0.15em;
+}
+
+.bloc__petit {
+  display: block;
+  font-size: var(--taille-info);
+  line-height: 1.25;
+}
+
+.bloc__moyen + .bloc__petit,
+.bloc__petit + .bloc__petit {
+  margin-top: 0.3em;
+}
+
+.bloc__texte {
+  max-width: var(--mesure);
+  margin-top: 0.6em;
+  font-size: var(--taille-info);
+  line-height: 1.3;
+}
+
+.bloc__note {
+  margin-top: 0.6em;
+  font-size: var(--taille-petit);
+}
+
+.bloc__liste li + li {
+  margin-top: 0.3em;
+}
+
+.bloc__precision {
+  display: block;
+}
+
+.bloc__heures {
+  white-space: nowrap;
+}
+
+/* Un numéro, une adresse, un compte ne se coupent jamais d'un tiret. */
+.bloc a {
+  hyphens: manual;
+  transition: color var(--duree-survol) ease;
+}
+
+.bloc a:focus-visible {
+  outline: var(--filet) solid currentColor;
+  outline-offset: 0.15em;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .bloc a:hover {
+    color: var(--fond);
+  }
+}
+
+.bloc ::selection {
+  background: var(--fond);
+  color: var(--nuit);
+}

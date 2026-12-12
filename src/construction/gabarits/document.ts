@@ -1,8 +1,8 @@
 /* La page entière, la même pour les deux vues (commun/vues.ts) : l'en-tête
    HTML (titre, description, partage), le mur qui remplit l'écran, le nom
    du club et la prochaine nuit pour les lecteurs d'écran, puis le bouton
-   NO NAME et les carrés posés sur le mur, et le bouton Son. Sur l'accueil,
-   les carrés sont cachés (carres.css) ; le navigateur passe d'une vue à
+   NO NAME et les blocs d'infos posés sur le mur, et le bouton Son. Sur
+   l'accueil, les blocs sont cachés (infos.css) ; le navigateur passe d'une vue à
    l'autre sans recharger la page. Tous les fichiers sont liés depuis la
    racine du site : les adresses restent justes quand la vue change
    d'adresse. Un seul petit script est lu dans le <head>, avant le premier
@@ -12,7 +12,7 @@ import { ADRESSE_DE_LA_VUE, TITRE_DE_LA_VUE, type Vue } from "../../commun/vues.
 import { gabaritNom, TEINTE_DE_DEPART } from "./nom.ts";
 import { echapper } from "./outils.ts";
 
-const FEUILLES = ["polices", "jetons", "base", "mur", "nom", "son", "carres", "carre", "carre-image"] as const;
+const FEUILLES = ["polices", "jetons", "base", "mur", "nom", "son", "infos", "bloc", "bloc-image", "signes"] as const;
 
 /** Les feuilles de style, liées une par une depuis la racine du site. */
 export function feuillesDeStyle(feuilles: readonly string[] = FEUILLES): string {
@@ -27,7 +27,7 @@ export interface DonneesDocument {
   /** La prochaine nuit en une phrase, et l'instant où elle finit (fraicheur.ts la remplace alors). */
   readonly phrase: string;
   readonly valableJusquA?: Date;
-  readonly carres: string;
+  readonly blocs: string;
   /** Le bouton Son (gabarits/son.ts) : vide sans musique. */
   readonly son: string;
   readonly jsonLd: string;
@@ -75,9 +75,9 @@ ${entete(d, titre, adresse)}
 <h1 class="visuellement-cache">No Name</h1>
 <p class="tete__phrase visuellement-cache">${echapper(d.phrase)}</p>
 </header>
-<main id="contenu" class="carres ${TEINTE_DE_DEPART}" tabindex="-1">
+<main id="contenu" class="infos ${TEINTE_DE_DEPART}" tabindex="-1">
 ${gabaritNom(d.vue)}
-${d.carres}
+${d.blocs}
 </main>
 ${d.son}
 <p class="visuellement-cache" id="annonce-vue" aria-live="polite"></p>

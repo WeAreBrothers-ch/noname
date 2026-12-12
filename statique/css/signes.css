@@ -1,0 +1,63 @@
+/* Les signes de la machine à écrire du club posés sur les lettres des
+   infos (navigateur/melange/). Demandes d'Eliott du 10.12.2026, d'après
+   counterarchiving.xyz : un mélange au clic sur NO NAME, « brouillé puis
+   net » ; et du 11.12.2026 : « que certains caractères restent et qu'aussi
+   quand on les survole, il y a tous les caractères qui apparaissent. Et
+   puis aussi les caractères y changent tout seuls ».
+
+   Les traces restent toujours (une lettre sur cinq environ, jamais dans un
+   lien) ; tous les signes d'un bloc paraissent au survol, ou au toucher
+   sur un téléphone, et repartent d'un coup, jamais plus lentement qu'ils
+   ne sont venus ; au clic sur NO NAME, tous paraissent, puis s'effacent un
+   par un en 0,9 s. Leurs couleurs s'additionnent au texte, comme de la
+   lumière. Le texte dessous n'est jamais touché : les liens restent
+   cliquables, les lecteurs d'écran ne lisent pas les signes. Sans script,
+   aucun signe. */
+
+.signes {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  user-select: none;
+  mix-blend-mode: screen;
+}
+
+.signe {
+  position: absolute;
+  translate: -50% -50%;
+  line-height: 1;
+  white-space: pre;
+  color: var(--vive);
+  opacity: 0;
+}
+
+.signe--reste,
+.infos--melange .signe {
+  opacity: 1;
+}
+
+/* Après le clic, chaque signe part à son instant (--efface, tirage.ts). */
+.infos--efface .signe {
+  transition: opacity 0s linear var(--efface, 0ms);
+}
+
+/* Le survol ne vaut que pour une souris ; au doigt, un toucher sur le
+   bloc fait de même (melange.ts). Le pointeur de la main signale au
+   téléphone que le bloc répond au toucher. */
+@media (hover: hover) {
+  .bloc:hover .signe {
+    opacity: 1;
+    transition: none;
+  }
+}
+
+.bloc--touche .signe {
+  opacity: 1;
+  transition: none;
+}
+
+@media (hover: none) {
+  .infos--calees .bloc:not(.bloc--image) {
+    cursor: pointer;
+  }
+}

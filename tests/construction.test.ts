@@ -31,8 +31,8 @@ describe("construction du site", () => {
     await rm(dossier, { recursive: true, force: true });
   });
 
-  /** Les carrés de texte de la page, dans l'ordre. */
-  const carres = (page: string): string[] => [...page.matchAll(/<section class="carre [^"]*"[^>]*>.*?<\/section>/gs)].map((m) => m[0]);
+  /** Les blocs de texte de la page, dans l'ordre. */
+  const blocs = (page: string): string[] => [...page.matchAll(/<section class="bloc[ "][^>]*>.*?<\/section>/gs)].map((m) => m[0]);
 
   it("écrit deux pages en français de Suisse, chacune avec un seul titre principal, son titre, sa description et son adresse", () => {
     for (const page of [html, infos]) {
@@ -49,7 +49,7 @@ describe("construction du site", () => {
     assert.deepEqual([...plan.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]), ["https://chauderon18.ch/", "https://chauderon18.ch/infos/"]);
   });
 
-  it("ouvre l'accueil sur le mur, et la page des infos sur ses carrés", () => {
+  it("ouvre l'accueil sur le mur, et la page des infos sur ses blocs", () => {
     assert.match(html, /<html lang="fr-CH" data-vue="accueil">/);
     assert.match(infos, /<html lang="fr-CH" data-vue="infos">/);
     assert.match(html, /<div class="grand-mur" aria-hidden="true"><div class="grand-mur__sonde"><\/div><\/div>/);
@@ -63,44 +63,51 @@ describe("construction du site", () => {
   it("met le gros bouton NO NAME, qui mène aux infos depuis l'accueil et ramène au mur depuis les infos", () => {
     assert.match(html, /<a class="nom teinte-3" href="\/infos\/">\s*<span class="nom__mots">No Name<\/span><span class="visuellement-cache">\u202F: <span class="nom__destination">les infos, les horaires et l’adresse<\/span><\/span>/);
     assert.match(infos, /<a class="nom teinte-3" href="\/">[^]*?<span class="nom__destination">retour au mur<\/span>/);
-    assert.ok(html.indexOf('class="nom ') < html.indexOf('class="carre '), "le bouton vient avant les carrés");
+    assert.ok(html.indexOf('class="nom ') < html.indexOf('class="bloc'), "le bouton vient avant les blocs");
   });
 
   it("pose d'abord la prochaine nuit, son titre daté pour que le navigateur le réécrive, sa date en grand et ses heures", () => {
-    const nuit = carres(infos)[0] ?? "";
-    assert.match(nuit, /class="carre carre--l6 carre--h4 carre--nuit" data-largeur="6" data-hauteur="4"/);
+    const nuit = blocs(infos)[0] ?? "";
+    assert.match(nuit, /class="bloc bloc--nuit" data-rang="0" data-largeur="6">/);
     assert.match(nuit, /<span class="nuit__titre" data-date="2026-12-03">Ce jeudi<\/span>/);
     assert.match(nuit, /<time class="nuit__date" datetime="2026-12-03">03\.12<\/time>/);
-    assert.match(nuit, /<p class="carre__moyen nuit__heures">22h–04h<\/p>/);
-    assert.match(nuit, /<p class="carre__petit nuit__soiree">Disco d’hiver<\/p>/);
+    assert.match(nuit, /<p class="bloc__moyen nuit__heures">22h–04h<\/p>/);
+    assert.match(nuit, /<p class="bloc__petit nuit__soiree">Disco d’hiver<\/p>/);
   });
 
-  it("donne aux cases la couleur du mur, toutes la même : la grille la porte, aucune case n'a la sienne", () => {
-    assert.match(infos, /<main id="contenu" class="carres teinte-3" tabindex="-1">/);
-    assert.equal(carres(infos).filter((carre) => /teinte-\d/.test(carre)).length, 0);
+  it("donne aux blocs la couleur du mur, tous la même : la page la porte, aucun bloc n'a la sienne", () => {
+    assert.match(infos, /<main id="contenu" class="infos teinte-3" tabindex="-1">/);
+    assert.equal(blocs(infos).filter((bloc) => /teinte-\d/.test(bloc)).length, 0);
   });
 
-  it("fait mener tout entier où il faut chaque carré qui est un lien", () => {
-    assert.match(infos, /<h2 class="carre__titre">Réserver<\/h2>\s*<div class="carre__bas"><p class="carre__moyen"><a class="carre__lien" href="tel:\+41774101991">077 410 19 91<\/a>/);
-    assert.match(infos, /<a class="carre__lien" href="https:\/\/www\.instagram\.com\/chauderon18\/">@chauderon18<\/a>/);
-    assert.match(infos, /<a class="carre__lien" href="https:\/\/www\.google\.com\/maps\/search\/\?api=1&amp;query=Chauderon%2018%2C%201003%20Lausanne">/);
-    assert.match(infos, /<a class="carre__lien" href="mailto:contact@chauderon18\.ch">contact<wbr>@chauderon18\.ch<\/a>/);
-    assert.equal(infos.match(/class="carre [^"]*carre--lien/g)?.length, 4);
+  it("met chaque lien sur son texte seulement : le numéro, le compte, l'adresse, l'e-mail", () => {
+    assert.match(infos, /<h2 class="bloc__titre">Réserver<\/h2>\s*<div class="bloc__info"><p class="bloc__moyen"><a href="tel:\+41774101991">077 410 19 91<\/a>/);
+    assert.match(infos, /<a href="https:\/\/www\.instagram\.com\/chauderon18\/">@chauderon18<\/a>/);
+    assert.match(infos, /<a href="https:\/\/www\.google\.com\/maps\/search\/\?api=1&amp;query=Chauderon%2018%2C%201003%20Lausanne">/);
+    assert.match(infos, /<a href="mailto:contact@chauderon18\.ch">contact<wbr>@chauderon18\.ch<\/a>/);
   });
 
-  it("pose Réserver et Instagram en deux petites cases de cinq boules, à côté de la prochaine nuit", () => {
-    const petites = [...infos.matchAll(/<section class="carre carre--l5 carre--h2 carre--lien" data-largeur="5" data-hauteur="2">\s*<h2 class="carre__titre">([^<]+)<\/h2>/g)].map((m) => m[1]);
-    assert.deepEqual(petites, ["Réserver", "Instagram"]);
+  it("garde l'ordre de lecture : la nuit, Réserver, Instagram, les soirées, les rendez-vous, Ouvert, Venir, Écrire", () => {
+    /* Le contenu d'essai n'a que le numéro des réservations : pas de bloc Appeler. */
+    const reperes = ["bloc--nuit", ">Réserver<", ">Instagram<", 'id="soiree-proche"', ">Salsa Night<", ">Ouvert<", ">Venir<", ">Écrire<"];
+    const places = reperes.map((repere) => infos.indexOf(repere));
+    assert.ok(places.every((place) => place > 0), `absent : ${reperes.filter((_, rang) => (places[rang] ?? -1) < 0).join(", ")}`);
+    assert.deepEqual([...places].sort((a, b) => a - b), places);
   });
 
-  it("varie la largeur des cases : des cases de cinq et de six boules, côte à côte", () => {
-    const largeurs = new Set(carres(infos).map((carre) => /data-largeur="(\d)"/.exec(carre)?.[1]));
-    assert.ok(largeurs.has("5") && largeurs.has("6"), `largeurs : ${[...largeurs].join(", ")}`);
+  it("numérote les blocs dans l'ordre de la page, pour que l'escalier ne bouge pas quand une soirée se cache", () => {
+    const rangs = [...infos.matchAll(/class="bloc[^"]*"[^>]*?data-rang="(\d+)"/g)].map((m) => Number(m[1]));
+    assert.deepEqual(rangs, rangs.map((_, rang) => rang));
   });
 
-  it("donne un carré à chaque soirée annoncée, qui se cache après sa nuit", () => {
-    assert.match(infos, /id="soiree-proche" data-largeur="5" data-hauteur="3" data-fin="2026-12-04T03:00:00.000Z">/);
-    assert.match(infos, /id="soiree-piege" data-largeur="5" data-hauteur="3" data-fin="2026-12-06T04:00:00.000Z">/);
+  it("ne garde rien des anciennes cases", () => {
+    assert.doesNotMatch(infos, /carre/);
+    assert.equal(blocs(infos).filter((bloc) => /data-hauteur/.test(bloc)).length, 0, "un bloc de texte prend la hauteur de son texte");
+  });
+
+  it("donne un bloc à chaque soirée annoncée, qui se cache après sa nuit", () => {
+    assert.match(infos, /id="soiree-proche" data-rang="\d+" data-largeur="5" data-fin="2026-12-04T03:00:00.000Z">/);
+    assert.match(infos, /id="soiree-piege" data-rang="\d+" data-largeur="5" data-fin="2026-12-06T04:00:00.000Z">/);
   });
 
   it("ne montre jamais une soirée passée", () => {
@@ -119,16 +126,16 @@ describe("construction du site", () => {
   });
 
   it("donne la prochaine date d'un rendez-vous, avec sa règle pour que le navigateur la recalcule", () => {
-    assert.match(infos, /<h2 class="carre__titre">Salsa Night<\/h2>\s*<div class="carre__bas"><p class="carre__moyen">Le 2e jeudi du mois<\/p>/);
+    assert.match(infos, /<h2 class="bloc__titre">Salsa Night<\/h2>\s*<div class="bloc__info"><p class="bloc__moyen">Le 2e jeudi du mois<\/p>/);
     assert.match(infos, /Prochain\u202F: <span class="rendez-vous__prochaine" data-frequence="\{&quot;type&quot;:&quot;mensuelle&quot;,&quot;rang&quot;:2,&quot;jour&quot;:4\}" data-ouverture="20:30" data-fermeture="00:00">jeudi 10 décembre<\/span>/);
   });
 
-  it("garde les heures d'ouverture d'un bloc, et n'ajoute pas de carré Archives sans affiches", () => {
-    assert.match(infos, /<li>Vendredi <span class="carre__heures">22h–05h<\/span><\/li>/);
+  it("garde les heures d'ouverture d'un tenant, et n'ajoute pas de bloc Archives sans affiches", () => {
+    assert.match(infos, /<li>Vendredi <span class="bloc__heures">22h–05h<\/span><\/li>/);
     assert.doesNotMatch(infos, />Archives</);
   });
 
-  it("annonce aux moteurs de recherche les soirées confirmées, chacune avec l'adresse de son carré", () => {
+  it("annonce aux moteurs de recherche les soirées confirmées, chacune avec l'adresse de son bloc", () => {
     const jsonLd = /<script type="application\/ld\+json">(.*?)<\/script>/s.exec(infos)?.[1] ?? "";
     const donnees = JSON.parse(jsonLd) as { event: Array<{ name: string; url: string }> };
     assert.deepEqual(donnees.event.map((e) => e.name), ["Disco d'hiver", "<script>alert(1)</script>"]);

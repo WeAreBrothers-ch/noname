@@ -3,21 +3,31 @@
 Le site du club, et l'interface où le club annonce ses soirées.
 
 L'idée tient en une phrase : le mur de boules du No Name devient le panneau d'affichage du club.
-Sur l'accueil, il danse autour d'un gros bouton NO NAME ; un clic sur le bouton pose les infos du
-club en carrés sur le mur, qui continue de danser derrière. Tout le raisonnement est dans
-`DIRECTION-ARTISTIQUE.md` (dernières lectures : 08.12.2026 et 09.12.2026, d'après lebassis.com).
+Sur l'accueil, il danse autour d'un gros bouton NO NAME ; un clic sur le bouton fait arriver les
+infos du club, brouillées puis nettes, en escalier sur le mur, qui baisse la lumière derrière elles ;
+quelques signes de machine à écrire y restent et changent sur les temps du mur.
+Tout le raisonnement est dans `DIRECTION-ARTISTIQUE.md` (dernières lectures : 08.12.2026 et
+09.12.2026 d'après lebassis.com, 11.12.2026 d'après counterarchiving.xyz).
 
 ## Ce que fait le site, sans que personne n'y touche
 
 - **Deux pages, un seul mur.** L'accueil (`/`) : le mur plein écran et, au milieu, le bouton
-  NO NAME, une gélule noire longue de cinq boules, le nom sur une ligne. Les infos (`/infos/`) :
-  le bouton en haut, et dessous un quadrillage de cases noires posées sur des boules entières
-  du mur, séparées par un petit espace où l'on voit le mur. Les cases ont des tailles
-  différentes et vont par deux, côte à côte (la prochaine nuit en grand, Réserver et Instagram
-  l'une sur l'autre à côté) ; chaque bande se ferme d'une ligne droite. Toutes ont un trait fin
-  et une pastille de titre dans la couleur du mur, qui change avec lui. Sur un téléphone, une
-  case par ligne. Passer de l'un à l'autre ne recharge pas la page : la musique et le mur ne
-  s'arrêtent pas, et le bouton Retour du navigateur marche.
+  NO NAME, une gélule longue de cinq boules, le nom sur une ligne, dans le verre des boules du
+  mur (éteinte, avec leurs reflets et leur grain ; elle s'allume au survol). Les infos (`/infos/`) :
+  le bouton en haut, et dessous les infos en texte libre, sans cadre, chacune sur sa ligne, en
+  escalier : chaque bloc part d'une colonne de boules du mur, décalé selon une suite fixe qui
+  ne bouge pas d'une visite à l'autre (la prochaine nuit en premier, sa date en grand). Le titre
+  de chaque bloc prend la couleur du mur, qui change avec lui ; l'info est en blanc. Sur un
+  téléphone, l'escalier se réduit à une boule de décalage. Sur cette page, le mur baisse à 15 %
+  de sa lumière, et continue de danser. Passer de l'un à l'autre ne recharge pas la page : la
+  musique et le mur ne s'arrêtent pas, et le bouton Retour du navigateur marche.
+- **Au clic sur NO NAME, les infos arrivent brouillées** : la machine à écrire du club tape des
+  signes de couleur (`! ? # * / « » -`) par-dessus leurs lettres, qui s'effacent un par un en
+  moins d'une seconde. Une lettre sur cinq environ garde son signe (jamais dans un lien) : ces
+  traces changent de signe et de couleur sur les temps du mur, donc sur la musique quand elle
+  joue. Au survol d'un bloc, ou en le touchant sur un téléphone, tous ses signes reviennent. Le
+  vrai texte est là dessous dès le départ : les liens marchent, les lecteurs d'écran ne lisent
+  pas les signes. Avec « réduire les animations », pas de mélange et rien ne change seul.
 - **À l'arrivée, le mur s'allume** : ses boules de verre s'allument en vague depuis le centre,
   puis il enchaîne six tableaux de lumière en rythme (bandes, anneaux, chenillard, damier,
   paillettes, projecteurs), à 120 battements par minute. Toucher le mur le repeint : un anneau
@@ -29,15 +39,15 @@ club en carrés sur le mur, qui continue de danser derrière. Tout le raisonneme
   chaque temps et un anneau de couleur, arrondi comme la gélule, part de lui dans les boules ;
   d'un temps à l'autre, chaque couleur avance d'un anneau. Au survol (ou au clavier), une vague part de lui. Ses
   lettres prennent la couleur du mur.
-- **La prochaine nuit se met à jour seule** : le premier carré dit « Ce soir », « Demain » ou
+- **La prochaine nuit se met à jour seule** : le premier bloc dit « Ce soir », « Demain » ou
   « Ce jeudi », la date en grand et les heures ; une soirée annoncée, sinon le prochain soir
   d'ouverture habituel. Le lendemain matin, il passe tout seul à la suivante.
 - **Une soirée passée disparaît** dès l'heure de fermeture. Si elle avait une affiche, elle
   rejoint les archives.
-- **Une case qui mène quelque part y mène tout entière** (appeler, Instagram, le plan, écrire) :
-  elle se remplit de la couleur du mur au survol.
+- **Les liens sont le texte lui-même** (le numéro, le compte Instagram, l'adresse qui ouvre le
+  plan, l'e-mail), soulignés ; au survol, ils prennent la couleur du mur.
 - **Sans JavaScript**, les deux pages restent lisibles : le mur est dessiné en CSS, immobile, et
-  les cases se rangent seules sur ses boules.
+  les infos se posent l'une sous l'autre avec des décalages fixes, sans se caler sur ses boules.
 - **La typographie se corrige seule** : guillemets « », apostrophes ’, espaces avant : ; ! ?.
   Le club tape ses textes normalement.
 
@@ -45,8 +55,8 @@ club en carrés sur le mur, qui continue de danser derrière. Tout le raisonneme
 
 1. Ouvrir l'interface d'administration (adresse à venir : `https://noname-chauderon18.sanity.studio`).
 2. **Soirées**, puis **+** : nom, date, heures, entrée, affiche ou photo, lien de billetterie.
-   Sous l'image, choisir « Affiche » (une case en hauteur, à côté de celle de la soirée) ou
-   « Photo » (une case en largeur, qu'elle remplit). Sur une photo, cliquer sur le crayon et
+   Sous l'image, choisir « Affiche » (montrée en entier, en hauteur, juste après la soirée) ou
+   « Photo » (en largeur, recadrée pour remplir sa place). Sur une photo, cliquer sur le crayon et
    poser le cercle sur ce qui doit rester visible, un visage par exemple.
 3. **Publier**. Le site se met à jour tout seul en une à deux minutes.
 
@@ -57,7 +67,7 @@ Les autres rubriques de l'interface :
 - **Affiches d'archives** : les affiches d'anciennes soirées qui n'ont pas été saisies comme
   soirées.
 - **Réglages du club** : adresse, téléphones, e-mail, Instagram, horaires habituels, et une
-  photo du lieu (la porte ou la salle), en carré à côté de l'adresse.
+  photo du lieu (la porte ou la salle), montrée juste après l'adresse.
 
 La case **« À confirmer »** affiche la mention « À confirmer avec le club. » sur le site. Elle
 sert aux informations reprises de l'ancien site et pas encore vérifiées : il suffit de la
@@ -146,7 +156,7 @@ local.
 |---|---|
 | `src/commun/` | Ce qui sert à la construction et au navigateur : dates à l'heure de Lausanne, calendrier des nuits, phrase et titre de la prochaine nuit, les deux vues du site, typographie |
 | `src/construction/` | La construction : lecture du contenu (Sanity ou `contenu/`), validation, gabarits HTML, aperçu local |
-| `src/navigateur/` | Le JavaScript de la page : le mur de lumières (`lumieres/` : allumage, cœur qui attend la musique, tableaux sans musique et sur la musique, anneaux, rayons du bouton), la musique (`musique/` : lecteur, bouton Son, horloge, cadence que le mur suit), le calage des cases sur les boules et leur rangement (`calage.ts`, `carres.ts`, `rangement.ts`), le passage d'une vue à l'autre (`vues.ts`), le retrait des soirées passées (`fraicheur.ts`) |
+| `src/navigateur/` | Le JavaScript de la page : le mur de lumières (`lumieres/` : allumage, cœur qui attend la musique, tableaux sans musique et sur la musique, anneaux, rayons du bouton), la musique (`musique/` : lecteur, bouton Son, horloge, cadence que le mur suit), le calage des infos sur les boules et leur escalier (`calage.ts`, `escalier.ts`, `placement.ts`), leurs signes de machine à écrire (`melange/` : tirage des signes, mesure des lettres, pose dans les blocs, mélange au clic et traces qui changent sur les temps du mur), le passage d'une vue à l'autre (`vues.ts`), le retrait des soirées passées (`fraicheur.ts`) |
 | `src/outils/` | La préparation de la musique (`npm run musique`) : conversion pour le web avec ffmpeg, analyse du rythme (`rythme/`) |
 | `musique/` | Le morceau préparé et son rythme, hors Git (voir « La musique ») |
 | `statique/` | CSS (un fichier par partie, jetons dans `jetons.css`), police Special Elite (celle du site actuel du club) et sa licence, icônes, image de partage |
@@ -177,8 +187,8 @@ node ~/.claude/skills/anti-slop/scripts/scan.mjs .
 `paires.txt` liste chaque couple couleur du texte / couleur du fond utilisé sur le site.
 `.anti-slop-exceptions` justifie le mur de boules et son dessin en CSS (choix écrits d'Eliott
 des 29.11.2026, 04.12.2026 et 08.12.2026), la police Special Elite reprise du site actuel du
-club (demande du 09.12.2026), la couleur des cases qui suit le mur (demandes des 01.12.2026,
-08.12.2026 et 09.12.2026), la page en cases de tailles
-différentes (demandes des 08.12.2026 et 09.12.2026, d'après lebassis.com et Holly+) et les
+club (demande du 09.12.2026), la couleur des titres qui suit le mur et les six teintes du
+signes posés sur les infos (demandes des 01.12.2026, 09.12.2026, 10.12.2026 et 11.12.2026), le
+survol des blocs, les traces qui changent seules sur les temps du mur (demande du 11.12.2026) et les
 lumières du mur qui bougent seules, sur la musique, avec le cœur et les
 rayons du bouton (demandes des 04.12.2026, 07.12.2026 et 08.12.2026).

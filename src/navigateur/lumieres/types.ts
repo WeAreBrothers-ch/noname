@@ -1,5 +1,7 @@
 /* Les formes partagées par les parties du mur de lumières. */
 
+import type { Source } from "./rayons.ts";
+
 /**
  * Ce qu'une boule affiche à un instant : deux teintes (rangs dans TEINTES),
  * la part de la seconde posée sur la première, le niveau d'allumage (0 à 1)
@@ -79,4 +81,26 @@ export interface GrilleMur {
   /** Jusqu'où va le front en diagonale qui fait passer d'un tableau à l'autre. */
   readonly etendue: number;
   readonly boules: readonly BouleMur[];
+}
+
+/** Le spectacle du mur (spectacle.ts) : son allumage, ses tableaux, ses anneaux, et ce que la page en reprend. */
+export interface Spectacle {
+  /** Le spectacle commence à cet instant (millisecondes, horloge de performance.now). */
+  commencer(maintenant: number, grille: GrilleMur): void;
+  immobile(): boolean;
+  regler(sansMouvement: boolean): void;
+  avancer(maintenant: number, grille: GrilleMur): void;
+  /** Un toucher en (x, y), en boules depuis le centre. Renvoie faux s'il arrive trop tôt après le précédent anneau. */
+  toucher(x: number, y: number, maintenant: number): boolean;
+  /** Le mur suit cette cadence (la musique), ou reprend la sienne (null), derrière un anneau parti du centre, ou aussitôt. */
+  suivre(cadence: Cadence | null, maintenant: number, aussitot?: boolean): void;
+  /** La teinte principale du moment (rang dans TEINTES), que le bouton NO NAME reprend. */
+  teinte(maintenant: number): number;
+  /** Le battement du bouton NO NAME sur la musique, de 0 (sans musique, sans mouvement) à 1. */
+  pouls(maintenant: number): number;
+  /** Le battement de la cadence suivie à cet instant : la page change ses signes à chaque nouveau temps (suiveurs.ts). */
+  battement(maintenant: number): number;
+  /** Le bouton NO NAME est là, en boules depuis le centre du mur, ou nulle part. */
+  viser(source: Source | null): void;
+  etat(boule: BouleMur, maintenant: number, sortie: Sortie, grille: GrilleMur): void;
 }

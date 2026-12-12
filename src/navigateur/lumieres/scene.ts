@@ -7,8 +7,8 @@
 
 import { creerCoeur } from "./coeur.ts";
 import { TEINTE_COEUR } from "./coeur-lumiere.ts";
-import { creerSpectacle, type Spectacle } from "./spectacle.ts";
-import type { AppelMusique } from "./types.ts";
+import { creerSpectacle } from "./spectacle.ts";
+import type { AppelMusique, Spectacle } from "./types.ts";
 
 export interface Scene extends Spectacle {
   /** Où en est la musique au départ : le cœur bat, se gonfle, explose ou s'éteint. */
@@ -40,6 +40,7 @@ export function creerScene(baseDepart: number, sansMouvementDepart: boolean): Sc
     },
     teinte: (maintenant) => (occupe ? TEINTE_COEUR : spectacle.teinte(maintenant)),
     pouls: (maintenant) => (occupe ? 0 : spectacle.pouls(maintenant)),
+    battement: (maintenant) => spectacle.battement(maintenant),
     viser(source) {
       coeur.viser(source);
       spectacle.viser(source);

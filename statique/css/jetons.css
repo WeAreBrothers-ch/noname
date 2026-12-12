@@ -52,16 +52,13 @@
   --police: "Special Elite", "Special Elite repli", monospace;
   --taille-texte: clamp(1rem, 0.946rem + 0.268vw, 1.1875rem);
   --taille-petit: clamp(0.875rem, 0.857rem + 0.089vw, 0.9375rem);
-  /* Les trois tailles des carrés (maquette validée le 08.12.2026) : l'info
-     en très grand (la date), en grand (une heure, un numéro, une adresse),
-     et le texte qui l'accompagne. */
-  /* La date suit la largeur de sa case (cqi : la largeur de la case, carre.css). « 04.04 », la plus longue, fait 2,8 em en Special Elite : à 33 cqi, elle remplit la case sur une seule ligne, d'un téléphone au grand écran. */
+  /* Les trois tailles des blocs d'infos (maquette validée le 08.12.2026) :
+     l'info en très grand (la date), en grand (un titre, une heure, un
+     numéro, une adresse), et le texte qui l'accompagne. */
+  /* La date suit la largeur de son bloc (cqi : la largeur du bloc, bloc.css). « 04.04 », la plus longue, fait 2,8 em en Special Elite : à 33 cqi, elle remplit le bloc sur une seule ligne, d'un téléphone au grand écran. */
   --taille-grosse: clamp(4rem, 33cqi, 9rem);
   --taille-moyenne: clamp(1.75rem, 1rem + 2vw, 2.75rem);
   --taille-info: clamp(1.0625rem, 0.95rem + 0.5vw, 1.375rem);
-  /* La pastille des cases : un cran au-dessus du texte, pour que les
-     lettres usées de la machine à écrire restent nettes sur la couleur. */
-  --taille-etiquette: 1.375rem;
   --taille-titre: clamp(2.25rem, 1.6rem + 3.2vw, 4.5rem);
 
   /* Special Elite n'a qu'une graisse : la hiérarchie passe par la taille et
@@ -74,8 +71,6 @@
   --e1: var(--ligne);
   --e3: calc(var(--ligne) * 3);
   --marge: var(--ligne);
-  /* Assez pour que le texte ne frôle jamais un coin arrondi. */
-  --marge-carre: clamp(1rem, 0.6rem + 1vw, 1.75rem);
   --filet: 3px;
   --mesure: 34em;
   /* Le bouton Son, musique coupée : le haut de son égaliseur, estompé. */
@@ -83,37 +78,38 @@
 
   /* La grille du mur : quatorze boules sur la largeur, de 4 à 8rem
      (lumieres/grille.ts). Le navigateur remplace ces valeurs par les
-     mesures exactes du mur (carres.ts). */
+     mesures exactes du mur (escalier.ts). */
   --cote: clamp(4rem, 100vw / 14, 8rem);
   --haut: calc(var(--cote) * 0.94);
   /* L'arrondi d'une boule du mur (demande d'Eliott du 09.12.2026, « plus
      arrondi, plus friendly ») : un bouton moins haut qu'une boule en prend
      deux moitiés, une à chaque bout. */
   --rayon-boule: calc(var(--haut) / 2);
-  /* Les cases de la page des infos (demandes d'Eliott du 09.12.2026, d'après
-     Holly+ : « des cases vraiment bien ordonnées […] quelque chose de
-     clean », puis « pas coller ») : un petit jeu entre deux cases, où l'on
-     voit le mur (12 % d'une boule ; le navigateur le recalcule sur le mur,
-     calage.ts), des coins à peine arrondis, un trait d'un pixel. */
-  --jeu: calc(var(--cote) * 0.12);
-  --rayon-case: calc(var(--haut) * 0.12);
-  --trait: 1px;
+  /* Les images de la page des infos : des coins à peine arrondis. */
+  --rayon-image: calc(var(--haut) * 0.12);
+  /* Sur la page des infos, le mur baisse la lumière derrière le texte
+     (demande d'Eliott du 10.12.2026 : « réduire la présence des boules
+     lumineuses ») : il garde 15 % de sa lumière, et continue de danser. */
+  --lumiere-sur-les-infos: 0.15;
 
   /* Mouvement */
   --duree-couleur: 300ms;
   --duree-survol: 150ms;
   --duree-pression: 120ms;
   --duree-vue: 300ms;
+  --duree-mur: 600ms;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
 }
 
 /* Les couleurs qui suivent la teinte d'un élément : sa couleur allumée en
-   clair (--fond, le trait et la pastille des cases) et en vif (--vive, les
-   lettres du bouton NO NAME sur le noir). Déclarées sur les éléments
+   clair (--fond, le titre des blocs d'infos) et en vif (--vive, les
+   lettres du bouton NO NAME sur le noir, les signes posés sur les infos).
+   Déclarées sur les éléments
    teintés eux-mêmes : une variable qui en lit une autre se résout là où
    elle est déclarée, et doit donc voir sa propre teinte. */
-.carre,
+.bloc,
+.signe,
 .nom,
 .son,
 .introuvable {
@@ -130,12 +126,14 @@
 @media (prefers-reduced-motion: reduce) {
   :root {
     --duree-couleur: 0ms;
+    --duree-mur: 0ms;
   }
 }
 
 /* Les couleurs de fête du mur (teintes de src/navigateur/lumieres/teintes.ts :
-   vert, turquoise, bleu, magenta, rose, rouge), en clair sous le texte noir
-   des carrés, et en vif pour les lettres du bouton NO NAME. */
+   vert, turquoise, bleu, magenta, rose, rouge), en clair pour les titres
+   des blocs d'infos et le bouton Son, en vif pour les lettres du bouton
+   NO NAME et les signes du mélange. */
 .teinte-0 { --teinte: 152.6; --clarte-fond: 0.822; --chroma-fond: 0.16; --clarte-vive: 0.8; --chroma-vive: 0.2; }
 .teinte-1 { --teinte: 204.6; --clarte-fond: 0.83; --chroma-fond: 0.13; --clarte-vive: 0.8; --chroma-vive: 0.135; }
 .teinte-3 { --teinte: 266.5; --clarte-fond: 0.846; --chroma-fond: 0.074; --clarte-vive: 0.72; --chroma-vive: 0.14; }

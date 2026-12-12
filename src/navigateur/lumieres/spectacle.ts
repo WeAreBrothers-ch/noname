@@ -15,34 +15,16 @@ import { anneauFini, creerAnneau, passageVide, passer, viderPassage, type Anneau
 import { cadenceLibre } from "./cadence.ts";
 import { instantNul } from "./motifs.ts";
 import { DUREE_TABLEAU, eclatDeFront, jouerSpectacle, poulsSurLaMusique, teintesDuTableau } from "./programme.ts";
-import { creerVisee, type Source } from "./rayons.ts";
+import { creerVisee } from "./rayons.ts";
 import { uni } from "./tableaux.ts";
 import { suivreLesTemps } from "./temps.ts";
-import type { BouleMur, Cadence, GrilleMur, Sortie } from "./types.ts";
+import type { Cadence, Spectacle } from "./types.ts";
 
 const DECALAGE_TOUCHER = 1;
 /** Écart minimal entre deux anneaux, en millisecondes. */
 export const INTERVALLE_TOUCHER_MS = 1000;
 /** Un toucher sur la musique part au plus tard après ce délai, même si aucun temps ne tombe (musique qui attend le réseau). */
 const ATTENTE_TOUCHER_MS = 1000;
-export interface Spectacle {
-  /** Le spectacle commence à cet instant (millisecondes, horloge de performance.now). */
-  commencer(maintenant: number, grille: GrilleMur): void;
-  immobile(): boolean;
-  regler(sansMouvement: boolean): void;
-  avancer(maintenant: number, grille: GrilleMur): void;
-  /** Un toucher en (x, y), en boules depuis le centre. Renvoie faux s'il arrive trop tôt après le précédent anneau. */
-  toucher(x: number, y: number, maintenant: number): boolean;
-  /** Le mur suit cette cadence (la musique), ou reprend la sienne (null), derrière un anneau parti du centre, ou aussitôt. */
-  suivre(cadence: Cadence | null, maintenant: number, aussitot?: boolean): void;
-  /** La teinte principale du moment (rang dans TEINTES), que le bouton NO NAME reprend. */
-  teinte(maintenant: number): number;
-  /** Le battement du bouton NO NAME sur la musique, de 0 (sans musique, sans mouvement) à 1. */
-  pouls(maintenant: number): number;
-  /** Le bouton NO NAME est là, en boules depuis le centre du mur, ou nulle part. */
-  viser(source: Source | null): void;
-  etat(boule: BouleMur, maintenant: number, sortie: Sortie, grille: GrilleMur): void;
-}
 
 const INSTANT_FIXE = instantNul();
 
@@ -167,6 +149,8 @@ export function creerSpectacle(baseDepart: number, sansMouvementDepart: boolean)
       const k = avantLesTableaux ? 0 : Math.floor(cadence.battement(maintenant) / DUREE_TABLEAU);
       return teintesDuTableau(k, base + decalage)[0];
     },
+
+    battement: (maintenant) => cadence.battement(maintenant),
 
     pouls(maintenant) {
       if (sansMouvement || !cadence.musicale || secondes(maintenant) < finIntro) return 0;

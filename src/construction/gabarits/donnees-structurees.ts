@@ -4,7 +4,7 @@
 
 import { finDeNuit, instantLausanne } from "../../commun/dates.ts";
 import type { Reglages, Soiree } from "../../commun/types.ts";
-import { idDeSoiree } from "./carres-nuits.ts";
+import { idDeSoiree } from "./blocs-nuits.ts";
 
 const JOURS_SCHEMA = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"] as const;
 

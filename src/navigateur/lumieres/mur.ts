@@ -1,5 +1,5 @@
 /* Le grand mur de lumières, dessiné sur une toile qui remplit l'écran,
-   derrière l'accueil comme derrière la page des carrés. Sans toile
+   derrière l'accueil comme derrière la page des infos. Sans toile
    (navigateur trop ancien, erreur), le mur dessiné en CSS reste, allumé en
    bleu (mur.css). Dans un onglet caché, il s'arrête. Le bouton NO NAME
    prend la teinte principale du mur, bat sur les temps de la musique et
@@ -74,7 +74,7 @@ export function demarrerMur(mur: HTMLElement, suiveurs: Suiveurs): MurAllume | n
       scene.etat(boule, maintenant, sortie, grille);
       poserBoule(ctx, images, boule.px, boule.py, l, h, sortie);
     }
-    suivi.afficher(scene.teinte(maintenant), scene.pouls(maintenant));
+    suivi.afficher(scene.teinte(maintenant), scene.pouls(maintenant), scene.battement(maintenant));
   }
 
   function planifier(): void {

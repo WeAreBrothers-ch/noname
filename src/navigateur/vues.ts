@@ -2,8 +2,8 @@
    la page : la musique et le mur continuent (commun/vues.ts). L'adresse
    change comme pour une vraie page, et le bouton Retour du navigateur
    ramène à la vue d'avant. Le bouton NO NAME reste où il est ; sur un
-   téléphone, il glisse en haut pendant que les carrés apparaissent en
-   fondu (carres.css). Sans mouvement (réglage du système), la vue change
+   téléphone, il glisse en haut pendant que les infos apparaissent en
+   fondu (infos.css). Sans mouvement (réglage du système), la vue change
    d'un coup. Le lien d'évitement mène aux infos et y pose le clavier. */
 
 import { ADRESSE_DE_LA_VUE, autreVue, OU_MENE_LE_NOM, TITRE_DE_LA_VUE, vueDeLAdresse, type Vue } from "../commun/vues.ts";
@@ -22,7 +22,7 @@ function lienVersUneVue(evenement: MouseEvent): { readonly lien: HTMLAnchorEleme
   return vue === undefined ? undefined : { lien, vue };
 }
 
-/** `apres` : ce qui doit suivre chaque changement de vue, dans la même image (le calage des carrés). */
+/** `apres` : ce qui doit suivre chaque changement de vue, dans la même image (le calage des blocs, puis leur mélange : la première image de la transition le montre déjà). */
 export function initVues(apres: (vue: Vue) => void): void {
   const racine = document.documentElement;
   const nom = document.querySelector<HTMLAnchorElement>("a.nom");
@@ -39,7 +39,7 @@ export function initVues(apres: (vue: Vue) => void): void {
     if (destination !== null) destination.textContent = OU_MENE_LE_NOM[vue];
     if (annonce !== null) annonce.textContent = TITRE_DE_LA_VUE[vue];
     window.scrollTo(0, 0);
-    /* Le clavier ne doit pas rester sur un carré qui vient de disparaître. */
+    /* Le clavier ne doit pas rester sur un bloc qui vient de disparaître. */
     if (vue === "accueil" && contenu?.contains(document.activeElement) === true && document.activeElement !== nom) nom?.focus();
     apres(vue);
   }

@@ -18,7 +18,7 @@
   height: 100lvh;
   overflow: hidden;
   background: var(--panneau);
-  /* Pendant le passage d'une vue à l'autre, le mur continue de danser (carres.css). */
+  /* Pendant le passage d'une vue à l'autre, le mur continue de danser (infos.css). */
   view-transition-name: mur;
 }
 
@@ -74,6 +74,22 @@
   height: 100%;
   cursor: pointer;
   touch-action: manipulation;
+}
+
+/* Sur la page des infos, le mur baisse la lumière (demande d'Eliott du
+   10.12.2026, d'après counterarchiving.xyz : « réduire la présence des
+   boules lumineuses ») : les boules, le cœur et les anneaux du bouton
+   gardent 15 % de leur éclat, et continuent de danser ; le panneau sombre
+   et le grain restent. Le mur remonte en revenant à l'accueil. Sous
+   « réduire les animations », il change d'un coup (jetons.css). */
+.grand-mur::before,
+.grand-mur__toile {
+  transition: opacity var(--duree-mur) var(--ease-out);
+}
+
+[data-vue="infos"] .grand-mur::before,
+[data-vue="infos"] .grand-mur__toile {
+  opacity: var(--lumiere-sur-les-infos);
 }
 
 /* Le grain d'une vieille vidéo, comme sur l'ancien site (demande d'Eliott

@@ -1,6 +1,6 @@
 /* Les deux vues du site, dans une seule page (demande d'Eliott du
-   08.12.2026) : l'accueil, le mur et le bouton NO NAME ; et les infos, le
-   bouton posé parmi les carrés. Chacune a sa propre adresse, sa page
+   08.12.2026) : l'accueil, le mur et le bouton NO NAME ; et les infos, en
+   escalier sous le bouton. Chacune a sa propre adresse, sa page
    construite (pour arriver directement ou sans script) et son titre. Le
    navigateur passe de l'une à l'autre sans recharger la page : la musique
    et le mur continuent (navigateur/vues.ts). Partagé par la construction

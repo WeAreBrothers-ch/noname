@@ -3,7 +3,7 @@
    réécrit le titre de la prochaine nuit (« Ce soir », « Demain », « Ce
    jeudi »), recalcule la prochaine date de chaque rendez-vous, et si la
    nuit annoncée par la page est finie, relit le programme pour annoncer
-   la suivante (son carré et la phrase des lecteurs d'écran). */
+   la suivante (son bloc et la phrase des lecteurs d'écran). */
 
 import { lireFrequence, prochaineNuit, prochaineOccurrence } from "../commun/calendrier.ts";
 import { dateLongue, estHeure, jourEtMois, plageHoraire } from "../commun/dates.ts";
@@ -12,10 +12,10 @@ import { typographier } from "../commun/typo-fr.ts";
 import type { Nuit } from "../commun/types.ts";
 import { lireProgramme } from "./programme-distant.ts";
 
-/** Cache les carrés des soirées finies, et leurs affiches. */
+/** Cache les blocs des soirées finies, et leurs affiches. */
 function cacherSoireesPassees(maintenant: Date): void {
-  document.querySelectorAll<HTMLElement>(".carre[data-fin]").forEach((carre) => {
-    if (Date.parse(carre.dataset["fin"] ?? "") <= maintenant.getTime()) carre.hidden = true;
+  document.querySelectorAll<HTMLElement>(".bloc[data-fin]").forEach((bloc) => {
+    if (Date.parse(bloc.dataset["fin"] ?? "") <= maintenant.getTime()) bloc.hidden = true;
   });
 }
 
@@ -45,27 +45,27 @@ function recalculerRendezVous(maintenant: Date): void {
   });
 }
 
-/** Le carré de la prochaine nuit suit la nuit relue ; sans nuit connue, il se retire. */
+/** Le bloc de la prochaine nuit suit la nuit relue ; sans nuit connue, il se retire. */
 function annoncer(nuit: Nuit | undefined, phrase: string, maintenant: Date): void {
   const texte = document.querySelector(".tete__phrase");
   if (texte !== null) texte.textContent = phrase;
-  const carre = document.querySelector<HTMLElement>(".carre--nuit");
-  if (carre === null) return;
-  carre.hidden = nuit === undefined;
+  const bloc = document.querySelector<HTMLElement>(".bloc--nuit");
+  if (bloc === null) return;
+  bloc.hidden = nuit === undefined;
   if (nuit === undefined) return;
-  const titre = carre.querySelector<HTMLElement>(".nuit__titre");
+  const titre = bloc.querySelector<HTMLElement>(".nuit__titre");
   if (titre !== null) {
     titre.dataset["date"] = nuit.date;
     titre.textContent = titreDeNuit(nuit.date, maintenant);
   }
-  const date = carre.querySelector<HTMLTimeElement>(".nuit__date");
+  const date = bloc.querySelector<HTMLTimeElement>(".nuit__date");
   if (date !== null) {
     date.dateTime = nuit.date;
     date.textContent = jourEtMois(nuit.date);
   }
-  const heures = carre.querySelector(".nuit__heures");
+  const heures = bloc.querySelector(".nuit__heures");
   if (heures !== null) heures.textContent = typographier(plageHoraire(nuit.ouverture, nuit.fermeture));
-  const soiree = carre.querySelector<HTMLElement>(".nuit__soiree");
+  const soiree = bloc.querySelector<HTMLElement>(".nuit__soiree");
   if (soiree === null) return;
   soiree.textContent = nuit.soiree === undefined ? "" : typographier(nuit.soiree.nom);
   soiree.hidden = nuit.soiree === undefined;
@@ -89,7 +89,7 @@ async function rafraichirAnnonce(maintenant: Date): Promise<boolean> {
   return true;
 }
 
-/** `apresUnChangement` : les carrés ont changé de texte ou de nombre, il faut les recaler sur le mur. */
+/** `apresUnChangement` : les blocs ont changé de texte ou de nombre, il faut les recaler sur le mur. */
 export async function initFraicheur(maintenant: Date, apresUnChangement: () => void): Promise<void> {
   cacherSoireesPassees(maintenant);
   nommerLaNuit(maintenant);

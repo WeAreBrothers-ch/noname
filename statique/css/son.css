@@ -1,7 +1,7 @@
-/* Le bouton Son, dans le coin de l'écran, au-dessus du mur et des carrés :
+/* Le bouton Son, dans le coin de l'écran, au-dessus du mur et des infos :
    une petite gélule noire comme le bouton NO NAME (l'arrondi d'une boule,
    plus haut que lui, en fait deux bouts ronds), son mot et ses points dans
-   la teinte claire des carrés : en petit, la teinte vive ne se lirait pas
+   la teinte claire du mur : en petit, la teinte vive ne se lirait pas
    assez (paires.txt). Il n'existe qu'avec le script, qui seul joue la musique :
    la classe avec-script est posée avant le premier affichage (avant.ts),
    le bouton est donc là dès la première image. */

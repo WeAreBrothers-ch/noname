@@ -1,11 +1,12 @@
 # No Name : direction artistique
 
 Refonte du site de la boîte de nuit No Name, Chauderon 18, 1003 Lausanne.
-Fiche rédigée le 29.11.2026. Dernière lecture : 09.12.2026 (onzième, R19), qui range les cases
-de la page des infos en quadrillage. La forme du site en vigueur est celle de la neuvième
-lecture (R17, « On part là-dessus »), avec la gélule, la police et les anneaux de la dixième
-(R18) et les cases de la onzième (section 4) : elles remplacent la barre, le menu et les
-rubriques des lectures précédentes. Depuis le soir du 09.12.2026, tout le texte est en
+Fiche rédigée le 29.11.2026. Dernière lecture : 11.12.2026 (douzième, R20), qui remplace les
+cases de la page des infos par du texte libre en escalier, fait arriver les infos brouillées
+au clic sur NO NAME et baisse le mur derrière elles. La forme du site en vigueur est celle de
+la neuvième lecture (R17, « On part là-dessus »), avec la gélule, la police et les anneaux de
+la dixième (R18) et la page des infos de la douzième (section 4) : elles remplacent la barre,
+le menu et les rubriques des lectures précédentes, puis les cases de la onzième. Depuis le soir du 09.12.2026, tout le texte est en
 **Special Elite**, la police du site actuel du club (D9, section 6), à la place de Fredoka et
 de Doto.
 
@@ -136,6 +137,7 @@ R16 (huitième lecture, plus bas).
 Relevés mesurés : scratchpad de la session (`releve-*`), captures bureau et mobile.
 
 | R19 | Holly+ (site d'Holly Herndon), capture envoyée par Eliott le 09.12.2026, avec une capture mobile de lebassis.com (R18) | « Fais quelque chose de plus clean […] des cases vraiment bien ordonnées, un beau layout », puis, sur l'aperçu : « là j'aime bien, mais on peut être un peu plus joueur […] pas forcément des carrés de toujours la même taille, qu'il y en a qui soient côte à côte […] et pas coller » | Leur contenu, leurs couleurs et leur police ; le quadrillage bord à bord sans jeu (Eliott veut des cases séparées) |
+| R20 | counterarchiving.xyz, site du projet « Counter-Archiving the Avant-Garde » d'Asha Tamirisa (résidence L.A.B. 2022-2023, avec la School for Poetic Computation) ; relevé le 10.12.2026 | « Il faut que tu fasses un mélange quand on clique sur le bouton noname, après, réduire la présence des boules lumineuses et mettre ça d'une certaine façon. » Ses choix : **brouillé puis net**, **le mur assombri sur les infos**, **le texte libre en escalier** | Les lettres entièrement couvertes de signes qui restent (leur signature : chez nous, une lettre sur cinq garde un signe, à la demande d'Eliott du 11.12.2026, voir l'ajout de la douzième lecture), leur police à chasse fixe et leur palette sur blanc, la carte blanche arrondie à ombre (CO-04), les textes cachés jusqu'au défilement (MV-01), les décalages tirés au hasard à chaque visite |
 
 ### Principes retenus
 | # | Principe | Vient de | Effet visé | Pièce | Décision pour No Name |
@@ -442,6 +444,101 @@ séparées et posées sur un mur qui danse ; ni leur police, ni leur couleur. **
 signature (leur contenu, leur image) n'est pas reprise. **T3** : aucun paramètre de surface en
 commun. **T4** : inchangé, un mur de boules lausannois. **T5** : voir « Passé aux listes ».
 **T6** : inchangé.
+
+### Douzième lecture, 11.12.2026 : R20 (demandée par Eliott)
+
+**Demande d'Eliott**, avec le lien de R20 : « il faut que tu fasses un mélange quand on clique
+sur le bouton noname, après, réduire la présence des boules lumineuses et mettre ça d'une
+certaine façon ». Ses réponses : le mélange est **brouillé puis net** (les infos arrivent
+couvertes de signes, puis se nettoient en moins d'une seconde) ; les boules sont **assombries
+sur les infos** (le mur baisse presque au noir derrière elles et remonte sur l'accueil) ; les
+infos sont en **texte libre en escalier** (plus de cases). Proposition validée le 11.12.2026 :
+« oui vas-y ».
+
+**Ce que fait R20** (relevé mesuré, bureau et mobile) : un titre en capitales posé en escalier ;
+chaque lettre couverte d'un ou deux signes frappés par-dessus (`? # ! « - L`), chacun d'une autre
+couleur, en transparence, tirés à nouveau à chaque visite ; dessous, une liste (nom, titre,
+année) dont chaque entrée part d'un retrait différent ; fond blanc, aucune image, une police à
+chasse fixe. Sur téléphone, les retraits disparaissent.
+
+**Esprit général, précisé.** Le mur fait la fête et un seul bouton la commande ; quand on
+appuie, la machine à écrire du club frappe les infos en vrac, dans les couleurs du mur, puis
+elles se posent, nettes, en escalier sur le mur qui baisse la lumière pour qu'on les lise.
+
+| # | Principe | Vient de | Effet visé | Pièce | Décision pour le No Name |
+|---|---|---|---|---|---|
+| 23 | Le geste qui ouvre les infos les fait arriver en désordre, puis les remet en ordre | R20 | Le clic est un événement ; on sent que le club « tape » ses infos | D9, D1 | Au passage vers les infos, chaque lettre visible reçoit un ou deux signes de machine à écrire frappés par-dessus (`! ? # * / « » -`), dans les teintes vives du mur, légèrement décalés comme une frappe imprécise. Leurs couleurs s'additionnent, comme des projecteurs qui se croisent. Les signes s'effacent un par un, dans le désordre, en 0,9 s ; le texte, lui, est net dès le départ, dessous. Jamais au chargement d'une page, jamais en boucle ; rien sous « réduire les animations » |
+| 24 | Quand on lit, la fête baisse le son | R20 (le calme autour des infos) | Les infos se lisent sans que le mur les dévore | D1 | Sur les infos, le mur descend à 15 % de sa lumière en 0,6 s et continue de danser tout bas ; il remonte en revenant à l'accueil. Le grain reste |
+| 25 | Une liste qui avance en escalier, chaque entrée à son retrait | R20 | Joueur et lisible : on lit de haut en bas, l'œil saute d'une entrée à l'autre | D1, D5, D6 | Chaque info est un bloc de texte sans fond ni bord, une rangée à lui. Son bord gauche tombe sur une colonne de boules du mur, son haut sur une rangée. Les retraits suivent une suite fixe (le nombre d'or : chaque retrait est la part décimale du précédent plus 0,618), jamais deux fois le même d'affilée : l'escalier est irrégulier mais ne bouge pas d'une visite à l'autre. Sur téléphone, il se réduit à une boule de retrait au plus |
+
+**Décisions qui en découlent.**
+- **Les blocs.** Le titre de chaque bloc (« Ce jeudi », « Réserver », « Salsa »…) prend la
+  teinte claire du mur, comme les lettres de NO NAME, et la suit ; l'info est en blanc dessous.
+  Pas de capitales espacées en sur-titre (CT-25) : le titre est en casse normale, à la taille
+  moyenne. La prochaine nuit garde sa date en grand. Seuls les liens se touchent (le numéro,
+  le compte, l'adresse, l'e-mail), soulignés, et passent dans la teinte du mur au survol. Les
+  affiches et la photo du lieu sont des blocs comme les autres, dans l'escalier.
+- **Le bouton NO NAME ne se mélange pas** : c'est le point fixe, il reste net en haut.
+- **La couleur.** Au repos, une seule couleur à la fois, celle du mur (principe 21). Les signes
+  de plusieurs couleurs ne vivent que 0,9 s, au clic : ce n'est pas un mot multicolore (contre-
+  référence de la neuvième lecture), et les lettres restent blanches.
+- **Ce n'est pas une machine à écrire qui tape** (contre-référence, MV-07) : aucune lettre
+  n'apparaît une à une ; tout le texte est là dès la première image, ce sont les signes en trop
+  qui partent.
+- **Ce qui disparaît** : les cases, leur trait, leurs pastilles, leur rangement côte à côte
+  (`rangement.ts`), les carrés-liens qui s'allument en entier au survol.
+
+**Tests de distance (11.12.2026, à refaire sur le rendu).** **T1** : côte à côte avec R20, on
+retrouve deux mécanismes (des signes en trop sur les lettres ; une liste en retraits), pas la
+surface : fond noir d'un mur qui danse contre blanc, Special Elite contre leur grotesque à chasse
+fixe, les teintes du mur contre leur palette. **T2** : leur signature est le mot couvert de
+signes multicolores qui **reste** ; chez nous, il ne vit que 0,9 s au clic, puis le texte est
+blanc et net. C'est le point le plus proche : demande écrite d'Eliott, signalé le 10.12.2026.
+**T3** : aucun paramètre de surface en commun. **T4** : une machine à écrire qui frappe les
+infos d'un club lausannois sur son mur de boules : ne se transpose pas ailleurs. **T5** :
+aucune boucle, aucun texte caché, aucune carte à ombre ; mouvement réduit respecté. **T6** : un
+projet de recherche artistique new-yorkais : aucune confusion possible.
+
+**Ajout du 11.12.2026, après essai : les traces.** En voyant les signes disparaître, Eliott
+demande : « J'aimerais que certains caractères restent et qu'aussi quand on les survole, il y a tous les caractères qui apparaissent. Et puis aussi les caractères y changent tout seuls. » C'est sa décision écrite : elle remplace « jamais en boucle » et « les
+signes de plusieurs couleurs ne vivent que 0,9 s » ci-dessus.
+- **Les traces.** Une lettre sur cinq environ garde un signe, pour de bon, sur la page des
+  infos, dès l'arrivée et même au chargement direct. Jamais dans un lien : le numéro, le compte,
+  l'adresse et l'e-mail restent nets. Les lettres restent blanches, le titre garde sa teinte.
+- **Au survol** d'un bloc (souris), ou au toucher (téléphone), tous ses signes reviennent ; ils
+  repartent d'un coup quand on le quitte, jamais plus lentement qu'ils ne sont venus (MV-17).
+- **Les traces changent seules sur les temps du mur** : à chaque temps, un tiers d'entre elles
+  prend un autre signe et une autre teinte ; sur la musique, ce sont ses temps (le mur et la
+  page battent ensemble, jamais entre deux temps). Rien ne change sous « réduire les animations »,
+  ni quand l'onglet est caché.
+- **Le mélange du clic** reste : tous les signes, puis ils partent un par un en 0,9 s, sauf
+  les traces.
+- **Distance (T1, T2), à surveiller.** On se rapproche de la signature de R20 (des lettres
+  couvertes de signes qui restent). Ce qui nous en tient éloignés : une lettre sur cinq, pas
+  toutes ; les signes de la machine à écrire du club, dans les teintes du mur, sur le mur qui
+  danse ; ils battent avec la musique. Signalé à Eliott le 11.12.2026. Exceptions écrites :
+  MV-03, MV-06 et MV-07 (`.anti-slop-exceptions`).
+
+### Ajout du 12.12.2026 : le bouton NO NAME en verre
+
+**Demande d'Eliott**, sur une capture de l'accueil : « ce bouton là ça ne va pas, il est trop
+décalé par rapport au reste », puis : « Ce n'est pas la position qui pose problème, mais la texture, qu'il soit aussi plat, aussi lisse, que la couleur soit aussi solide, c'est pas... ça va pas. Il faudrait le mettre en relief, qu'il soit plus en accord avec le fond en fait. »
+
+- **La matière des boules.** La gélule garde sa place, sa forme et ses lettres ; elle quitte
+  le noir plat (`--nuit`) pour le verre d'une boule du mur (D1, `lumieres/boules.ts`) : au
+  repos, une boule éteinte, sombre, plus claire au cœur, où passe un peu de la teinte du mur
+  (qu'elle suit) ; assise dans le noir de son alvéole, le rebord éclairé en haut, l'ombre du
+  verre en bas ; les deux reflets allongés des projecteurs au-dessus des lettres ; le grain
+  de vieille vidéo du mur par-dessus, même carreau, même dosage.
+- **Au survol, elle s'allume** comme une boule du mur, dans la teinte vive (plus claire que
+  les boules, pour que les lettres noires se lisent sur le bleu), en douceur (`--allume`,
+  150 ms). Les lettres passent au noir, comme avant.
+- **Distance (T1, T2), à surveiller.** La signature de R17 est une pilule noire penchée aux
+  lettres multicolores, **qui brille**. Le reflet nous en rapproche d'un trait. Ce qui nous en
+  tient éloignés : ce sont les reflets des projecteurs du mur, les mêmes que sur chaque boule ;
+  la gélule reste couchée à plat, sans ombre portée, ses lettres d'une seule teinte. Exceptions
+  écrites : CT-03 et CO-11 pour `nom.css` (`.anti-slop-exceptions`).
+- **Le bouton Son** reste une petite gélule noire plate : Eliott n'en a pas parlé.
 
 ## 5. Boîte morphologique (P-04)
 

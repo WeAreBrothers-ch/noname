@@ -1,15 +1,19 @@
 /* Point d'entrée du navigateur. Chaque module est indépendant : si l'un
-   échoue, l'erreur est signalée et les autres continuent. Les carrés se
-   calent sur le mur à chaque changement de vue ; le bouton NO NAME envoie
+   échoue, l'erreur est signalée et les autres continuent. Les blocs
+   d'infos se calent sur le mur à chaque changement de vue, et arrivent
+   mélangés sur la page des infos ; leurs traces changent sur les temps
+   du mur ; le bouton NO NAME envoie
    ses vagues dans le mur ; la musique prévient le mur quand elle attend
    (le cœur bat), quand elle part (il explose) et quand elle s'arrête ;
    sans mur, elle n'attend aucun cœur. */
 
-import { initCarres, type Carres } from "./carres.ts";
+import { initEscalier, type Escalier } from "./escalier.ts";
 import { initFraicheur } from "./fraicheur.ts";
+import { initMelange, type Melange } from "./melange/melange.ts";
 import { demarrerMur, type MurAllume } from "./lumieres/mur.ts";
 import { initSon } from "./musique/son.ts";
 import { initNom } from "./nom.ts";
+import type { Vue } from "../commun/vues.ts";
 import { initVues } from "./vues.ts";
 
 function signaler(nom: string, erreur: unknown): void {
@@ -27,22 +31,36 @@ function lancer(nom: string, tache: () => void | Promise<void>): void {
 function initMur(): MurAllume | null {
   const mur = document.querySelector<HTMLElement>(".grand-mur");
   if (mur === null) return null;
-  /* Le bouton Son et la grille des cases prennent la teinte du mur, comme le bouton NO NAME. */
-  const autres = [".son", ".carres"].map((selecteur) => document.querySelector<HTMLElement>(selecteur)).filter((element) => element !== null);
-  const allume = demarrerMur(mur, { nom: document.querySelector<HTMLElement>(".nom"), autres });
+  /* Le bouton Son et la page des infos prennent la teinte du mur, comme le bouton NO NAME. */
+  const autres = [".son", ".infos"].map((selecteur) => document.querySelector<HTMLElement>(selecteur)).filter((element) => element !== null);
+  const allume = demarrerMur(mur, { nom: document.querySelector<HTMLElement>(".nom"), autres, surLeTemps: () => melange?.temps() });
   /* Sans toile, le mur en CSS s'allume tout de suite. */
   if (allume === null) document.documentElement.classList.remove("mur-a-allumer");
   return allume;
 }
 
-let carres: Carres | null = null;
+let escalier: Escalier | null = null;
+let melange: Melange | null = null;
 let mur: MurAllume | null = null;
-const recaler = (): void => carres?.recaler();
+const recaler = (): void => escalier?.recaler();
 
-lancer("calage des carrés", () => {
-  carres = initCarres();
+/** Après chaque changement de vue, dans la même image : les blocs se calent, puis se mélangent s'ils arrivent. */
+function apresLeChangement(vue: Vue): void {
+  recaler();
+  if (vue === "infos") melange?.jouer();
+  else melange?.arreter();
+}
+
+lancer("escalier des infos", () => {
+  escalier = initEscalier(() => melange?.placer());
 });
-lancer("vues", () => initVues(recaler));
+lancer("signes des infos", () => {
+  const page = document.querySelector<HTMLElement>(".infos");
+  if (page === null) return;
+  melange = initMelange(page);
+  melange.placer();
+});
+lancer("vues", () => initVues(apresLeChangement));
 lancer("mur de lumières", () => {
   mur = initMur();
 });

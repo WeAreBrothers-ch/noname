@@ -1,5 +1,5 @@
 /* La prochaine nuit en une phrase, pour les lecteurs d'écran et les moteurs
-   de recherche : le mur de boules ne l'écrit plus, le premier carré de la
+   de recherche : le mur de boules ne l'écrit plus, le premier bloc de la
    page des infos en montre la date. Partagé entre la construction et le navigateur (qui la réécrit si la
    nuit est passée entre deux constructions). */
 
@@ -33,7 +33,7 @@ export function libelleDeNuit(date: DateLocale, maintenant: Date): string {
 const JOURS_DE_LA_SEMAINE = [2, 3, 4, 5, 6] as const;
 
 /**
- * Le titre du carré de la prochaine nuit : « Ce soir », « Cette nuit »,
+ * Le titre du bloc de la prochaine nuit : « Ce soir », « Cette nuit »,
  * « Demain », « Ce vendredi » dans la semaine, « Vendredi » au-delà.
  */
 export function titreDeNuit(date: DateLocale, maintenant: Date): string {

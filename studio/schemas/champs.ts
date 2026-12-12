@@ -79,11 +79,11 @@ interface Visuel {
   /** Ce que la description de l'image doit dire. */
   readonly aide: string;
   readonly obligatoire: boolean;
-  /** Le club dit si c'est une affiche (montrée en entier) ou une photo (qui remplit sa case). */
+  /** Le club dit si c'est une affiche (montrée en entier) ou une photo (recadrée pour remplir sa place). */
   readonly avecGenre: boolean;
 }
 
-const POINT_A_GARDER = "Pour une photo : cliquer sur l’image puis sur le crayon, et poser le cercle sur ce qui doit rester visible (un visage, la scène) quand la case la recadre.";
+const POINT_A_GARDER = "Pour une photo : cliquer sur l’image puis sur le crayon, et poser le cercle sur ce qui doit rester visible (un visage, la scène) quand le site la recadre.";
 
 const champGenre = defineField({
   name: "genre",
@@ -92,7 +92,7 @@ const champGenre = defineField({
   options: {
     list: [
       { title: "Affiche : montrée en entier, sur fond noir, pour qu’on lise tout", value: "affiche" },
-      { title: "Photo : elle remplit sa case, recadrée si besoin", value: "photo" },
+      { title: "Photo : elle remplit sa place, recadrée si besoin", value: "photo" },
     ],
     layout: "radio",
   },
@@ -127,7 +127,7 @@ export function champAffiche(obligatoire: boolean, photoPossible: boolean) {
     name: "affiche",
     title: photoPossible ? "Affiche ou photo" : "Affiche",
     description: photoPossible
-      ? `L’affiche de la soirée ou une photo, en JPEG ou PNG, 1600 px de large au moins. Dire plus bas s’il s’agit d’une affiche (montrée en entier) ou d’une photo (qui remplit sa case). ${POINT_A_GARDER}`
+      ? `L’affiche de la soirée ou une photo, en JPEG ou PNG, 1600 px de large au moins. Dire plus bas s’il s’agit d’une affiche (montrée en entier) ou d’une photo (recadrée pour remplir sa place). ${POINT_A_GARDER}`
       : "L’affiche, en JPEG ou PNG, 1600 px de large au moins.",
     aide: "Pour les personnes qui ne voient pas l’image : ce qu’elle montre et ce qui y est écrit (artistes, date).",
     obligatoire,
@@ -135,12 +135,12 @@ export function champAffiche(obligatoire: boolean, photoPossible: boolean) {
   });
 }
 
-/** Une photo facultative : elle prend la case à côté du texte, sur le site. */
+/** Une photo facultative : sur le site, elle suit le texte. */
 export function champPhoto(name: string, title: string, description: string) {
   return champVisuel({
     name,
     title,
-    description: `${description} En JPEG, 1600 px de large au moins. Elle remplit sa case. ${POINT_A_GARDER}`,
+    description: `${description} En JPEG, 1600 px de large au moins. Elle est recadrée pour remplir sa place. ${POINT_A_GARDER}`,
     aide: "Pour les personnes qui ne voient pas l’image : ce qu’elle montre, en une phrase.",
     obligatoire: false,
     avecGenre: false,

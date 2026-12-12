@@ -31,7 +31,7 @@ const AVANCE = 0.1;
 /** La force de chaque anneau, du plus proche du bouton au plus loin. */
 const FORCES: readonly number[] = [1, 0.62, 0.34];
 
-/** Le centre du bouton, en boules depuis le centre du mur (il bouge quand la page des carrés défile). */
+/** Le centre du bouton, en boules depuis le centre du mur (il bouge quand la page des infos défile). */
 export interface Source {
   x: number;
   y: number;
