@@ -1,0 +1,52 @@
+/* No Name : la police, hébergée avec le site (voir jetons.css pour son rôle
+   et DIRECTION-ARTISTIQUE.md pour son choix) : Special Elite, celle du site
+   actuel du club, pour tout le texte, et son repli. */
+
+/* En deux morceaux : le latin courant, et le latin étendu, que le navigateur
+   ne charge que si un nom en a besoin (ł, ő…). Une seule graisse : la
+   police n'en a pas d'autre.
+   Ses hauteurs d'origine (1440 et 608 sur 2048) posent les capitales haut
+   dans leur ligne : NO NAME flottait au-dessus du milieu de sa gélule, les
+   mots des boutons et des pastilles aussi. Redistribuées (même total, un
+   em), elles mettent les capitales (0,69 em) au milieu exact de la ligne,
+   comme le ferait text-box: trim-both cap alphabetic, dans tous les
+   navigateurs. */
+@font-face {
+  font-family: "Special Elite";
+  src: url("../polices/special-elite.woff2") format("woff2");
+  font-weight: 400;
+  ascent-override: 84.5%;
+  descent-override: 15.5%;
+  line-gap-override: 0%;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Special Elite";
+  src: url("../polices/special-elite-etendu.woff2") format("woff2");
+  font-weight: 400;
+  ascent-override: 84.5%;
+  descent-override: 15.5%;
+  line-gap-override: 0%;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* Le repli, calé sur les proportions de Special Elite pour que le texte ne
+   saute pas quand elle arrive (TYPO-23) : une machine à écrire aussi
+   (Courier New, toutes ses lettres à 0,6 em). Une phrase d’info en
+   Special Elite fait 85,9 % de sa longueur en Courier New (mesuré le
+   09.12.2026) ; hauteurs reprises de celles de Special Elite ci-dessus,
+   divisées par ce rapport. Special Elite n'a pas d'espace fine : celle du
+   repli la rend. */
+@font-face {
+  font-family: "Special Elite repli";
+  src: local("Courier New"), local("CourierNewPSMT"), local("Courier");
+  size-adjust: 85.9%;
+  ascent-override: 98.4%;
+  descent-override: 18%;
+  line-gap-override: 0%;
+}

@@ -1,7 +1,14 @@
 # No Name : direction artistique
 
 Refonte du site de la boîte de nuit No Name, Chauderon 18, 1003 Lausanne.
-Fiche rédigée le 29.11.2026. Statut : **en attente de validation d'Eliott**.
+Fiche rédigée le 29.11.2026. Dernière lecture : 11.12.2026 (douzième, R20), qui remplace les
+cases de la page des infos par du texte libre en escalier, fait arriver les infos brouillées
+au clic sur NO NAME et baisse le mur derrière elles. La forme du site en vigueur est celle de
+la neuvième lecture (R17, « On part là-dessus »), avec la gélule, la police et les anneaux de
+la dixième (R18) et la page des infos de la douzième (section 4) : elles remplacent la barre,
+le menu et les rubriques des lectures précédentes, puis les cases de la onzième. Depuis le soir du 09.12.2026, tout le texte est en
+**Special Elite**, la police du site actuel du club (D9, section 6), à la place de Fredoka et
+de Doto.
 
 ---
 
@@ -36,6 +43,7 @@ Fiche rédigée le 29.11.2026. Statut : **en attente de validation d'Eliott**.
 | D6 | Rendez-vous réguliers : salsa le 2e jeudi du mois (cours 20h30–21h30, Salsa Night 21h30–00h00) ; 26 Minutes, enregistrement live le vendredi (portes 19h, enregistrement 20h) ; The International Comedy Club, dernier vendredi du mois vers 20h, billets Starticket | Site actuel ; **À VÉRIFIER AVEC LE CLUB** (réponse d'Eliott) |
 | D7 | Le ton du club : « It's time to Disco !!!! », « Utilise le masque pour mieux te révéler ! », « Venez nombreux » ; prix écrits « 10.- », heures écrites « 22h », « 20h30 » | Textes du site actuel |
 | D8 | Rubrique « Lost and found » (objets perdus) : existe, contenu inconnu | Site actuel ; **À FOURNIR** |
+| D9 | La police du site actuel : **Special Elite** (Astigmatic, 2010, licence Apache 2.0), une machine à écrire aux lettres usées, seule police du site, en une graisse : « No name » en tête, titres, horaires, pied de page | Site actuel, relevé mesuré du 09.12.2026 (`releve.mjs`) ; reprise à la demande d'Eliott du 09.12.2026 |
 
 ## 3. Idée (P-03)
 
@@ -123,8 +131,13 @@ R16 (huitième lecture, plus bas).
 | R14 | Vidéo de soirée envoyée par Eliott le 04.12.2026 (enregistrement d'écran de 7,6 s, montage de séquences de clubs des années 2000, auteur inconnu) : silhouettes de danseurs noires ou blanches sur un aplat bleu, plans de foule, DJ, danseuse sur un podium, cadres magenta avec une petite vidéo, coupes toutes les 0,2 à 0,5 s sur la musique | Les silhouettes qui dansent, les coupes franches sur un tempo, l'énergie de fête (04.12.2026) | Les images filmées (elles appartiennent à d'autres), la foule, la musique (un son qui démarre seul est bloqué par les navigateurs et gêne), les coupes plus rapides que deux par seconde (règle WCAG 2.3.1 et retour « trop épileptique » du 30.11.2026), l'aplat lisse derrière une silhouette noire et les écouteurs blancs, signature des publicités iPod |
 | R15 | holyokehirsch.com, portfolio de Maxwell Holyoke-Hirsch, designer produit et illustrateur à New York ; relevé le 04.12.2026 | Tout ce qui lui a été montré (04.12.2026) : la ligne qui s'allume dans la couleur du projet au survol et s'ouvre sur place sur ses images ; le tout-texte sobre (une police, une taille, des listes à filets) ; le cube qui tourne entre les rubriques, pour trois raisons : « un vrai moment », « la page comme un objet », « ce qu'il y a derrière » ; la mosaïque de photos bord à bord | Le cube en 3D sur fond étoilé (leur signature), le fond blanc et le bouton Clair / Sombre (Eliott a choisi le noir), Instrument Sans (CT-21), la numérotation 01, 02… des lignes (CT-29), les captures d'applications |
 | R16 | thesubstation.org.au, salle d'arts pluridisciplinaires de Melbourne, site signé Base Design ; relevé le 04.12.2026 | « les menu et les cartes avec les artistes et description » (04.12.2026) : le menu qui pousse la page de côté (grands mots empilés) et le panneau du programme ; les cartes d'artiste (photo, catégorie, nom) ; la fiche d'un événement, avec les infos pratiques en colonnes sous de petits intitulés, puis la description de l'artiste | Les titres en fil d'Ariane à barres obliques « THE SUBSTATION/…/ » et les onglets à texte vertical sur les bords (leur signature), le vert acide sur noir et blanc (CT-12), la police Monument, les photos d'artistes plein écran (le club n'en a pas : À FOURNIR), l'absence de mouvement réduit (MV-15) |
+| R17 | lebassis.com, site de Leandro Assis, lettreur et illustrateur brésilien (« New website on the way! ») ; relevé le 08.12.2026 | « il y a pas beaucoup d'infos mais le tout est hyper impactant et efficace » (08.12.2026) : un seul gros bouton au milieu de l'écran, qui fait partir des couleurs dans le fond, et derrière lui quelques blocs d'infos posés autour | La pilule noire penchée et son ombre portée, le fond en dégradé arc-en-ciel (CT-03), les lettres multicolores d'un nom (une couleur par lettre), la police Pachinko, les coins arrondis des blocs (repris le 09.12.2026 à la demande d'Eliott, voir R18), les courbes qui rebondissent (MV-05), les boucles « shine » et « rainbow » (MV-06), les textes invisibles au chargement (MV-16), le fond blanc |
+| R18 | lebassis.com encore, capture mobile envoyée par Eliott le 09.12.2026 : une photo aux coins arrondis, une pastille verte « shop soon », la pilule noire du nom en lettres sur tuiles roses, une photo ronde, un bloc jaune de texte arrondi, une police à chasse fixe aux bouts ronds | « J'aime bien cette vibe un peu plus goodies, un peu plus arrondie, un peu plus moderne. Là c'est un peu trop carré, c'est pas assez friendly, assez cool. » Ses choix : des formes différentes côte à côte (ronds, gélule, rectangles arrondis), NO NAME en gélule, une police plus douce | La pilule penchée et ses lettres sur tuiles de couleur (leur signature), la police à chasse fixe de leur texte, les photos (le club n'en a pas : À FOURNIR), le fond blanc, la pastille « shop soon » (le club ne vend rien) |
 
 Relevés mesurés : scratchpad de la session (`releve-*`), captures bureau et mobile.
+
+| R19 | Holly+ (site d'Holly Herndon), capture envoyée par Eliott le 09.12.2026, avec une capture mobile de lebassis.com (R18) | « Fais quelque chose de plus clean […] des cases vraiment bien ordonnées, un beau layout », puis, sur l'aperçu : « là j'aime bien, mais on peut être un peu plus joueur […] pas forcément des carrés de toujours la même taille, qu'il y en a qui soient côte à côte […] et pas coller » | Leur contenu, leurs couleurs et leur police ; le quadrillage bord à bord sans jeu (Eliott veut des cases séparées) |
+| R20 | counterarchiving.xyz, site du projet « Counter-Archiving the Avant-Garde » d'Asha Tamirisa (résidence L.A.B. 2022-2023, avec la School for Poetic Computation) ; relevé le 10.12.2026 | « Il faut que tu fasses un mélange quand on clique sur le bouton noname, après, réduire la présence des boules lumineuses et mettre ça d'une certaine façon. » Ses choix : **brouillé puis net**, **le mur assombri sur les infos**, **le texte libre en escalier** | Les lettres entièrement couvertes de signes qui restent (leur signature : chez nous, une lettre sur cinq garde un signe, à la demande d'Eliott du 11.12.2026, voir l'ajout de la douzième lecture), leur police à chasse fixe et leur palette sur blanc, la carte blanche arrondie à ombre (CO-04), les textes cachés jusqu'au défilement (MV-01), les décalages tirés au hasard à chaque visite |
 
 ### Principes retenus
 | # | Principe | Vient de | Effet visé | Pièce | Décision pour No Name |
@@ -266,6 +279,267 @@ n'appartiennent qu'au No Name. **T5** : CT-21, CT-29, CT-12 et MV-15 exclus ; le
 change que la couleur (MV-03) ; le passage du menu dure moins de 400 ms (UI-21). **T6** : un
 portfolio new-yorkais et une salle de Melbourne : aucune confusion possible à Lausanne.
 
+### Neuvième lecture, 08.12.2026 : R17 (validée par Eliott)
+
+**Demande d'Eliott.** « https://lebassis.com/ j'aime bien aussi ça car il y'a pas beaucoup
+d'infos mais le tout est hyper impactant et efficace […] il faut essayer de faire quelque chose
+comme ça en mélangeant aussi les lumières rondes, on garde la première page et on met un gros
+bouton noname au milieu et ça envoie des couleurs dans les lumières et quand on clique on
+arrive sur une page avec des carrés avec les infos. » Ses réponses : le bouton envoie ses
+couleurs **« Les deux »** (en continu sur la musique, et une vague plus forte au survol) ;
+les carrés sont sur **« Une page à part »** (une adresse propre, `/infos/`) ; **« Le mur reste
+derrière »**. Maquettes validées : « On part là-dessus ».
+
+**Esprit général.** Le mur fait la fête et un seul bouton la commande : on arrive sur le mur
+qui danse autour du nom du club ; on appuie sur le nom, les infos se posent sur le mur en
+carrés de ses couleurs, et le mur continue de danser entre eux.
+
+| # | Principe | Vient de | Effet visé | Pièce | Décision pour No Name |
+|---|---|---|---|---|---|
+| 13 | Le premier écran ne montre qu'une chose, qui est aussi le seul bouton | R17 | L'impact : on comprend en une seconde où l'on est et où appuyer | D1, D2 | L'accueil : le mur plein écran et, au milieu, NO NAME dans un carré noir posé sur trois boules sur trois, ses lettres en Anybody compressée très grasse (D3), dans la teinte vive du mur. Rien d'autre que le bouton Son dans le coin |
+| 14 | Le bouton agit sur le fond : ce qu'on touche fait partir de la couleur | R17 | Le bouton et le mur ne font qu'un objet | D1 | Sur la musique, les lettres battent à chaque temps et un anneau carré de couleur part du bouton dans les boules ; d'un temps à l'autre, chaque couleur avance d'un anneau (trois anneaux, de plus en plus faibles). Au survol ou au focus clavier, une vague part de son centre. Avant la musique, le cœur bat autour de lui |
+| 15 | Peu d'infos, en blocs posés sur le fond, qui laissent voir le fond entre eux | R17 | Efficace : chaque info a sa place et son poids, et la fête reste visible | D1, D5, D6 | La page des infos : des carrés à plat dans les teintes claires du mur, sans coin arrondi ni ombre, chacun couvrant des boules entières et suivi d'une boule de mur à droite et dessous. La taille suit le poids de l'info : la prochaine nuit en 4 × 4 (« Ce soir », « Demain », la date en grand, les heures), les soirées et rendez-vous en 4 × 3, Réserver, Instagram, Ouvert, Appeler, Écrire en 3 × 2, Venir en 3 × 3. Titre du carré en Doto en haut, l'info en Anybody en bas, de la plus grande à la plus petite |
+
+**Décisions qui en découlent.**
+- **Le rond, c'est la lumière ; le carré, c'est l'info.** Le bouton et les carrés sont carrés,
+  posés sur la grille du mur ; seules les boules sont rondes. C'est aussi la distance avec la
+  pilule de R17.
+- **Une page, deux vues.** `/` et `/infos/` sont deux vraies adresses (deux fichiers, chacun
+  lisible sans script), mais le navigateur passe de l'une à l'autre sans recharger : la musique
+  et le mur ne s'arrêtent jamais. Le passage est un fondu de 300 ms où le bouton glisse à sa
+  place ; instantané sous « réduire les animations ».
+- **La grille est celle du mur.** Le navigateur mesure les boules et pose dessus la grille des
+  carrés (taille de case, première colonne et première rangée entières, place du bouton) ; sans
+  script, une grille CSS se cale sur le motif du mur. Le bouton reste sur la boule du milieu de
+  l'écran visible ; sur un téléphone, il monte en haut de la page des infos et les grands
+  carrés prennent toute la largeur.
+- **Couleurs.** Chaque carré prend une teinte claire du mur, dans l'ordre de son cycle (vert,
+  rose, bleu, magenta, turquoise, rouge), texte noir ; un carré qui mène quelque part y mène
+  tout entier et passe au noir, lettres dans sa teinte, au survol. Le bouton NO NAME et le
+  bouton Son suivent la teinte du mur. Toutes les couleurs restent dans ce qu'un écran courant
+  affiche (sRGB) ; le contraste de chaque paire est dans `paires.txt`.
+- **Ce qui disparaît** : la barre noire, le menu écrit dans le mur derrière la page, les
+  rubriques en lignes (lectures 4 à 8). Le principe 9 (la couleur ne s'allume qu'au toucher)
+  ne vaut plus que pour les carrés-liens.
+
+**Contre-références ajoutées.** La pilule penchée avec ombre portée (signature de R17), les
+lettres d'un mot chacune d'une couleur, le fond en dégradé, les rebonds. (Les coins arrondis
+étaient de la liste ; Eliott les a demandés le 09.12.2026 : dixième lecture.)
+
+**Tests de distance, sur le rendu (08.12.2026 et 09.12.2026).** **T1** : côte à côte avec R17,
+on retrouve le mécanisme (un bouton central qui agit sur le fond, puis des blocs d'infos), pas
+la surface : fond noir du mur de boules contre dégradé arc-en-ciel sur blanc, carré droit
+contre pilule penchée, lettres d'une seule teinte contre une couleur par lettre, Anybody contre
+Pachinko. **T2** : la signature de R17 (la pilule noire penchée aux lettres multicolores, qui
+brille) n'est pas reprise. **T3** : aucun paramètre de surface commun (ni police, ni couleur,
+ni forme, ni rayon). **T4** : un mur de boules qui danse sur la musique autour de NO NAME et
+porte les infos d'un club lausannois ne se transpose à aucun autre lieu. **T5** : rebonds,
+boucles décoratives, textes cachés au chargement et dégradé exclus ; la page en carrés (CO-09,
+ST-06) et les rayons du bouton (MV-06) sont des demandes écrites d'Eliott, dans
+`.anti-slop-exceptions`. **T6** : le site d'un illustrateur brésilien : aucune confusion
+possible avec un club de Lausanne.
+
+### Dixième lecture, 09.12.2026 : R18 (demandée par Eliott)
+
+**Demande d'Eliott.** Sur une capture mobile de lebassis.com (R18) : « J'aime bien cette vibe
+un peu plus goodies, un peu plus arrondie, un peu plus moderne. Là c'est un peu trop carré,
+c'est pas assez friendly, assez cool. » Ses choix, parmi quatre pistes : **des formes
+différentes** (ronds, gélule et rectangles arrondis côte à côte), **NO NAME en gélule**, **une
+police plus douce**. Il n'a pas retenu les blocs serrés : la boule de mur entre deux carrés
+reste.
+
+**Esprit général, précisé.** Le mur fait la fête et un seul bouton la commande ; tout ce qui
+se pose dessus est fait de boules, comme des autocollants collés sur le mur.
+
+| # | Principe | Vient de | Effet visé | Pièce | Décision pour No Name |
+|---|---|---|---|---|---|
+| 16 | Un seul arrondi, celui de la lumière, d'où sortent toutes les formes | R18, D1 | Friendly : rien de coupant, tout a l'air de se toucher sans danger | D1 | `--rayon-boule`, le rayon d'une boule du mur (une demi-case). Chaque coin d'un carré est un quart de boule ; un bouton moins haut qu'une boule (Son, le lien de la page 404) devient une petite gélule ; une pastille est une boule en grand ; la gélule NO NAME a une demi-boule de trois rangées à chaque bout. Un seul rayon, trois formes, selon la taille : c'est le contraire d'un rayon doux posé partout (CO-03) |
+| 17 | La forme dit ce qu'on fait de l'info | R18 | On repère d'un coup d'œil ce qui se touche | D5, D6 | Les infos d'un seul geste (Réserver : un appel ; Instagram : un compte) sont des **pastilles rondes** de trois boules sur trois, le texte centré, l'info à la taille du rond. Les infos qui se lisent (la nuit, les soirées, les horaires, l'adresse) sont des **plaques aux coins arrondis**. Le bouton qui commande tout est la **gélule** |
+| 18 | Les lettres ont les bouts ronds des boules | R18, D1 | Une voix détendue, « cool », qui reste lisible de nuit | D1 | **Fredoka** (Milena Brandão, licence OFL) remplace Anybody partout : chaque trait finit en demi-boule. Graisses 400 (texte), 600 (appui), 700 (titres, NO NAME) ; chasse 75 % pour les numéros et les heures, 100 % ailleurs. Doto reste pour ce dont parle chaque carré : ses points ronds sont déjà des boules |
+
+**Décisions qui en découlent.**
+- **La gélule NO NAME** : noire, couchée sur cinq boules au milieu du mur, en Fredoka grasse,
+  dans la teinte vive du mur, qui bat sur les temps (sur une ligne depuis l'après-midi, voir
+  plus bas). Sur un écran de trois colonnes (moins de 300 px), elle se réduit à trois boules.
+- **Les anneaux du bouton** suivent la gélule : arrondis aux deux bouts et aux coins, au
+  lieu des anneaux carrés du 08.12.2026 (`tests/rayons.test.ts`). Toujours trois anneaux, et
+  jamais plus de trois éclats par seconde (`tests/lumieres-eclats.test.ts`).
+- **La place des carrés.** La gélule laisse trois boules de chaque côté sur un ordinateur :
+  la prochaine nuit passe à trois boules de large sur quatre de haut pour se poser à gauche du
+  bouton dès le premier écran ; elle garde toute la largeur d'un téléphone. Sa date suit la
+  largeur du carré et le remplit, du téléphone au grand écran.
+- **Ce qui disparaît** : « le rond, c'est la lumière ; le carré, c'est l'info » (neuvième
+  lecture) ; Anybody et ses fichiers ; les anneaux carrés.
+
+**Mise à jour de l'après-midi, 09.12.2026.** Deux demandes d'Eliott, sur captures du rendu :
+« Je préférerais que toutes les cases, en fait, ont le fond noir mais ont des bordures de
+couleur » et « le bouton sur une ligne ».
+- **Les cases** prennent le noir des alvéoles du mur (D1), cerclé de leur teinte claire
+  (`--bord-carre`, un vingtième de boule, 3 px au moins, dessiné en dedans pour ne changer ni
+  la taille du carré ni la surface qu'on touche). Les lettres sont blanches : des lettres de
+  couleur sur le noir (violet et cyan côte à côte) ont été relevées par le détecteur impeccable
+  comme un signe de page faite par une IA ; la couleur reste donc dans la bordure. Au survol,
+  un carré-lien se remplit de sa teinte, lettres noires. Les cases d'image ont aussi leur
+  bordure, dans la teinte qui suit. Passé aux listes : la bordure fait le même tour égal
+  partout, ce n'est pas un liseré de côté (CO-06) ; et le noir porte les six teintes du mur,
+  pas un seul accent acide (CT-12).
+- **NO NAME sur une ligne** : la gélule passe à deux boules de haut, au milieu des trois
+  rangées qu'elle tient sur la grille, et le nom en couvre les quatre cinquièmes. Les anneaux
+  suivent cette gélule plus fine : les boules à moitié cachées au-dessus et au-dessous d'elle
+  font le premier anneau, avec une marge d'un dixième de boule pour qu'il soit égal en haut et
+  en bas (`tests/rayons.test.ts`).
+
+**Tests de distance, sur le rendu (09.12.2026).** **T1** : côte à côte avec R18, on retrouve
+la famille de formes (rond, gélule, rectangle arrondi), pas la surface : fond noir du mur de
+boules contre blanc, gélule à plat contre pilule penchée, lettres pleines dans la teinte du mur
+contre lettres sur tuiles roses, Fredoka et Doto contre leur chasse fixe. **T2** : la gélule
+noire qui porte le nom est le point le plus proche de leur signature. Ce qui l'en éloigne :
+couchée et immobile, jamais penchée ; lettres pleines, sans tuiles ; posée sur les boules du
+mur, qui l'entourent de leurs anneaux. Depuis que le nom tient sur une ligne, comme le leur,
+le geste est plus proche encore : c'est la demande écrite d'Eliott. Quelqu'un qui connaît lebassis.com peut
+reconnaître le geste : c'est le choix écrit d'Eliott, signalé le 09.12.2026. **T3** : un
+paramètre de surface en commun (des coins arrondis), qui vient aussi du dossier : le rayon
+est celui des boules (D1). **T4** : inchangé, un mur de boules lausannois. **T5** : aucun
+rebond, aucune ombre, aucun dégradé ; un seul rayon, tiré du mur, qui donne trois formes selon
+la taille (CO-03 : pas un rayon doux uniforme) ; la mosaïque arrondie reste une demande
+écrite (ST-06, `.anti-slop-exceptions`). **T6** : inchangé.
+
+### Onzième lecture, 09.12.2026 : R19 (demandée par Eliott)
+
+**Le chemin.** Sur une capture du rendu, Eliott trouve que les cases cerclées de couleur
+« font cheap ». Deux pistes essayées puis abandonnées le même jour, à sa demande : des billets
+(« des tickets simples qui font très naturel ») et des vieux panneaux au néon (« oublie cette
+idée »). Puis, avec R18 en mobile et R19 : « fais quelque chose de plus clean ». Un aperçu en
+quadrillage plaît (« là j'aime bien »), à rendre plus joueur : des tailles différentes, des
+cases côte à côte, un espace entre elles.
+
+**Pourquoi R19 a l'air propre** (lu sur la capture, avant de coder) :
+1. une seule grille, et chaque bord tombe sur une ligne de cette grille ;
+2. une seule couleur en plus du noir et du blanc, et une seule police en peu de tailles ;
+3. des aplats et des traits fins, jamais un gros contour de couleur ;
+4. le même espace intérieur partout, et le titre toujours à la même place, en haut à gauche ;
+5. un décor calme derrière, qui ne se bat pas avec les cases.
+
+| # | Principe | Source | Effet | Dossier | Décision pour le No Name |
+|---|---|---|---|---|---|
+| 19 | Une seule grille, que chaque case suit | R19 | L'ordre se voit sans qu'on le remarque | D1 | Les cases couvrent des boules entières du mur, sur onze colonnes au plus, centrées sous la gélule ; un petit jeu (12 % d'une boule) les sépare et laisse voir le mur. Chaque bande de cases se ferme d'une ligne droite : une case plus courte que sa voisine descend jusqu'à son bas, une case seule au bout de sa rangée s'élargit jusqu'au bord (`src/navigateur/rangement.ts`) |
+| 20 | Des tailles qui disent le poids de l'info, deux par deux | R19, demande d'Eliott | Joueur sans désordre | D5, D6 | Pensées pour onze boules : la prochaine nuit en grand (6 × 4) avec Réserver et Instagram l'une sur l'autre à côté (5 × 2) ; les rendez-vous deux par deux, sur cinq et six boules ; Ouvert, Venir, Appeler, Écrire sur cinq ou six. Une zone plus étroite réduit tout dans la même proportion ; un téléphone met une case par ligne |
+| 21 | Une seule couleur à la fois | R19 | Calme, et pourtant vivant | D1 | Le trait d'un pixel et la pastille du titre prennent la teinte principale du mur, toutes les cases ensemble, et la suivent en douceur comme les lettres de NO NAME (`lumieres/suiveurs.ts`). Fond noir des alvéoles, lettres blanches |
+| 22 | Le titre au même endroit partout | R19, R18 | On lit la page d'un coup d'œil | D1 | En haut à gauche de chaque case, une pastille de la teinte du mur, arrondie comme une boule ; l'info juste dessous. D'abord en Doto et Fredoka, puis, le même soir, tout en Special Elite (D9, section 6) |
+
+- **Ce qui disparaît** : les pastilles rondes de Réserver et Instagram (principe 17), la
+  bordure épaisse de couleur de l'après-midi, une teinte différente par case, la boule de mur
+  entière entre deux cases. Les coins des cases ne sont plus des quarts de boule mais à peine
+  arrondis (`--rayon-case`, 8 % d'une boule) : la case est une case, la boule reste la lumière.
+- **Le bouton** monte en haut de la page des infos sur tous les écrans, sous une rangée de mur
+  où tient le haut du cœur ; les cases commencent après une rangée de mur sous lui.
+- **Passé aux listes.** ST-06 : les tailles suivent le poids de l'info, et le rangement ferme
+  chaque bande ; ST-04 : aucune rangée de trois cases pareilles ; CO-03 : trois rayons pour trois
+  rôles (boule, gélule, case) ; CO-05 et CO-06 : un trait d'un pixel égal sur tout le tour, sans
+  ombre ; CT-09 : une seule couleur à la fois.
+
+**Tests de distance, sur le rendu (09.12.2026).** **T1** : côte à côte avec R19, on retrouve un
+ordre de grille, pas la surface : leurs cases sont jointives et sans fond derrière, les nôtres
+séparées et posées sur un mur qui danse ; ni leur police, ni leur couleur. **T2** : leur
+signature (leur contenu, leur image) n'est pas reprise. **T3** : aucun paramètre de surface en
+commun. **T4** : inchangé, un mur de boules lausannois. **T5** : voir « Passé aux listes ».
+**T6** : inchangé.
+
+### Douzième lecture, 11.12.2026 : R20 (demandée par Eliott)
+
+**Demande d'Eliott**, avec le lien de R20 : « il faut que tu fasses un mélange quand on clique
+sur le bouton noname, après, réduire la présence des boules lumineuses et mettre ça d'une
+certaine façon ». Ses réponses : le mélange est **brouillé puis net** (les infos arrivent
+couvertes de signes, puis se nettoient en moins d'une seconde) ; les boules sont **assombries
+sur les infos** (le mur baisse presque au noir derrière elles et remonte sur l'accueil) ; les
+infos sont en **texte libre en escalier** (plus de cases). Proposition validée le 11.12.2026 :
+« oui vas-y ».
+
+**Ce que fait R20** (relevé mesuré, bureau et mobile) : un titre en capitales posé en escalier ;
+chaque lettre couverte d'un ou deux signes frappés par-dessus (`? # ! « - L`), chacun d'une autre
+couleur, en transparence, tirés à nouveau à chaque visite ; dessous, une liste (nom, titre,
+année) dont chaque entrée part d'un retrait différent ; fond blanc, aucune image, une police à
+chasse fixe. Sur téléphone, les retraits disparaissent.
+
+**Esprit général, précisé.** Le mur fait la fête et un seul bouton la commande ; quand on
+appuie, la machine à écrire du club frappe les infos en vrac, dans les couleurs du mur, puis
+elles se posent, nettes, en escalier sur le mur qui baisse la lumière pour qu'on les lise.
+
+| # | Principe | Vient de | Effet visé | Pièce | Décision pour le No Name |
+|---|---|---|---|---|---|
+| 23 | Le geste qui ouvre les infos les fait arriver en désordre, puis les remet en ordre | R20 | Le clic est un événement ; on sent que le club « tape » ses infos | D9, D1 | Au passage vers les infos, chaque lettre visible reçoit un ou deux signes de machine à écrire frappés par-dessus (`! ? # * / « » -`), dans les teintes vives du mur, légèrement décalés comme une frappe imprécise. Leurs couleurs s'additionnent, comme des projecteurs qui se croisent. Les signes s'effacent un par un, dans le désordre, en 0,9 s ; le texte, lui, est net dès le départ, dessous. Jamais au chargement d'une page, jamais en boucle ; rien sous « réduire les animations » |
+| 24 | Quand on lit, la fête baisse le son | R20 (le calme autour des infos) | Les infos se lisent sans que le mur les dévore | D1 | Sur les infos, le mur descend à 15 % de sa lumière en 0,6 s et continue de danser tout bas ; il remonte en revenant à l'accueil. Le grain reste |
+| 25 | Une liste qui avance en escalier, chaque entrée à son retrait | R20 | Joueur et lisible : on lit de haut en bas, l'œil saute d'une entrée à l'autre | D1, D5, D6 | Chaque info est un bloc de texte sans fond ni bord, une rangée à lui. Son bord gauche tombe sur une colonne de boules du mur, son haut sur une rangée. Les retraits suivent une suite fixe (le nombre d'or : chaque retrait est la part décimale du précédent plus 0,618), jamais deux fois le même d'affilée : l'escalier est irrégulier mais ne bouge pas d'une visite à l'autre. Sur téléphone, il se réduit à une boule de retrait au plus |
+
+**Décisions qui en découlent.**
+- **Les blocs.** Le titre de chaque bloc (« Ce jeudi », « Réserver », « Salsa »…) prend la
+  teinte claire du mur, comme les lettres de NO NAME, et la suit ; l'info est en blanc dessous.
+  Pas de capitales espacées en sur-titre (CT-25) : le titre est en casse normale, à la taille
+  moyenne. La prochaine nuit garde sa date en grand. Seuls les liens se touchent (le numéro,
+  le compte, l'adresse, l'e-mail), soulignés, et passent dans la teinte du mur au survol. Les
+  affiches et la photo du lieu sont des blocs comme les autres, dans l'escalier.
+- **Le bouton NO NAME ne se mélange pas** : c'est le point fixe, il reste net en haut.
+- **La couleur.** Au repos, une seule couleur à la fois, celle du mur (principe 21). Les signes
+  de plusieurs couleurs ne vivent que 0,9 s, au clic : ce n'est pas un mot multicolore (contre-
+  référence de la neuvième lecture), et les lettres restent blanches.
+- **Ce n'est pas une machine à écrire qui tape** (contre-référence, MV-07) : aucune lettre
+  n'apparaît une à une ; tout le texte est là dès la première image, ce sont les signes en trop
+  qui partent.
+- **Ce qui disparaît** : les cases, leur trait, leurs pastilles, leur rangement côte à côte
+  (`rangement.ts`), les carrés-liens qui s'allument en entier au survol.
+
+**Tests de distance (11.12.2026, à refaire sur le rendu).** **T1** : côte à côte avec R20, on
+retrouve deux mécanismes (des signes en trop sur les lettres ; une liste en retraits), pas la
+surface : fond noir d'un mur qui danse contre blanc, Special Elite contre leur grotesque à chasse
+fixe, les teintes du mur contre leur palette. **T2** : leur signature est le mot couvert de
+signes multicolores qui **reste** ; chez nous, il ne vit que 0,9 s au clic, puis le texte est
+blanc et net. C'est le point le plus proche : demande écrite d'Eliott, signalé le 10.12.2026.
+**T3** : aucun paramètre de surface en commun. **T4** : une machine à écrire qui frappe les
+infos d'un club lausannois sur son mur de boules : ne se transpose pas ailleurs. **T5** :
+aucune boucle, aucun texte caché, aucune carte à ombre ; mouvement réduit respecté. **T6** : un
+projet de recherche artistique new-yorkais : aucune confusion possible.
+
+**Ajout du 11.12.2026, après essai : les traces.** En voyant les signes disparaître, Eliott
+demande : « J'aimerais que certains caractères restent et qu'aussi quand on les survole, il y a tous les caractères qui apparaissent. Et puis aussi les caractères y changent tout seuls. » C'est sa décision écrite : elle remplace « jamais en boucle » et « les
+signes de plusieurs couleurs ne vivent que 0,9 s » ci-dessus.
+- **Les traces.** Une lettre sur cinq environ garde un signe, pour de bon, sur la page des
+  infos, dès l'arrivée et même au chargement direct. Jamais dans un lien : le numéro, le compte,
+  l'adresse et l'e-mail restent nets. Les lettres restent blanches, le titre garde sa teinte.
+- **Au survol** d'un bloc (souris), ou au toucher (téléphone), tous ses signes reviennent ; ils
+  repartent d'un coup quand on le quitte, jamais plus lentement qu'ils ne sont venus (MV-17).
+- **Les traces changent seules sur les temps du mur** : à chaque temps, un tiers d'entre elles
+  prend un autre signe et une autre teinte ; sur la musique, ce sont ses temps (le mur et la
+  page battent ensemble, jamais entre deux temps). Rien ne change sous « réduire les animations »,
+  ni quand l'onglet est caché.
+- **Le mélange du clic** reste : tous les signes, puis ils partent un par un en 0,9 s, sauf
+  les traces.
+- **Distance (T1, T2), à surveiller.** On se rapproche de la signature de R20 (des lettres
+  couvertes de signes qui restent). Ce qui nous en tient éloignés : une lettre sur cinq, pas
+  toutes ; les signes de la machine à écrire du club, dans les teintes du mur, sur le mur qui
+  danse ; ils battent avec la musique. Signalé à Eliott le 11.12.2026. Exceptions écrites :
+  MV-03, MV-06 et MV-07 (`.anti-slop-exceptions`).
+
+### Ajout du 12.12.2026 : le bouton NO NAME en verre
+
+**Demande d'Eliott**, sur une capture de l'accueil : « ce bouton là ça ne va pas, il est trop
+décalé par rapport au reste », puis : « Ce n'est pas la position qui pose problème, mais la texture, qu'il soit aussi plat, aussi lisse, que la couleur soit aussi solide, c'est pas... ça va pas. Il faudrait le mettre en relief, qu'il soit plus en accord avec le fond en fait. »
+
+- **La matière des boules.** La gélule garde sa place, sa forme et ses lettres ; elle quitte
+  le noir plat (`--nuit`) pour le verre d'une boule du mur (D1, `lumieres/boules.ts`) : au
+  repos, une boule éteinte, sombre, plus claire au cœur, où passe un peu de la teinte du mur
+  (qu'elle suit) ; assise dans le noir de son alvéole, le rebord éclairé en haut, l'ombre du
+  verre en bas ; les deux reflets allongés des projecteurs au-dessus des lettres ; le grain
+  de vieille vidéo du mur par-dessus, même carreau, même dosage.
+- **Au survol, elle s'allume** comme une boule du mur, dans la teinte vive (plus claire que
+  les boules, pour que les lettres noires se lisent sur le bleu), en douceur (`--allume`,
+  150 ms). Les lettres passent au noir, comme avant.
+- **Distance (T1, T2), à surveiller.** La signature de R17 est une pilule noire penchée aux
+  lettres multicolores, **qui brille**. Le reflet nous en rapproche d'un trait. Ce qui nous en
+  tient éloignés : ce sont les reflets des projecteurs du mur, les mêmes que sur chaque boule ;
+  la gélule reste couchée à plat, sans ombre portée, ses lettres d'une seule teinte. Exceptions
+  écrites : CT-03 et CO-11 pour `nom.css` (`.anti-slop-exceptions`).
+- **Le bouton Son** reste une petite gélule noire plate : Eliott n'en a pas parlé.
+
 ## 5. Boîte morphologique (P-04)
 
 | Paramètre | Valeurs permises | Ancre |
@@ -288,6 +562,33 @@ portfolio new-yorkais et une salle de Melbourne : aucune confusion possible à L
    l'information. Le reste est une liste lisible et une couleur qui change.
 
 ## 6. Typographie
+
+> **En vigueur depuis le soir du 09.12.2026 : Special Elite, partout.** Eliott : « reprends
+> la police du site actuel » (chauderon18.ch). Le relevé mesuré du site (D9) donne une seule
+> famille pour tout le texte : Special Elite (Brian J. Bonislawsky, Astigmatic, 2010, licence
+> Apache 2.0, fichiers du paquet `@fontsource/special-elite`), une machine à écrire aux
+> lettres usées. Elle remplace Fredoka (texte) et Doto (pastilles, titre de la 404), et le
+> site retrouve la voix écrite du club.
+>
+> - **Une seule graisse.** La police n'en a pas d'autre : aucun gras, ni dessiné ni imité par
+>   le navigateur (`font-synthesis: none`). La hiérarchie passe par la taille (la date en très
+>   grand, l'info en grand, le texte), la pastille de couleur et la place.
+> - **Les capitales au milieu de la ligne.** Les hauteurs d'origine de la police (1440 et 608
+>   sur 2048) posent les lettres haut dans leur ligne : NO NAME flottait au-dessus du milieu de
+>   sa gélule. Redistribuées dans `polices.css` (84,5 % et 15,5 %, même total), elles centrent
+>   les capitales, dans tous les navigateurs.
+> - **Les tailles recalées sur ses lettres, plus larges.** La date : « 04.04 », la plus
+>   longue, fait 2,8 em ; à 33 % de la largeur de sa case, elle tient sur une ligne, du
+>   téléphone au grand écran. NO NAME : 4,05 em ; à 19,5 % de la gélule, il en couvre presque
+>   les quatre cinquièmes. La pastille reste à 22 px, un cran au-dessus du texte.
+> - **Le repli** est Courier New, une machine à écrire aussi, réduite à 85,9 % (une phrase de
+>   case y a la même longueur) : le texte ne saute pas quand Special Elite arrive.
+>   L'espace fine manque à Special Elite : celle du repli la rend.
+> - **Anti-slop** : la police est quasi à chasse fixe (CT-28), mais c'est l'identité existante
+>   du club, pour tout le texte, pas un habillage de labels : exception écrite.
+>
+> Ce qui suit garde l'historique : Anybody, puis Fredoka (dixième lecture, principe 18) et
+> Doto.
 
 **Procédure TYPO-20 :**
 1. Adjectifs tirés du dossier : *affiché* (D3), *compressé et gras* (D3), *années 70 disco*
@@ -397,6 +698,10 @@ Le bandeau noir d'une rubrique écrit son titre dans la teinte de la case qui le
 
 ## 8. Grille et structure
 
+> Depuis le 08.12.2026, la grille des carrés, le bouton NO NAME et ses rayons sont décrits
+> dans la neuvième lecture (section 4), arrondis le 09.12.2026 dans la dixième ; ce qui suit
+> garde l'historique des lectures d'avant.
+
 - **Unité :** l'interligne du texte courant (24 px sur mobile, environ 28 px sur bureau). Tous
   les espacements en sont des multiples.
 - **Le mur :** il remplit tout le premier écran, d'un bord à l'autre, et tout ce qu'il dit est
@@ -453,6 +758,10 @@ Le bandeau noir d'une rubrique écrit son titre dans la teinte de la case qui le
 
 ## 9. Mouvement
 
+> Depuis le 08.12.2026, la grille des carrés, le bouton NO NAME et ses rayons sont décrits
+> dans la neuvième lecture (section 4), arrondis le 09.12.2026 dans la dixième ; ce qui suit
+> garde l'historique des lectures d'avant.
+
 | Ce qui bouge | Pourquoi | Durée, courbe |
 |---|---|---|
 | La pluie du mur : au clic, au toucher ou au clavier, la couleur suivante du cycle tombe en pluie. Une goutte par colonne de boules repeint les boules qu'elle traverse, de haut en bas ; la pluie part au-dessus du clic (au milieu au clavier) et s'étend sur les côtés ; chaque colonne a son allure, pour que le bord ressemble à une averse. Bord net (l'ancienne couleur cède à la nouvelle en deux boules), tête de goutte un peu plus claire. Les pluies se croisent ; chaque boule garde la couleur de la plus récente. La page suit quand la pluie a touché le bas | Demandes d'Eliott du 30.11.2026, dans l'ordre : des ondes « comme si c'était une goutte d'eau qui tombait » ; « un poil trop brusque » (plus lent, plus doux) ; « pas assez net, trop diffus » (bord de 2 boules) ; « trop épileptique […] ça fait mal à la tête » sur des clics rapides (un changement de couleur par seconde au plus, règle WCAG 2.3.1) ; enfin « une espèce de pluie de couleur […] de manière smooth », dans l'esprit de la pluie de billets du site de WeAreBrothers, avec le choix « elle repeint le mur ». La souris qui passe ne déclenche plus rien : une pluie couvre tout le mur, et le mur occupe tout le premier écran, il pleuvrait sans arrêt. Le vrai mur change de teinte d'un bloc (D1) ; le site le fait répondre à la main du visiteur | 0,35 px/ms en moyenne (un écran de bureau en deux secondes et demie environ), allure de ±22 % selon la colonne, en vagues lentes d'une colonne à l'autre avec un peu de désordre. Départ : 450 ms de retard au plus pour la colonne la plus loin du clic, plus 150 ms au plus propres à chaque colonne. Bord : 2 boules (*smoothstep*) ; tête claire de 25 % au plus. Un changement de couleur par seconde au plus pour tous les gestes, clavier compris ; 3 pluies à la fois au plus. Comme les retards restent sous la seconde, une boule change de couleur au pire deux fois dans une même seconde (vérifié par les tests). Réglages dans `src/navigateur/pluie/profil.ts`, `calcul.ts` et `src/navigateur/cadence.ts` |
@@ -493,6 +802,36 @@ Remesuré le 01.12.2026 avec le damier, toujours à 60 images par seconde : 21 %
 19 % et 22 % pour la même pluie sans le damier (mesures prises le même jour, sur une machine
 occupée par ailleurs). Les cases qui suivent le mur ne coûtent donc que 2 à 4 points.
 
+### Mise à jour du 07.12.2026 : la musique
+
+Demande d'Eliott : « Everybody Dance » de Chic joue sur tout le site, se coupe dans la barre, et
+le mur danse dessus ; puis « beaucoup plus spectaculaire […] quelques lumières tout d'un coup ».
+Sur la musique, le mur reste presque noir, dans la plus sombre des deux teintes du tableau, et
+la lumière tombe sur les temps, dans la plus claire : des boules qui s'allument d'un coup puis
+retombent avant le temps suivant. La grosse caisse donne la force, les claps le blanc,
+l'énergie du passage le nombre de boules. Six tableaux (`src/navigateur/lumieres/tableaux-musique.ts`) ;
+le dernier temps d'une phrase, le mur s'éteint presque, le premier de la suivante, il s'allume
+tout entier. Un toucher attend le temps suivant, et l'anneau qui part du doigt avance d'un bond
+à chaque temps. Rien ne s'allume entre deux temps : trois éclats par seconde au plus sur une
+zone (WCAG 2.3.1, retour « trop épileptique » du 30.11.2026), vérifié image par image. Sous
+`prefers-reduced-motion`, le mur reste d'une seule couleur et la musique joue quand même.
+
+Puis, le même jour : « au début, il faudrait faire un cœur qui explose et la musique
+commence ». Les navigateurs refusent souvent le son avant un geste du visiteur : le cœur
+devient l'invitation. Ceux qui l'acceptent ne le sautent pas : la musique part d'elle-même
+après deux battements, une fois le mur allumé (Eliott ne voyait pas le cœur, son Chrome
+lançant la musique tout de suite). Avant la musique, un cœur rose vif bat au milieu du mur sombre (bleu
+électrique à peine allumé), au rythme d'un cœur au repos, 64 battements par minute :
+boum, le cœur s'éclaire ; boum, son bord s'allume, il se gonfle. Le plus grand des trois
+cœurs dessinés (5, 7 ou 9 boules de large) qui tient dans les boules qu'on voit en entier.
+Quand la musique part (clic, ou d'elle-même), il se gonfle et retient son souffle ; quand le son arrive, d'un coup et sans fondu
+(le silence du début du morceau est coupé), il blanchit et explose : une onde rose part de
+son centre et ralentit vers les bords, sombre derrière elle, semée d'étincelles blanches qui
+s'éteignent plus lentement. Une seconde au moins après, le mur repart sur un temps de la
+musique. Chaque boule s'allume au plus une fois par battement de cœur et une fois dans
+l'explosion (vérifié par `tests/lumieres-coeur-eclats.test.ts`, en cliquant à chaque moment
+du battement). Réglages dans `src/navigateur/lumieres/coeur-lumiere.ts` et `coeur-forme.ts`.
+
 ## 10. Le programme publié par le club
 
 Le club ajoute ses soirées seul, depuis une interface d'administration (réponse d'Eliott).
@@ -529,3 +868,5 @@ du programme pour le club.
 - Droit d'utiliser les anciennes affiches dans les archives.
 - Contenu de la rubrique objets perdus.
 - Nom de domaine conservé : chauderon18.ch.
+- Musique (07.12.2026) : licence SUISA et accord de la maison de disques avant toute mise en
+  ligne ; d'ici là, le morceau reste sur l'aperçu local (`musique/`, hors Git).

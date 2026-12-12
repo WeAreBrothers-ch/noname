@@ -1,0 +1,135 @@
+/* Le gros bouton NO NAME (demande d'Eliott du 08.12.2026), devenu une
+   gélule le 09.12.2026 (« plus goodies, plus arrondi », puis « le bouton
+   sur une ligne ») : long de cinq boules et haut de deux, au milieu des
+   trois rangées qu'il tient sur la grille (la boule du milieu, et une
+   demi-boule au-dessus et au-dessous), une boule géante coupée en deux à
+   chaque bout. Le navigateur lui donne sa largeur en boules, --largeur-nom
+   (trois sur un écran trop étroit pour cinq). Ses deux mots sur une ligne,
+   à la machine à écrire du club (Special Elite, comme le « No name » de son
+   site actuel), dans la teinte vive du mur, qu'ils suivent en douceur ; à
+   plat, jamais penchée, sans lettre sur fond de couleur au repos (distance
+   avec R17 et R18, DIRECTION-ARTISTIQUE.md).
+   Sa matière est celle des boules du mur (D1, lumieres/boules.ts), à la
+   demande d'Eliott du 12.12.2026 (« la texture, qu'il soit aussi plat,
+   aussi lisse, que la couleur soit aussi solide […] Il faudrait le mettre
+   en relief, qu'il soit plus en accord avec le fond ») : un verre sombre
+   comme une boule éteinte, plus clair au cœur où passe un peu de la teinte
+   du mur, assis dans le noir de son alvéole, le rebord éclairé en haut ; les
+   deux reflets allongés des projecteurs ; le grain de vieille vidéo du mur
+   par-dessus.
+   Sur la musique, les lettres battent à chaque temps : le navigateur écrit
+   --pouls, de 1 au temps à 0 avant le suivant (lumieres/suiveurs.ts).
+   Au survol, la gélule s'allume comme une boule du mur, dans sa teinte, et
+   les lettres passent au noir ; une vague part d'elle dans le mur
+   (navigateur/nom.ts). */
+
+/* De 0 (le verre éteint) à 1 (allumé, au survol) : la gélule passe de l'un à l'autre en douceur. */
+@property --allume {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+.nom {
+  grid-column: var(--colonne-nom, auto) / span var(--largeur-nom, 5);
+  grid-row: var(--rang-nom, auto) / span 3;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  justify-self: start;
+  align-self: start;
+  width: calc(var(--cote) * var(--largeur-nom, 5));
+  max-width: 100%;
+  height: calc(var(--haut) * 2);
+  margin-top: calc(var(--haut) / 2);
+  border-radius: var(--haut);
+  /* Le verre, du cœur au bord : éteint, les valeurs d'une boule sans lumière ; allumé, celles d'une boule allumée de la teinte du mur, le bord un peu moins sombre pour que les lettres noires se lisent partout (paires.txt). */
+  --verre-coeur: oklch(calc(0.27 + var(--allume) * (var(--clarte-vive) - 0.27)) calc(0.03 + var(--allume) * (var(--chroma-vive) - 0.03)) var(--teinte));
+  --verre-milieu: oklch(calc(0.16 + var(--allume) * (var(--clarte-vive) - 0.19)) calc(0.016 + var(--allume) * (var(--chroma-vive) - 0.016)) var(--teinte));
+  --verre-bas: oklch(calc(0.1 + var(--allume) * (var(--clarte-vive) * 0.8 - 0.1)) calc(0.008 + var(--allume) * (var(--chroma-vive) * 0.85 - 0.008)) var(--teinte));
+  --verre-bord: oklch(calc(0.08 + var(--allume) * (var(--clarte-vive) * 0.5 - 0.08)) calc(0.006 + var(--allume) * (var(--chroma-vive) * 0.5 - 0.006)) var(--teinte));
+  background: radial-gradient(ellipse 56% 68% at 48% 40%, var(--verre-coeur), var(--verre-milieu) 50%, var(--verre-bas) 80%, var(--verre-bord));
+  /* Le rebord de la douille éclairé en haut, l'ombre du verre en bas, et le noir de l'alvéole autour, comme chaque boule. */
+  box-shadow:
+    inset 0 calc(var(--haut) * 0.025) 0 oklch(0.95 0 0 / 0.3),
+    inset 0 calc(var(--haut) * -0.1) calc(var(--haut) * 0.18) oklch(0.04 0.01 265 / 0.55),
+    0 0 calc(var(--cote) * 0.06) calc(var(--cote) * 0.03) oklch(0.04 0.01 265 / 0.9);
+  /* Sur le temps, les lettres s'éclaircissent et perdent un peu de couleur, pour rester dans ce qu'un écran courant (sRGB) affiche. */
+  color: oklch(min(0.97, var(--clarte-vive) + var(--pouls, 0) * 0.12) calc(var(--chroma-vive) * (1 - var(--pouls, 0) * 0.55)) var(--teinte));
+  /* « NO NAME » couvre presque les quatre cinquièmes de la gélule (4,05 em de long en Special Elite) : du verre tout autour, plus aux deux bouts. */
+  font-size: calc(var(--cote) * var(--largeur-nom, 5) * 0.195);
+  line-height: 1;
+  white-space: nowrap;
+  text-decoration: none;
+  text-transform: uppercase;
+  view-transition-name: nom;
+  transition:
+    --teinte var(--duree-couleur) ease,
+    --clarte-vive var(--duree-couleur) ease,
+    --chroma-vive var(--duree-couleur) ease,
+    --allume var(--duree-survol) ease,
+    transform var(--duree-pression) var(--ease-out);
+}
+
+/* Les deux reflets allongés des projecteurs, en haut du verre, au-dessus des lettres (comme sur chaque boule). */
+.nom::before {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  background:
+    radial-gradient(ellipse 11% 6.5% at 30% 16%, var(--reflet) 25%, var(--reflet-moitie) 55%, transparent),
+    radial-gradient(ellipse 13% 4.5% at 64% 15%, var(--reflet) 25%, var(--reflet-moitie) 55%, transparent);
+  content: "";
+  pointer-events: none;
+  --reflet: oklch(0.99 0 0 / 0.95);
+  --reflet-moitie: oklch(0.99 0 0 / 0.5);
+}
+
+/* Le grain du mur (mur.css), le même carreau au même dosage, sur tout le bouton. */
+.nom::after {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  background: url("../grain.png") 0 0 / 256px 256px;
+  content: "";
+  image-rendering: pixelated;
+  mix-blend-mode: hard-light;
+  opacity: 0.11;
+  pointer-events: none;
+}
+
+.nom__mots {
+  position: relative;
+  z-index: 1;
+  display: block;
+  transform: scale(calc(1 + var(--pouls, 0) * 0.05));
+}
+
+.nom:focus-visible {
+  outline: var(--filet) solid var(--vive);
+  outline-offset: var(--filet);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .nom:hover {
+    --allume: 1;
+    color: var(--nuit);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .nom:active {
+    transform: scale(0.97);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nom__mots {
+    transform: none;
+  }
+}

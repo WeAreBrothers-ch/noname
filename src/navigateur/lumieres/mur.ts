@@ -1,14 +1,18 @@
-/* Le grand mur de lumières, dessiné sur une toile posée dans la tête de
-   page. Sans toile (navigateur trop ancien, erreur), le mur dessiné en CSS
-   reste, allumé en bleu (mur.css). Il ne tourne que quand on le voit : hors
-   de l'écran ou dans un onglet caché, il s'arrête. Le nom du club, dans la
-   barre, prend la teinte principale du mur et la suit. */
+/* Le grand mur de lumières, dessiné sur une toile qui remplit l'écran,
+   derrière l'accueil comme derrière la page des infos. Sans toile
+   (navigateur trop ancien, erreur), le mur dessiné en CSS reste, allumé en
+   bleu (mur.css). Dans un onglet caché, il s'arrête. Le bouton NO NAME
+   prend la teinte principale du mur, bat sur les temps de la musique et
+   envoie ses rayons dans le mur (suiveurs.ts, rayons.ts). Avant la
+   musique, un cœur bat autour de lui ; quand elle joue, le mur la suit
+   (scene.ts, musique/son.ts). */
 
 import { dessinerBoules, poserBoule, type ImagesBoule } from "./boules.ts";
 import { bouleSousLePoint, construireGrille } from "./grille.ts";
-import { creerSpectacle } from "./spectacle.ts";
-import { PANNEAU, teinteAuRang } from "./teintes.ts";
-import { sortieEteinte, type GrilleMur } from "./types.ts";
+import { creerScene } from "./scene.ts";
+import { suivreLeMur, type Suiveurs } from "./suiveurs.ts";
+import { PANNEAU } from "./teintes.ts";
+import { sortieEteinte, type AppelMusique, type Cadence, type GrilleMur } from "./types.ts";
 
 /* La toile est dessinée un peu moins finement que l'écran puis agrandie :
    le léger flou d'une image vidéo. Le grain, posé par-dessus en CSS, reste net. */
@@ -19,54 +23,62 @@ interface Dessin {
   readonly images: ImagesBoule;
 }
 
-/** Démarre le mur. Renvoie faux s'il ne peut pas être dessiné : le mur en CSS reste alors. */
-export function demarrerMur(mur: HTMLElement, barre: HTMLElement | null): boolean {
+export interface MurAllume {
+  /** Le mur suit la cadence de la musique, ou reprend la sienne (null). */
+  suivre(cadence: Cadence | null): void;
+  /** Où en est la musique au départ : le cœur du mur bat, se gonfle, explose ou s'éteint. */
+  appeler(appel: AppelMusique): void;
+  /** Le temps (ms) que le cœur doit encore battre avant que la musique parte d'elle-même ; 0 sans cœur. */
+  attenteDuCoeur(): number;
+  /** Un anneau part de ce point de l'écran (pixels CSS), comme d'un toucher. */
+  envoyer(x: number, y: number): void;
+}
+
+/** Démarre le mur. Renvoie null s'il ne peut pas être dessiné : le mur en CSS reste alors. */
+export function demarrerMur(mur: HTMLElement, suiveurs: Suiveurs): MurAllume | null {
   const toile = document.createElement("canvas");
   const contexte = toile.getContext("2d");
-  if (contexte === null) return false;
+  if (contexte === null) return null;
   const ctx: CanvasRenderingContext2D = contexte;
   const reduit = window.matchMedia("(prefers-reduced-motion: reduce)");
-  const spectacle = creerSpectacle(0, reduit.matches);
+  const scene = creerScene(0, reduit.matches);
   const sortie = sortieEteinte();
+  const suivi = suivreLeMur(suiveurs);
+  /* Une sonde haute comme l'écran barres dépliées (mur.css) : la boule du milieu est au milieu de cet écran-là. */
+  const sonde = mur.querySelector<HTMLElement>(".grand-mur__sonde");
   let dessin: Dessin;
-  let visible = true;
   let boucle = 0;
-  let classeAffichee = "";
+  /** Après une erreur, la toile est retirée : plus rien ne la relance. */
+  let abandonne = false;
 
   function mesurer(): Dessin {
     const largeur = mur.clientWidth;
     const hauteur = mur.clientHeight;
     toile.width = Math.max(1, Math.round(largeur * FINESSE));
     toile.height = Math.max(1, Math.round(hauteur * FINESSE));
-    const grille = construireGrille(largeur, hauteur, FINESSE);
+    const centreY = sonde === null ? hauteur / 2 : Math.min(hauteur, sonde.clientHeight) / 2;
+    const grille = construireGrille(largeur, hauteur, FINESSE, centreY);
     return { grille, images: dessinerBoules(grille.cote * FINESSE, grille.haut * FINESSE) };
-  }
-
-  function suivreTeinte(maintenant: number): void {
-    const classe = `teinte-${teinteAuRang(spectacle.teinte(maintenant)).classe}`;
-    if (barre === null || classe === classeAffichee) return;
-    barre.classList.remove(...[...barre.classList].filter((nom) => /^teinte-\d$/.test(nom)));
-    barre.classList.add(classe);
-    classeAffichee = classe;
   }
 
   function peindre(maintenant: number): void {
     const { grille, images } = dessin;
-    spectacle.avancer(maintenant, grille);
+    scene.viser(suivi.source(grille, toile.getBoundingClientRect()));
+    scene.avancer(maintenant, grille);
     ctx.globalAlpha = 1;
     ctx.fillStyle = PANNEAU;
     ctx.fillRect(0, 0, toile.width, toile.height);
     const l = grille.cote * FINESSE;
     const h = grille.haut * FINESSE;
     for (const boule of grille.boules) {
-      spectacle.etat(boule, maintenant, sortie, grille);
+      scene.etat(boule, maintenant, sortie, grille);
       poserBoule(ctx, images, boule.px, boule.py, l, h, sortie);
     }
-    suivreTeinte(maintenant);
+    suivi.afficher(scene.teinte(maintenant), scene.pouls(maintenant), scene.battement(maintenant));
   }
 
   function planifier(): void {
-    if (boucle !== 0 || !visible || document.hidden || spectacle.immobile()) return;
+    if (abandonne || boucle !== 0 || document.hidden || scene.immobile()) return;
     boucle = requestAnimationFrame(image);
   }
 
@@ -87,53 +99,79 @@ export function demarrerMur(mur: HTMLElement, barre: HTMLElement | null): boolea
 
   /** En cas d'erreur, la toile s'efface et le mur en CSS reprend sa place. */
   function abandonner(erreur: unknown): void {
+    abandonne = true;
     arreter();
     toile.remove();
     mur.classList.remove("grand-mur--anime");
     reportError(erreur);
   }
 
-  function toucher(evenement: PointerEvent): void {
+  function toucher(x: number, y: number): void {
     const cadre = toile.getBoundingClientRect();
-    const point = bouleSousLePoint(dessin.grille, evenement.clientX - cadre.left, evenement.clientY - cadre.top);
-    const pris = spectacle.toucher(point.x, point.y, performance.now());
-    if (pris && spectacle.immobile()) peindre(performance.now());
+    const point = bouleSousLePoint(dessin.grille, x - cadre.left, y - cadre.top);
+    const pris = scene.toucher(point.x, point.y, performance.now());
+    if (pris && scene.immobile()) peindre(performance.now());
   }
 
   try {
     dessin = mesurer();
   } catch {
-    return false;
+    return null;
   }
   toile.className = "grand-mur__toile";
   toile.setAttribute("aria-hidden", "true");
   mur.prepend(toile);
   mur.classList.add("grand-mur--anime");
-  spectacle.commencer(performance.now(), dessin.grille);
+  scene.commencer(performance.now(), dessin.grille);
   peindre(performance.now());
   planifier();
 
-  toile.addEventListener("pointerdown", toucher);
-  new ResizeObserver(() => {
+  toile.addEventListener("pointerdown", (evenement) => toucher(evenement.clientX, evenement.clientY));
+  const remesurer = new ResizeObserver(() => {
     try {
       dessin = mesurer();
       peindre(performance.now());
     } catch (erreur) {
       abandonner(erreur);
     }
-  }).observe(mur);
-  new IntersectionObserver(([entree]) => {
-    visible = entree?.isIntersecting ?? true;
-    if (visible) planifier();
-    else arreter();
-  }).observe(toile);
+  });
+  remesurer.observe(mur);
+  if (sonde !== null) remesurer.observe(sonde);
   document.addEventListener("visibilitychange", () => (document.hidden ? arreter() : planifier()));
   reduit.addEventListener("change", () => {
-    spectacle.regler(reduit.matches);
+    scene.regler(reduit.matches);
     if (reduit.matches) {
       arreter();
       peindre(performance.now());
     } else planifier();
   });
-  return true;
+  /* Sans mouvement, le mur ne se redessine qu'à chaque changement. */
+  function apresUnChangement(): void {
+    try {
+      if (scene.immobile() && !abandonne) peindre(performance.now());
+      planifier();
+    } catch (erreur) {
+      abandonner(erreur);
+    }
+  }
+
+  return {
+    suivre(cadence) {
+      scene.suivre(cadence, performance.now());
+      apresUnChangement();
+    },
+    appeler(appel) {
+      scene.appeler(appel, performance.now());
+      apresUnChangement();
+    },
+    attenteDuCoeur: () => scene.attenteDuCoeur(performance.now()),
+    envoyer(x, y) {
+      if (abandonne) return;
+      try {
+        toucher(x, y);
+      } catch (erreur) {
+        abandonner(erreur);
+      }
+    },
+  };
 }

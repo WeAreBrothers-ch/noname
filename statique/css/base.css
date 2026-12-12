@@ -6,25 +6,28 @@
   box-sizing: border-box;
 }
 
+/* La place de la barre de défilement est gardée sur l'accueil aussi : le mur
+   ne change pas de largeur, donc ses boules ne bougent pas, quand on passe
+   à la page des infos qui défile. Elle a la couleur du panneau du mur. */
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  scrollbar-color: var(--blanc-doux) var(--nuit);
-  background: var(--nuit);
+  scrollbar-color: var(--blanc-doux) var(--panneau);
+  scrollbar-gutter: stable;
+  background: var(--panneau);
 }
 
 body {
   margin: 0;
   min-height: 100svh;
-  background: var(--nuit);
+  background: var(--panneau);
   color: var(--blanc);
   font-family: var(--police);
   font-size: var(--taille-texte);
-  font-weight: var(--graisse-texte);
-  font-stretch: var(--chasse-normale);
+  font-weight: var(--graisse);
+  font-synthesis: none;
   line-height: 1.5;
   font-kerning: normal;
-  font-optical-sizing: auto;
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -42,11 +45,13 @@ address {
   margin: 0;
 }
 
+/* Une seule graisse partout : les titres ne passent pas en gras, pas même
+   dans la police de repli, le temps que Special Elite arrive. */
 h1,
 h2,
 h3,
 h4 {
-  font-weight: var(--graisse-titre);
+  font-weight: inherit;
   text-wrap: balance;
 }
 
@@ -113,11 +118,6 @@ a {
   color: var(--nuit);
 }
 
-.ligne > details[open] ::selection,
-.introuvable ::selection {
-  background: var(--nuit);
-  color: var(--fond);
-}
 
 /* Lien d'évitement : visible dès qu'il reçoit le focus clavier. */
 .evitement {
@@ -128,7 +128,6 @@ a {
   padding: var(--e-demi) var(--marge);
   background: var(--blanc);
   color: var(--nuit);
-  font-weight: var(--graisse-appui);
   transform: translateY(-120%);
 }
 
@@ -149,16 +148,15 @@ a {
   border: 0;
 }
 
-/* Lien d'action : un bloc d'encre, comme les bandeaux noirs de l'affiche
-   Pretty Vacant (D3). Pressé, il s'enfonce à peine. */
+/* Lien d'action : une gélule d'encre, arrondie comme le bouton NO NAME
+   (--rayon-boule). Pressé, il s'enfonce à peine. */
 .lien-action {
   display: inline-block;
   min-height: 2.75rem;
-  padding: 0.55em 0.9em;
+  padding: 0.55em 1.1em;
+  border-radius: var(--rayon-boule);
   background: var(--nuit);
   color: var(--fond, var(--blanc));
-  font-weight: var(--graisse-appui);
-  font-stretch: 110%;
   text-decoration: none;
   transition:
     background-color var(--duree-survol) ease,

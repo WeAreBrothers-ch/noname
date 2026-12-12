@@ -1,0 +1,28 @@
+/* La page introuvable (404) : une seule plaque, à la teinte du mur, son
+   titre en grand, à la machine à écrire du club comme tout le site. */
+
+.introuvable {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: var(--e1);
+  min-height: 100svh;
+  padding: var(--e3) var(--marge);
+  background: var(--fond);
+  color: var(--nuit);
+}
+
+.introuvable__titre {
+  font-size: var(--taille-titre);
+  line-height: 1;
+  text-wrap: balance;
+}
+
+.introuvable__texte {
+  max-width: var(--mesure);
+}
+
+.introuvable ::selection {
+  background: var(--nuit);
+  color: var(--fond);
+}

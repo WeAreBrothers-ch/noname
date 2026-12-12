@@ -1,39 +1,27 @@
 /* Le site ne montre jamais une date passée. La page est construite à
-   l'avance : à chaque visite, le navigateur retire les nuits finies du
-   programme, écrit « Ce soir » ou « Demain » à côté des nuits proches,
-   recalcule la prochaine date de chaque rendez-vous, et si la nuit
-   annoncée par la page est finie, relit le programme pour annoncer la
-   suivante (phrase des lecteurs d'écran et date de la barre). */
+   l'avance : à chaque visite, le navigateur cache les soirées finies,
+   réécrit le titre de la prochaine nuit (« Ce soir », « Demain », « Ce
+   jeudi »), recalcule la prochaine date de chaque rendez-vous, et si la
+   nuit annoncée par la page est finie, relit le programme pour annoncer
+   la suivante (son bloc et la phrase des lecteurs d'écran). */
 
 import { lireFrequence, prochaineNuit, prochaineOccurrence } from "../commun/calendrier.ts";
-import { dateCourte, dateLongue, estHeure } from "../commun/dates.ts";
-import { libelleDeNuit, phraseProchaineNuit } from "../commun/prochaine-nuit.ts";
-import { majusculeInitiale, typographier } from "../commun/typo-fr.ts";
+import { dateLongue, estHeure, jourEtMois, plageHoraire } from "../commun/dates.ts";
+import { phraseProchaineNuit, titreDeNuit } from "../commun/prochaine-nuit.ts";
+import { typographier } from "../commun/typo-fr.ts";
 import type { Nuit } from "../commun/types.ts";
 import { lireProgramme } from "./programme-distant.ts";
 
-const PROGRAMME_EN_RETARD = "Le programme se met à jour : les jours d'ouverture habituels sont dans Venir, plus bas.";
-
-/** Retire les nuits finies ; la note dit ce qui manque quand il n'y a plus de soirée, ou plus rien. */
-function retirerNuitsPassees(maintenant: Date): void {
-  const lignes = [...document.querySelectorAll<HTMLElement>(".programme__liste .ligne[data-fin]")];
-  lignes.forEach((ligne) => {
-    if (Date.parse(ligne.dataset["fin"] ?? "") <= maintenant.getTime()) ligne.hidden = true;
+/** Cache les blocs des soirées finies, et leurs affiches. */
+function cacherSoireesPassees(maintenant: Date): void {
+  document.querySelectorAll<HTMLElement>(".bloc[data-fin]").forEach((bloc) => {
+    if (Date.parse(bloc.dataset["fin"] ?? "") <= maintenant.getTime()) bloc.hidden = true;
   });
-  const restantes = lignes.filter((ligne) => !ligne.hidden);
-  const note = document.querySelector<HTMLElement>(".programme__vide");
-  if (note === null) return;
-  if (restantes.length === 0 && lignes.length > 0) {
-    note.textContent = typographier(PROGRAMME_EN_RETARD);
-    document.querySelector(".programme__liste")?.setAttribute("hidden", "");
-  }
-  /* Une nuit sans soirée porte la place de « Ce soir » ; si toutes les nuits restantes en sont, il n'y a plus de soirée annoncée. */
-  note.hidden = restantes.some((ligne) => ligne.querySelector(".ligne__quand") === null);
 }
 
-function nommerNuitsProches(maintenant: Date): void {
-  document.querySelectorAll<HTMLElement>(".ligne__quand[data-date]").forEach((quand) => {
-    quand.textContent = libelleDeNuit(quand.dataset["date"] ?? "", maintenant);
+function nommerLaNuit(maintenant: Date): void {
+  document.querySelectorAll<HTMLElement>(".nuit__titre[data-date]").forEach((titre) => {
+    titre.textContent = titreDeNuit(titre.dataset["date"] ?? "", maintenant);
   });
 }
 
@@ -53,48 +41,59 @@ function recalculerRendezVous(maintenant: Date): void {
     if (frequence === undefined || ouverture === undefined || !estHeure(ouverture)) return;
     if (fermeture !== undefined && !estHeure(fermeture)) return;
     const date = prochaineOccurrence({ frequence, ouverture, ...(fermeture === undefined ? {} : { fermeture }) }, maintenant);
-    if (date !== undefined) prochaine.textContent = majusculeInitiale(dateLongue(date));
+    if (date !== undefined) prochaine.textContent = typographier(dateLongue(date));
   });
 }
 
-/** La date de la barre suit la prochaine nuit ; sans nuit connue, elle se retire. */
-function annoncer(tete: HTMLElement, nuit: Nuit | undefined, phrase: string): void {
-  const texte = tete.querySelector(".grand-mur__phrase");
+/** Le bloc de la prochaine nuit suit la nuit relue ; sans nuit connue, il se retire. */
+function annoncer(nuit: Nuit | undefined, phrase: string, maintenant: Date): void {
+  const texte = document.querySelector(".tete__phrase");
   if (texte !== null) texte.textContent = phrase;
-  const quand = document.querySelector<HTMLElement>(".barre__quand");
-  const date = quand?.querySelector(".barre__date");
-  if (!quand || !date) return;
-  if (nuit === undefined) {
-    quand.hidden = true;
-    return;
+  const bloc = document.querySelector<HTMLElement>(".bloc--nuit");
+  if (bloc === null) return;
+  bloc.hidden = nuit === undefined;
+  if (nuit === undefined) return;
+  const titre = bloc.querySelector<HTMLElement>(".nuit__titre");
+  if (titre !== null) {
+    titre.dataset["date"] = nuit.date;
+    titre.textContent = titreDeNuit(nuit.date, maintenant);
   }
-  const temps = document.createElement("time");
-  temps.dateTime = nuit.date;
-  temps.textContent = dateCourte(nuit.date);
-  date.replaceChildren(temps);
-  quand.hidden = false;
+  const date = bloc.querySelector<HTMLTimeElement>(".nuit__date");
+  if (date !== null) {
+    date.dateTime = nuit.date;
+    date.textContent = jourEtMois(nuit.date);
+  }
+  const heures = bloc.querySelector(".nuit__heures");
+  if (heures !== null) heures.textContent = typographier(plageHoraire(nuit.ouverture, nuit.fermeture));
+  const soiree = bloc.querySelector<HTMLElement>(".nuit__soiree");
+  if (soiree === null) return;
+  soiree.textContent = nuit.soiree === undefined ? "" : typographier(nuit.soiree.nom);
+  soiree.hidden = nuit.soiree === undefined;
 }
 
-async function rafraichirAnnonce(maintenant: Date): Promise<void> {
-  const tete = document.querySelector<HTMLElement>(".grand-mur[data-valable-jusqu-a]");
+async function rafraichirAnnonce(maintenant: Date): Promise<boolean> {
+  const tete = document.querySelector<HTMLElement>("[data-valable-jusqu-a]");
   const limite = Date.parse(tete?.dataset["valableJusquA"] ?? "");
-  if (tete === null || Number.isNaN(limite) || limite > maintenant.getTime()) return;
+  if (tete === null || Number.isNaN(limite) || limite > maintenant.getTime()) return false;
   try {
     const { horaires, soirees } = await lireProgramme();
     const nuit = prochaineNuit(horaires, soirees, maintenant);
-    annoncer(tete, nuit, phraseProchaineNuit(nuit));
+    annoncer(nuit, phraseProchaineNuit(nuit), maintenant);
     if (nuit === undefined) delete tete.dataset["valableJusquA"];
     else tete.dataset["valableJusquA"] = nuit.fin.toISOString();
   } catch (erreur) {
     /* Programme illisible : mieux vaut pas de date qu'une date fausse. */
-    annoncer(tete, undefined, typographier("Date de la prochaine ouverture indisponible pour l'instant : les jours d'ouverture habituels sont dans Venir."));
+    annoncer(undefined, typographier("Date de la prochaine ouverture indisponible pour l'instant : les jours d'ouverture habituels sont dans les infos."), maintenant);
     reportError(erreur);
   }
+  return true;
 }
 
-export async function initFraicheur(maintenant: Date): Promise<void> {
-  retirerNuitsPassees(maintenant);
-  nommerNuitsProches(maintenant);
+/** `apresUnChangement` : les blocs ont changé de texte ou de nombre, il faut les recaler sur le mur. */
+export async function initFraicheur(maintenant: Date, apresUnChangement: () => void): Promise<void> {
+  cacherSoireesPassees(maintenant);
+  nommerLaNuit(maintenant);
   recalculerRendezVous(maintenant);
-  await rafraichirAnnonce(maintenant);
+  apresUnChangement();
+  if (await rafraichirAnnonce(maintenant)) apresUnChangement();
 }

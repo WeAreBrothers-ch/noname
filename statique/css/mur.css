@@ -1,7 +1,10 @@
-/* Le grand mur de boules de verre, d'un bord à l'autre du premier écran
-   (D1, l'ancien site ; choix d'Eliott du 04.12.2026) : quatorze boules sur
-   la largeur d'un écran moyen, de 4 à 8rem. La barre noire est la seule
-   ligne de texte, juste dessous.
+/* Le grand mur de boules de verre (D1, l'ancien site ; choix d'Eliott du
+   04.12.2026), qui remplit l'écran derrière l'accueil comme derrière la
+   page des infos (08.12.2026) : quatorze boules sur la largeur d'un écran
+   moyen, de 4 à 8rem. Il reste en place quand la page des infos défile.
+   Sur un téléphone, il est aussi haut que l'écran barres repliées, pour
+   ne jamais laisser de trou ; sa boule du milieu est au milieu de l'écran
+   barres dépliées, mesuré par la sonde, sous le bouton NO NAME.
    Le navigateur y dessine ses lumières sur une toile (src/navigateur/
    lumieres/). Sans elle, le mur est dessiné ici, allumé en bleu : les
    boules sont un motif répété, centré comme celles de la toile, pour
@@ -9,11 +12,24 @@
 
 .grand-mur {
   container-type: inline-size;
-  position: relative;
-  height: calc(100svh - var(--hauteur-barre));
-  min-height: 18rem;
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 0;
+  height: 100lvh;
   overflow: hidden;
   background: var(--panneau);
+  /* Pendant le passage d'une vue à l'autre, le mur continue de danser (infos.css). */
+  view-transition-name: mur;
+}
+
+.grand-mur__sonde {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 100svh;
+  visibility: hidden;
+  pointer-events: none;
 }
 
 /* Les boules en CSS, posées sur le panneau : le verre allumé, puis deux
@@ -26,7 +42,7 @@
     radial-gradient(ellipse 11% 6.5% at 34% 25%, var(--reflet) 25%, transparent 100%),
     radial-gradient(ellipse 13% 4.5% at 66% 24%, var(--reflet) 25%, transparent 100%),
     radial-gradient(ellipse 47% 47% at 50% 50%, var(--verre-coeur), var(--verre-milieu) 55%, var(--verre-bord) 95%, var(--panneau) 99%);
-  background-position: 50% 50%;
+  background-position: 50% calc(50svh - var(--boule) * 0.47);
   background-size: var(--boule) calc(var(--boule) * 0.94);
   content: "";
   --reflet: oklch(0.99 0 0 / 0.9);
@@ -38,10 +54,8 @@
 }
 
 /* Le navigateur va allumer le mur lui-même (avant.ts) : jusque-là, les
-   boules restent éteintes, pour ne pas s'allumer deux fois. Le menu,
-   derrière la page, est un mur éteint. */
-.mur-a-allumer .grand-mur::before,
-.grand-mur--eteint::before {
+   boules restent éteintes, pour ne pas s'allumer deux fois. */
+.mur-a-allumer .grand-mur::before {
   --reflet: oklch(0.99 0 0 / 0.45);
   --verre-coeur: oklch(0.26 0.015 265);
   --verre-milieu: oklch(0.15 0.01 265);
@@ -60,6 +74,22 @@
   height: 100%;
   cursor: pointer;
   touch-action: manipulation;
+}
+
+/* Sur la page des infos, le mur baisse la lumière (demande d'Eliott du
+   10.12.2026, d'après counterarchiving.xyz : « réduire la présence des
+   boules lumineuses ») : les boules, le cœur et les anneaux du bouton
+   gardent 15 % de leur éclat, et continuent de danser ; le panneau sombre
+   et le grain restent. Le mur remonte en revenant à l'accueil. Sous
+   « réduire les animations », il change d'un coup (jetons.css). */
+.grand-mur::before,
+.grand-mur__toile {
+  transition: opacity var(--duree-mur) var(--ease-out);
+}
+
+[data-vue="infos"] .grand-mur::before,
+[data-vue="infos"] .grand-mur__toile {
+  opacity: var(--lumiere-sur-les-infos);
 }
 
 /* Le grain d'une vieille vidéo, comme sur l'ancien site (demande d'Eliott

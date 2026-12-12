@@ -1,15 +1,14 @@
 /* Ce que le calendrier du club dit à un instant donné : la prochaine nuit
-   d'ouverture, les nuits du programme, les soirées encore à venir, la règle
-   d'un rendez-vous écrite en français et sa prochaine date. Rien ici ne lit l'horloge : l'instant est toujours passé en
-   argument, pour que la construction et le navigateur donnent le même résultat. */
+   d'ouverture, les soirées encore à venir ou passées, la règle d'un
+   rendez-vous écrite en français et sa prochaine date. Rien ici ne lit
+   l'horloge : l'instant est toujours passé en argument, pour que la
+   construction et le navigateur donnent le même résultat. */
 
 import { ajouterJours, dateLausanne, finDeNuit, instantLausanne, jourSemaine, nomJour } from "./dates.ts";
 import type { DateLocale, Frequence, Heure, Horaire, JourSemaine, Nuit, Rang, Soiree } from "./types.ts";
 
 /** Jusqu'où chercher la prochaine nuit d'ouverture. */
 const HORIZON_JOURS = 21;
-/** Les soirs d'ouverture habituels que le programme montre : deux semaines. */
-const JOURS_DU_PROGRAMME = 14;
 /** Jusqu'où chercher la prochaine date d'un rendez-vous (le dernier jeudi du mois peut être à cinq semaines). */
 const HORIZON_RENDEZ_VOUS = 62;
 
@@ -78,11 +77,6 @@ export function prochaineNuit(horaires: readonly Horaire[], soirees: readonly So
   return nuitsDuCalendrier(horaires, soirees, maintenant, HORIZON_JOURS)[0];
 }
 
-/** Les nuits du programme : les soirs d'ouverture des deux prochaines semaines, et toutes les soirées annoncées. */
-export function nuitsDuProgramme(horaires: readonly Horaire[], soirees: readonly Soiree[], maintenant: Date): Nuit[] {
-  return nuitsDuCalendrier(horaires, soirees, maintenant, JOURS_DU_PROGRAMME);
-}
-
 function libelleRang(rang: Rang): string {
   if (rang === "dernier") return "dernier";
   return rang === 1 ? "1er" : `${rang}e`;
@@ -134,11 +128,4 @@ export function prochaineOccurrence({ frequence, ouverture, fermeture }: Recurre
     if (suitLaRegle(frequence, date) && finDeNuit(date, ouverture, fermeture).getTime() > maintenant.getTime()) return date;
   }
   return undefined;
-}
-
-/** Les jours d'ouverture regroupés : « jeudi, vendredi et samedi ». */
-export function joursOuverture(horaires: readonly Horaire[]): string {
-  const noms = [...horaires].sort((a, b) => a.jour - b.jour).map((h) => nomJour(h.jour));
-  if (noms.length <= 1) return noms.join("");
-  return `${noms.slice(0, -1).join(", ")} et ${noms.at(-1) ?? ""}`;
 }

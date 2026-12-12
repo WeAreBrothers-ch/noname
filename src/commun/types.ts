@@ -12,10 +12,10 @@ export type Heure = string;
 export type JourSemaine = 1 | 2 | 3 | 4 | 5 | 6 | 7;
 
 /** Une image du club : affiche d'une soirée ou photo (salle, rendez-vous, lieu). */
-/** Une affiche se montre en entier, pour qu'on lise tout ce qui y est écrit ; une photo remplit sa case. */
+/** Une affiche se montre en entier, pour qu'on lise tout ce qui y est écrit ; une photo remplit son bloc. */
 export type GenreVisuel = "affiche" | "photo";
 
-/** Le point d'une photo qui reste visible quand sa case la recadre, de 0 à 1 depuis le coin en haut à gauche. */
+/** Le point d'une photo qui reste visible quand son bloc la recadre, de 0 à 1 depuis le coin en haut à gauche. */
 export interface PointFocal {
   readonly x: number;
   readonly y: number;

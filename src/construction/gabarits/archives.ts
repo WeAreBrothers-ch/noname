@@ -1,14 +1,14 @@
-/* Les archives : toutes les affiches passées du club, serrées bord à bord,
-   d'un bord de l'écran à l'autre, sous l'intitulé de la rubrique : la seule
-   abondance sous le mur (principe 12 de la DA). La rubrique n'existe que
-   s'il y a des affiches à montrer. */
+/* Les archives : toutes les affiches passées du club, serrées bord à bord
+   dans un seul bloc de l'escalier, sous son titre (DIRECTION-ARTISTIQUE.md,
+   principes 4 et 12 : « le club a une histoire, on la voit en masse »).
+   Une affiche par marche ferait défiler la page sans fin. Le nom et la date
+   de chaque nuit sont lus par les lecteurs d'écran. Rien sans affiche à
+   montrer. */
 
 import { dateChiffres } from "../../commun/dates.ts";
-import type { ArchiveAffiche, PointFocal, Soiree, Visuel } from "../../commun/types.ts";
-import { rubrique } from "./ligne.ts";
-import { sourcesImage, texteClub } from "./outils.ts";
-
-const LARGEUR = 320;
+import type { ArchiveAffiche, Soiree, Visuel } from "../../commun/types.ts";
+import { baliseImage, type Morceau } from "./bloc.ts";
+import { texteClub } from "./outils.ts";
 
 interface Piece {
   readonly id: string;
@@ -17,37 +17,30 @@ interface Piece {
   readonly affiche: Visuel;
 }
 
-/** Les soirées passées qui avaient une affiche, plus les archives saisies à la main. */
+/** Les soirées passées qui avaient une affiche, plus les archives saisies à la main, des plus récentes aux plus anciennes. */
 export function piecesArchives(passees: readonly Soiree[], archives: readonly ArchiveAffiche[]): Piece[] {
   const depuisSoirees: Piece[] = passees.flatMap((s) => (s.affiche === undefined ? [] : [{ id: s.id, nom: s.nom, date: s.date, affiche: s.affiche }]));
   return [...depuisSoirees, ...archives].sort((a, b) => b.date.localeCompare(a.date));
 }
 
-/**
- * Le point que le club veut garder visible sur une photo recadrée, arrondi
- * au dixième, en classes (cadrage.css) : la page n'a pas le droit d'écrire
- * du style en ligne.
- */
-function classesCadrage(point: PointFocal | undefined): string {
-  if (point === undefined) return "";
-  const cran = (valeur: number): number => Math.round(valeur * 10);
-  return ` class="cadre-x-${cran(point.x)} cadre-y-${cran(point.y)}"`;
+/** Une vignette fait 6 rem de large au moins (bloc-image.css) : servie à 384 pixels, elle reste nette sur un écran fin. */
+const LARGEUR_VIGNETTE = 384;
+
+function vignette({ nom, date, affiche }: Piece): string {
+  return `<li><figure>${baliseImage(affiche, LARGEUR_VIGNETTE)}<figcaption class="visuellement-cache">${texteClub(nom)}, ${dateChiffres(date)}</figcaption></figure></li>`;
 }
 
-function piece({ nom, date, affiche }: Piece): string {
-  const hauteur = Math.round((LARGEUR * affiche.hauteur) / affiche.largeur);
-  const genre = affiche.genre === "affiche" ? " archives__piece--affiche" : "";
-  const cadrage = affiche.genre === "photo" ? classesCadrage(affiche.pointFocal) : "";
-  return `<li class="archives__piece${genre}">
-    <figure>
-      <img${cadrage} ${sourcesImage(affiche.url, LARGEUR, 75)}
-        width="${LARGEUR}" height="${hauteur}" loading="lazy" decoding="async" alt="${texteClub(affiche.texteAlternatif)}">
-      <figcaption>${texteClub(nom)}, ${dateChiffres(date)}</figcaption>
-    </figure>
-  </li>`;
-}
-
-export function gabaritArchives(pieces: readonly Piece[]): string {
-  if (pieces.length === 0) return "";
-  return rubrique("archives", "Archives", `<ul class="archives__mur">${pieces.map(piece).join("")}</ul>`);
+/** Un seul bloc, ou aucun : le titre, une ligne, puis toutes les affiches. */
+export function blocsArchives(pieces: readonly Piece[]): Morceau[] {
+  if (pieces.length === 0) return [];
+  return [
+    {
+      genre: "texte",
+      largeur: 6,
+      classe: "bloc--archives",
+      titre: "Archives",
+      corps: `<p class="bloc__petit">${texteClub("Les affiches des nuits passées")}</p>
+  <ul class="archives" role="list">${pieces.map(vignette).join("")}</ul>`,
+    },
+  ];
 }

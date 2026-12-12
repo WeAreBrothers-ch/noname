@@ -1,6 +1,6 @@
 /* Une image saisie par le club : son adresse, sa taille, sa description, et
    la façon de la montrer. Une affiche se montre en entier ; une photo remplit
-   sa case, recadrée autour du point que le club a choisi dans l'interface. */
+   sa place, recadrée autour du point que le club a choisi dans l'interface. */
 
 import type { GenreVisuel, PointFocal, Visuel } from "../../commun/types.ts";
 import { DonneeInvalide, adresseImage, nombre, objet, texte } from "./primitives.ts";

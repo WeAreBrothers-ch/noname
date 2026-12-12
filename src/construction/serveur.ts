@@ -1,10 +1,12 @@
 /* Aperçu local du dossier `dist/`.
-   Sert le dossier sur http://localhost:8010 (port modifiable par PORT=…). Les modules JavaScript ne se chargent pas en ouvrant le fichier directement. */
+   Sert le dossier sur http://localhost:8010 (port modifiable par PORT=…). Les modules JavaScript ne se chargent pas en ouvrant le fichier directement.
+   Comme Vercel, il sert une partie d'un fichier quand le navigateur la demande (plage.ts) : c'est ce que fait un lecteur audio. */
 
-import { createServer } from "node:http";
+import { createServer, type ServerResponse } from "node:http";
 import { readFile } from "node:fs/promises";
 import { extname, join, normalize, sep } from "node:path";
 import { fileURLToPath } from "node:url";
+import { plageDemandee } from "./plage.ts";
 
 const DOSSIER = fileURLToPath(new URL("../../dist/", import.meta.url));
 const PORT = Number(process.env["PORT"] ?? "8010");
@@ -19,6 +21,8 @@ const TYPES: Readonly<Record<string, string>> = {
   ".jpg": "image/jpeg",
   ".webp": "image/webp",
   ".woff2": "font/woff2",
+  ".m4a": "audio/mp4",
+  ".mp3": "audio/mpeg",
   ".txt": "text/plain; charset=utf-8",
   ".xml": "application/xml; charset=utf-8",
 };
@@ -30,6 +34,22 @@ function cheminDemande(url: string | undefined): string | undefined {
   return complet.startsWith(DOSSIER.endsWith(sep) ? DOSSIER : DOSSIER + sep) ? complet : undefined;
 }
 
+/** Le fichier entier, ou la partie demandée (réponse 206), ou 416 si elle sort du fichier. */
+function envoyer(reponse: ServerResponse, chemin: string, contenu: Buffer, entetePlage: string | undefined): void {
+  const entetes = { "Content-Type": TYPES[extname(chemin)] ?? "application/octet-stream", "Cache-Control": "no-store", "Accept-Ranges": "bytes" };
+  const plage = plageDemandee(entetePlage, contenu.length);
+  if (plage === undefined) {
+    reponse.writeHead(200, entetes).end(contenu);
+    return;
+  }
+  if (plage === "hors du fichier") {
+    reponse.writeHead(416, { ...entetes, "Content-Range": `bytes */${contenu.length}` }).end();
+    return;
+  }
+  reponse.writeHead(206, { ...entetes, "Content-Range": `bytes ${plage.debut}-${plage.fin}/${contenu.length}` });
+  reponse.end(contenu.subarray(plage.debut, plage.fin + 1));
+}
+
 const serveur = createServer((requete, reponse) => {
   const chemin = cheminDemande(requete.url);
   if (chemin === undefined) {
@@ -37,10 +57,7 @@ const serveur = createServer((requete, reponse) => {
     return;
   }
   readFile(chemin)
-    .then((contenu) => {
-      reponse.writeHead(200, { "Content-Type": TYPES[extname(chemin)] ?? "application/octet-stream", "Cache-Control": "no-store" });
-      reponse.end(contenu);
-    })
+    .then((contenu) => envoyer(reponse, chemin, contenu, requete.headers.range))
     .catch(() =>
       /* Comme Vercel : une adresse inconnue reçoit la page 404.html du site. */
       readFile(join(DOSSIER, "404.html"))

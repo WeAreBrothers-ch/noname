@@ -2,7 +2,7 @@
    le orange, mets des couleurs plus festives ») : ni orange ni jaune, qui
    viraient au brun dans le grain. Elles sont prises dans les teintes du mur
    (jetons.css) et poussées au plus vif. « classe » est la teinte du site
-   (teinte-N) que la barre reprend pour le nom du club. */
+   (teinte-N) que reprennent le bouton NO NAME et le bouton Son. */
 
 export interface Teinte {
   readonly nom: string;
