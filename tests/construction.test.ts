@@ -62,7 +62,8 @@ describe("construction du site", () => {
 
   it("met le gros bouton NO NAME, qui mène aux infos depuis l'accueil et ramène au mur depuis les infos", () => {
     assert.match(html, /<a class="nom teinte-3" href="\/infos\/">\s*<span class="nom__mots">No Name<\/span><span class="visuellement-cache">\u202F: <span class="nom__destination">les infos, les horaires et l’adresse<\/span><\/span>/);
-    assert.match(infos, /<a class="nom teinte-3" href="\/">[^]*?<span class="nom__destination">retour au mur<\/span>/);
+    /* Une seule page qui défile : depuis /infos/ aussi, le bouton mène aux infos. */
+    assert.match(infos, /<a class="nom teinte-3" href="\/infos\/">[^]*?<span class="nom__destination">les infos, les horaires et l’adresse<\/span>/);
     assert.ok(html.indexOf('class="nom ') < html.indexOf('class="bloc'), "le bouton vient avant les blocs");
   });
 

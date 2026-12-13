@@ -1,129 +1,74 @@
-/* La page : le bouton NO NAME et les blocs d'infos posés sur le mur. Sur
-   l'accueil, seul le bouton est là, au milieu du mur. Sur la page des
-   infos, il monte en haut, et les blocs descendent dessous en escalier
-   (demande d'Eliott du 10.12.2026, d'après counterarchiving.xyz : « texte
-   libre en escalier ») : une grille dont chaque piste est une boule du mur,
-   chaque bloc partant d'une colonne et d'une rangée entières, seul sur sa
-   rangée, décalé selon une suite fixe (navigateur/escalier.ts,
-   placement.ts). Sans script, les blocs se posent l'un sous l'autre avec
-   des retraits fixes, sans se caler sur le mur. Les clics passent entre les
-   blocs jusqu'au mur, qui se repeint. */
+/* Les infos, à la suite de l'accueil, sur une seule page qui défile
+   (demande d'Anaïs du 14.12.2026 : « fluide, pas un site dans l'autre »).
+   En haut, le bouton NO NAME, au milieu du premier écran ; dessous, les
+   blocs d'infos sur la même grille que l'accueil (8 colonnes, marges et
+   gouttières de 20 px, arrivee.css), chacun sur sa ligne, en escalier :
+   trois colonnes de large, décalés selon une suite fixe. Sur un téléphone,
+   six colonnes de large, décalés de zéro à deux colonnes. Le mur de boules
+   irisées reste derrière tout, et pâlit quand on lit les infos. Sans
+   script, la page est la même : seul le défilement doux et le mélange des
+   lettres manquent. */
 
 .infos {
+  --largeur-gelule: clamp(17.5rem, 58.75vw, 64rem);
+  --hauteur-gelule: calc(var(--largeur-gelule) * 213 / 698);
+  --colonne: calc((100% - 7 * var(--gouttiere)) / 8);
   position: relative;
   z-index: 1;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, var(--cote));
-  grid-auto-rows: minmax(var(--haut), auto);
-  justify-content: center;
-  min-height: 100svh;
-  padding-block: var(--haut);
+  display: block;
+  padding: 0 var(--gouttiere) calc(var(--gouttiere) * 6);
   pointer-events: none;
-  /* Les titres prennent la teinte principale du mur, comme le bouton, et la suivent en douceur (lumieres/suiveurs.ts). */
-  transition:
-    --teinte var(--duree-couleur) ease,
-    --clarte-fond var(--duree-couleur) ease,
-    --chroma-fond var(--duree-couleur) ease;
-  /* Pendant le passage d'une vue à l'autre, les infos apparaissent en fondu par-dessus le mur. */
-  view-transition-name: infos;
 }
 
 .infos > * {
   pointer-events: auto;
 }
 
-/* Le lien d'évitement mène ici : au clavier, un cadre montre où l'on est arrivé. */
 .infos:focus-visible {
-  outline: var(--filet) solid var(--blanc);
+  outline: var(--filet) solid var(--encre);
   outline-offset: calc(-1 * var(--filet));
 }
 
-/* Sans script, la grille se cale seule sur le motif du mur (mur.css) : un
-   nombre impair de colonnes entières, centrées comme ses boules. Le
-   bouton est seul en haut, au milieu ; les blocs se suivent, chacun sur sa
-   ligne, avec des retraits fixes qui reprennent l'escalier. */
-.infos:not(.infos--calees) {
-  justify-content: start;
-  padding-left: calc((100% - var(--cote) - round(down, 100% - var(--cote), 2 * var(--cote))) / 2);
+/* Le bouton, au milieu du premier écran : la page d'arrivée l'entoure. */
+.infos .nom {
+  z-index: 3;
+  width: var(--largeur-gelule);
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 698 / 213;
+  margin: calc(50svh - var(--hauteur-gelule) / 2) auto;
 }
 
-.infos:not(.infos--calees) .nom {
-  grid-column: 1 / -1;
-  justify-self: center;
+/* Où le bouton mène : le haut des infos, juste sous le premier écran ; un
+   peu d'air avant le premier bloc (la pastille est en haut à gauche). */
+.infos__debut {
+  height: calc(var(--gouttiere) * 5);
 }
 
-.infos:not(.infos--calees) .bloc {
-  grid-column: 1 / -1;
-  width: min(100% - var(--retrait-fixe, 0%), 34rem);
-  margin: 0 0 var(--haut) var(--retrait-fixe, 0%);
+.infos .bloc {
+  --decale: 0;
+  width: calc(3 * var(--colonne) + 2 * var(--gouttiere));
+  margin: 0 0 calc(var(--taille-arrivee) * 3) calc(var(--decale) * (var(--colonne) + var(--gouttiere)));
 }
 
-.infos:not(.infos--calees) .bloc:nth-child(4n + 2) { --retrait-fixe: 30%; }
-.infos:not(.infos--calees) .bloc:nth-child(4n + 3) { --retrait-fixe: 8%; }
-.infos:not(.infos--calees) .bloc:nth-child(4n + 4) { --retrait-fixe: 45%; }
+.infos .bloc:nth-of-type(6n + 1) { --decale: 3; }
+.infos .bloc:nth-of-type(6n + 2) { --decale: 5; }
+.infos .bloc:nth-of-type(6n + 3) { --decale: 1; }
+.infos .bloc:nth-of-type(6n + 4) { --decale: 4; }
+.infos .bloc:nth-of-type(6n + 5) { --decale: 0; }
+.infos .bloc:nth-of-type(6n + 6) { --decale: 2; }
 
-@media (width < 36rem) {
-  .infos:not(.infos--calees) .bloc:nth-child(odd) { --retrait-fixe: 12%; }
-  .infos:not(.infos--calees) .bloc:nth-child(even) { --retrait-fixe: 0%; }
+/* Une affiche ou une photo garde ses proportions. */
+.infos .bloc--image img {
+  height: auto;
 }
 
-.infos--calees {
-  grid-template-columns: repeat(var(--pistes), var(--cote));
-  grid-auto-rows: var(--haut);
-  justify-content: start;
-  padding: var(--dessus) 0 var(--haut) var(--gauche);
-}
+@media (width < 48rem) {
+  .infos .bloc {
+    width: calc(6 * var(--colonne) + 5 * var(--gouttiere));
+  }
 
-/* Quand les boules remplissent l'écran d'un bord à l'autre, le texte s'en
-   écarte d'un rem (calage.ts, margeDuBord) ; une image garde ses boules. */
-.infos--calees .bloc:not(.bloc--image) {
-  padding-inline: var(--marge-du-bord, 0px);
-}
-
-/* L'accueil : le bouton seul, au milieu du mur, et rien ne défile. */
-[data-vue="accueil"] .bloc {
-  display: none;
-}
-
-[data-vue="accueil"] .infos {
-  height: 100svh;
-  min-height: 0;
-  overflow: clip;
-}
-
-/* Sans script, le bouton est centré à la main sur la boule du milieu du mur en CSS (mur.css). */
-[data-vue="accueil"] .infos:not(.infos--calees) {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0;
-}
-
-[data-vue="accueil"] .infos:not(.infos--calees) .nom {
-  align-self: center;
-  margin-top: 0;
-}
-
-/* Le passage d'une vue à l'autre (navigateur/vues.ts) : les infos en
-   fondu, le bouton qui glisse à sa nouvelle place (en haut de la page des
-   infos) ; le mur, lui, ne s'arrête pas de danser. Les signes du mélange
-   (signes.css) sont tous là dès la première image. */
-::view-transition-group(infos),
-::view-transition-group(nom) {
-  animation-duration: var(--duree-vue);
-  animation-timing-function: var(--ease-in-out);
-}
-
-::view-transition-old(infos),
-::view-transition-new(infos) {
-  animation-duration: var(--duree-vue);
-  animation-timing-function: var(--ease-out);
-}
-
-::view-transition-old(mur) {
-  display: none;
-}
-
-::view-transition-new(mur) {
-  animation: none;
+  .infos .bloc:nth-of-type(3n + 1) { --decale: 0; }
+  .infos .bloc:nth-of-type(3n + 2) { --decale: 2; }
+  .infos .bloc:nth-of-type(3n + 3) { --decale: 1; }
 }

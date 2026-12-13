@@ -80,6 +80,7 @@ ${entete(d, titre, adresse)}
 ${d.arrivee}
 <main id="contenu" class="infos ${TEINTE_DE_DEPART}" tabindex="-1">
 ${gabaritNom(d.vue)}
+<div class="infos__debut" id="les-infos"></div>
 ${d.blocs}
 </main>
 ${d.son}

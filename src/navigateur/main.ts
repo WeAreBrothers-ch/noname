@@ -7,7 +7,6 @@
    (le cœur bat), quand elle part (il explose) et quand elle s'arrête ;
    sans mur, elle n'attend aucun cœur. */
 
-import { initEscalier, type Escalier } from "./escalier.ts";
 import { initFraicheur } from "./fraicheur.ts";
 import { initMelange, type Melange } from "./melange/melange.ts";
 import { demarrerMur, type MurAllume } from "./lumieres/mur.ts";
@@ -40,10 +39,10 @@ function initMur(): MurAllume | null {
   return allume;
 }
 
-let escalier: Escalier | null = null;
 let melange: Melange | null = null;
 let mur: MurAllume | null = null;
-const recaler = (): void => escalier?.recaler();
+/* Les infos suivent le texte de la page (arrivee.css) : quand il bouge, les signes se replacent sur les lettres. */
+const recaler = (): void => melange?.placer();
 
 /** Après chaque changement de vue, dans la même image : les blocs se calent, puis se mélangent s'ils arrivent. */
 function apresLeChangement(vue: Vue): void {
@@ -52,8 +51,16 @@ function apresLeChangement(vue: Vue): void {
   else melange?.arreter();
 }
 
-lancer("escalier des infos", () => {
-  escalier = initEscalier(() => melange?.placer());
+lancer("signes à replacer", () => {
+  let attente = 0;
+  window.addEventListener("resize", () => {
+    if (attente !== 0) return;
+    attente = requestAnimationFrame(() => {
+      attente = 0;
+      recaler();
+    });
+  });
+  document.fonts.ready.then(recaler).catch((erreur: unknown) => reportError(erreur));
 });
 lancer("signes des infos", () => {
   const page = document.querySelector<HTMLElement>(".infos");
