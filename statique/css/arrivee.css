@@ -22,13 +22,18 @@
   display: none;
 }
 
-html[data-vue="accueil"],
-[data-vue="accueil"] body {
+/* Tout le site prend le papier et l'encre de l'accueil (demande d'Anaïs du
+   14.12.2026) : le mur de boules irisées reste derrière la page des infos,
+   l'ancien mur de verre sombre est caché (il sert encore à caler
+   l'escalier des infos sur sa grille). */
+html,
+body {
   background: var(--papier);
+  color: var(--encre);
   scrollbar-color: var(--encre) var(--papier);
 }
 
-[data-vue="accueil"] .grand-mur,
+.grand-mur,
 [data-vue="accueil"] .son {
   visibility: hidden;
 }
@@ -43,9 +48,9 @@ html[data-vue="accueil"],
   column-gap: var(--gouttiere);
   padding: var(--gouttiere);
   color: var(--encre);
-  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-family: var(--police);
   font-size: var(--taille-arrivee);
-  font-weight: 700;
+  font-weight: var(--graisse);
   line-height: 1.2;
   pointer-events: none;
   view-transition-name: arrivee;
@@ -66,11 +71,13 @@ html[data-vue="accueil"],
   }
 }
 
-/* La pastille : un rond plein percé au milieu, encre sur papier ; en mode sombre, les deux s'inversent. */
+/* La pastille : un rond plein percé au milieu, encre sur papier ; en mode
+   sombre, les deux s'inversent. Fixe en haut à gauche, sur toutes les pages. */
 .pastille {
-  grid-column: 1;
-  grid-row: 1;
-  align-self: start;
+  position: fixed;
+  top: var(--gouttiere);
+  left: var(--gouttiere);
+  z-index: 4;
   width: calc(var(--taille-arrivee) * 2.55);
   min-width: 2.75rem;
   aspect-ratio: 1;
@@ -164,7 +171,7 @@ html:not(.avec-script) .pastille {
   translate: -50% -50%;
 }
 
-[data-theme="sombre"][data-vue="accueil"] .nom {
+[data-theme="sombre"] .nom {
   --gelule: #fff;
 }
 
@@ -188,10 +195,6 @@ html:not(.avec-script) .pastille {
     margin-top: 0.8em;
   }
 
-  .pastille {
-    grid-row: 1 / span 2;
-  }
-
   .arrivee__mail {
     grid-row: 4;
   }
@@ -207,10 +210,6 @@ html:not(.avec-script) .pastille {
    lentement d'un bord à l'autre, sur 8 temps à 124 BPM (3,87 s), chaque
    boule à son propre moment. */
 .mur-irise {
-  display: none;
-}
-
-[data-vue="accueil"] .mur-irise {
   /* Cinq boules sur la largeur d'un téléphone, comme sur l'image ; 9rem au plus sur un grand écran. */
   --boule: min(9rem, (100vw - 4 * 4px) / 5);
   position: fixed;
@@ -328,3 +327,43 @@ html:not(.avec-script) .pastille {
 .boule:nth-child(11n + 9) { --retard: -2.82s; }
 .boule:nth-child(11n + 10) { --retard: -3.17s; }
 .boule:nth-child(11n + 11) { --retard: -3.52s; }
+
+/* Sur la page des infos, le mur pâlit derrière le texte, et continue de bouger. */
+.mur-irise {
+  transition: opacity var(--duree-mur) var(--ease-out);
+}
+
+[data-vue="infos"] .mur-irise {
+  opacity: 0.35;
+}
+
+/* Les infos, à l'encre du mode : titres et texte. Les signes du mélange
+   gardent leurs couleurs : sur le papier blanc, ils se posent comme de
+   l'encre (multiply) ; en mode sombre, comme de la lumière (screen). */
+.bloc,
+.bloc__titre {
+  color: var(--encre);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .bloc a:hover {
+    color: inherit;
+  }
+}
+
+.bloc ::selection {
+  background: var(--encre);
+  color: var(--papier);
+}
+
+.infos:focus-visible {
+  outline-color: var(--encre);
+}
+
+.signes {
+  mix-blend-mode: multiply;
+}
+
+[data-theme="sombre"] .signes {
+  mix-blend-mode: screen;
+}

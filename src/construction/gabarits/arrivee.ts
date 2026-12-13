@@ -4,7 +4,8 @@
    sur deux lignes ; à côté, les horaires, un trait entre l'ouverture et la
    fermeture. En bas, l'e-mail et Instagram, sur les mêmes colonnes que
    l'adresse et les horaires. Le bouton NO NAME, au milieu, est dans la
-   page (nom.ts). Montrée sur l'accueil seulement (arrivee.css). */
+   page (nom.ts). Les infos sont montrées sur l'accueil seulement ; le mur
+   de boules et la pastille restent sur tout le site (arrivee.css). */
 
 import { heureClub } from "../../commun/dates.ts";
 import type { Reglages } from "../../commun/types.ts";
@@ -37,8 +38,8 @@ export function gabaritArrivee(reglages: Reglages): string {
   const { rue, npa, ville } = reglages.adresse;
   const compte = reglages.instagram;
   return `${murIrise()}
-<div class="arrivee">
 <button class="pastille" type="button" aria-pressed="false"><span class="visuellement-cache">Mode sombre</span></button>
+<div class="arrivee">
 <address class="arrivee__adresse">${texteClub(rue)}<br>${texteClub(`${npa} ${ville}`)}</address>
 ${horaires(reglages)}
 <p class="arrivee__mail"><a href="mailto:${echapper(reglages.email)}">${echapper(reglages.email)}</a></p>
