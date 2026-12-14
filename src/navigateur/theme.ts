@@ -1,31 +1,30 @@
-/* La pastille en haut à gauche de la page d'arrivée (maquette d'Anaïs du
-   12.12.2026) : elle passe du mode clair (celui de la maquette) au mode
-   sombre, et retour. Le choix est gardé pour la visite suivante ; avant.ts
-   le pose avant le premier affichage. */
+/* La pastille en haut à gauche (maquette d'Anaïs du 12.12.2026). Depuis
+   le 14.12.2026, elle ne passe plus du clair au sombre : elle passe le rose
+   du site (bouton NO NAME, bandes, cartes, pied de page) au vert, et
+   retour. Le choix est gardé pour la visite suivante ; avant.ts le pose
+   avant le premier affichage. */
 
-const CLE = "noname-theme";
+const CLE = "noname-couleur";
 
 export function initTheme(): void {
   const pastille = document.querySelector<HTMLButtonElement>(".pastille");
   if (pastille === null) return;
   const racine = document.documentElement;
-  const couleur = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
 
-  function appliquer(sombre: boolean): void {
-    if (sombre) racine.dataset["theme"] = "sombre";
-    else delete racine.dataset["theme"];
-    pastille?.setAttribute("aria-pressed", String(sombre));
-    couleur?.setAttribute("content", sombre ? "#000000" : "#ffffff");
+  function appliquer(vert: boolean): void {
+    if (vert) racine.dataset["couleur"] = "vert";
+    else delete racine.dataset["couleur"];
+    pastille?.setAttribute("aria-pressed", String(vert));
   }
 
-  appliquer(racine.dataset["theme"] === "sombre");
+  appliquer(racine.dataset["couleur"] === "vert");
   pastille.addEventListener("click", () => {
-    const sombre = racine.dataset["theme"] !== "sombre";
-    appliquer(sombre);
+    const vert = racine.dataset["couleur"] !== "vert";
+    appliquer(vert);
     try {
-      localStorage.setItem(CLE, sombre ? "sombre" : "clair");
+      localStorage.setItem(CLE, vert ? "vert" : "rose");
     } catch {
-      /* Stockage refusé : le mode vaut pour cette visite seulement. */
+      /* Stockage refusé : la couleur vaut pour cette visite seulement. */
     }
   });
 }

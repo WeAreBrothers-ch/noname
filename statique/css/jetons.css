@@ -44,6 +44,7 @@
 :root {
   /* Le rose du bouton NO NAME, des bandes et des cartes (maquette d'Anaïs du 14.12.2026). */
   --rose: #e85dc8;
+  --vert: #3fd47e;
   /* Le grain léger posé sur ces éléments roses et sur le bouton. */
   --grain: url("../grain.png") 0 0 / 160px 160px;
   /* Couleurs fixes */
@@ -105,6 +106,11 @@
   --duree-mur: 600ms;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+/* La pastille passe le rose au vert (navigateur/theme.ts). */
+[data-couleur="vert"] {
+  --rose: var(--vert);
 }
 
 /* Les couleurs qui suivent la teinte d'un élément : sa couleur allumée en

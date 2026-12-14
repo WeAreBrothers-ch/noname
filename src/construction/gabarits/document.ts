@@ -28,7 +28,7 @@ export interface DonneesDocument {
   readonly phrase: string;
   readonly valableJusquA?: Date;
   readonly blocs: string;
-  /** La page d'arrivée (gabarits/arrivee.ts) : adresse, horaires, e-mail, Instagram, pastille clair / sombre. */
+  /** La page d'arrivée (gabarits/arrivee.ts) : adresse, horaires, e-mail, Instagram, pastille rose / vert. */
   readonly arrivee: string;
   /** Le pied de page (gabarits/rubriques.ts). */
   readonly pied: string;

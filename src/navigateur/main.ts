@@ -51,5 +51,5 @@ lancer("musique", () =>
     attenteDuCoeur: () => mur?.attenteDuCoeur() ?? 0,
   }),
 );
-lancer("pastille clair / sombre", initTheme);
+lancer("pastille rose / vert", initTheme);
 lancer("fraîcheur du programme", () => initFraicheur(new Date(), () => undefined));

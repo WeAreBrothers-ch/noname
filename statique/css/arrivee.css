@@ -82,9 +82,10 @@ body {
   }
 }
 
-/* La pastille : un rond coupé en deux, moitié encre, moitié papier, cerclé
-   d'encre (demande d'Anaïs du 14.12.2026) ; en mode sombre, les deux
-   moitiés s'inversent. Fixe en haut à gauche, sur toutes les pages. */
+/* La pastille : un rond coupé en deux, moitié rose, moitié verte, cerclé
+   de noir (demandes d'Anaïs du 14.12.2026) ; la couleur du site est à
+   gauche, elle tourne d'un demi-tour quand on passe au vert. Fixe en haut
+   à gauche, sur toutes les pages. */
 .pastille {
   position: fixed;
   top: var(--gouttiere);
@@ -94,12 +95,18 @@ body {
   min-width: 1.75rem;
   aspect-ratio: 1;
   padding: 0;
-  border: 2px solid var(--encre);
+  border: 2px solid #000;
   border-radius: 50%;
-  background: linear-gradient(90deg, var(--encre) 50%, var(--papier) 50%);
+  background: linear-gradient(90deg, #e85dc8 50%, #3fd47e 50%);
   color: var(--encre);
   cursor: pointer;
-  transition: transform var(--duree-pression) var(--ease-out);
+  transition:
+    transform var(--duree-pression) var(--ease-out),
+    rotate 400ms var(--ease-out);
+}
+
+.pastille[aria-pressed="true"] {
+  rotate: 180deg;
 }
 
 .pastille:focus-visible {
