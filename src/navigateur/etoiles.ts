@@ -7,9 +7,9 @@
 const ETOILE = "M0 -40 C0.6 -9 1.8 -2.5 34 0 C1.8 2.5 0.6 9 0 40 C-0.6 9 -1.8 2.5 -34 0 C-1.8 -2.5 -0.6 -9 0 -40 Z";
 const SVG = "http://www.w3.org/2000/svg";
 /** La distance (px) que la souris parcourt entre deux étoiles. */
-const PAS = 26;
-const VIE_MS = 700;
-const MAX = 24;
+const PAS = 60;
+const VIE_MS = 2000;
+const MAX = 40;
 
 export function initEtoiles(): void {
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -27,7 +27,7 @@ export function initEtoiles(): void {
   }, { passive: true });
 
   function poser(x: number, y: number): void {
-    const taille = 18 + Math.random() * 14;
+    const taille = 38 + Math.random() * 74;
     const etoile = document.createElementNS(SVG, "svg");
     etoile.setAttribute("class", "etoile");
     etoile.setAttribute("viewBox", "-40 -40 80 80");
@@ -41,12 +41,12 @@ export function initEtoiles(): void {
     etoile.style.top = `${y - taille / 2}px`;
     document.body.append(etoile);
     vivantes += 1;
-    const derive = (Math.random() - 0.5) * 14;
+    const derive = (Math.random() - 0.5) * 40;
     const tour = (Math.random() - 0.5) * 90;
     const animation = etoile.animate(
       [
         { opacity: 1, transform: "scale(1) rotate(0deg)" },
-        { opacity: 0, transform: `translate(${derive}px, 10px) scale(0.2) rotate(${tour}deg)` },
+        { opacity: 0, transform: `translate(${derive}px, 30px) scale(0.2) rotate(${tour}deg)` },
       ],
       { duration: VIE_MS, easing: "cubic-bezier(0.2, 0.6, 0.4, 1)" },
     );
