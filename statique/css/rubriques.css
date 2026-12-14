@@ -190,10 +190,10 @@
 
 /* ---- Le pied de page : une grille de six colonnes ---- */
 
-/* Fond noir, texte blanc, dans les deux modes (demande d'Anaïs du 14.12.2026) :
+/* Fond noir, texte rose, dans les deux modes (demandes d'Anaïs du 14.12.2026) :
    l'encre et le papier s'inversent dans le pied, ses filets suivent. */
 .pied {
-  --encre: #fff;
+  --encre: var(--rose);
   --papier: #000;
   position: relative;
   z-index: 1;
@@ -204,6 +204,18 @@
 
 .pied a {
   text-decoration: none;
+}
+
+/* Le texte rose sur le noir, avec le même grain léger que le bouton (demande d'Anaïs du 14.12.2026). */
+.pied::after {
+  position: absolute;
+  inset: 0;
+  background: var(--grain);
+  content: "";
+  image-rendering: pixelated;
+  mix-blend-mode: screen;
+  opacity: 0.1;
+  pointer-events: none;
 }
 
 @media (hover: hover) and (pointer: fine) {
