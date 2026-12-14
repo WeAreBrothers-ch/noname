@@ -68,7 +68,7 @@ export function gabaritDocument(d: DonneesDocument): string {
   const adresse = `${d.url}${ADRESSE_DE_LA_VUE[d.vue].slice(1)}`;
   const validite = d.valableJusquA === undefined ? "" : ` data-valable-jusqu-a="${d.valableJusquA.toISOString()}"`;
   return `<!DOCTYPE html>
-<html lang="fr-CH" data-vue="${d.vue}" data-theme="sombre">
+<html lang="fr-CH" data-vue="${d.vue}">
 <head>
 ${entete(d, titre, adresse)}
 </head>

@@ -46,12 +46,6 @@ describe("le mur ne clignote jamais plus de trois fois par seconde", () => {
     for (const taille of [2, 3]) assert.ok(pireBloc(touche, taille) <= CHANGEMENTS_PERMIS, `${pireBloc(touche, taille)} changements, blocs de ${taille}`);
     assert.equal(INTERVALLE_TOUCHER_MS, 1000);
   });
-
-  it("en mode clair aussi, sur le papier blanc, de l'allumage à la fin du programme", () => {
-    const clair = rejouer(DUREE_PROGRAMME, { clair: true });
-    assert.ok(pireBoule(clair.series) <= CHANGEMENTS_PERMIS, `${pireBoule(clair.series)} changements dans une seconde`);
-    for (const taille of [2, 3]) assert.ok(pireBloc(clair, taille) <= CHANGEMENTS_PERMIS, `${pireBloc(clair, taille)} changements, blocs de ${taille}`);
-  });
 });
 
 describe("le mur ne clignote jamais plus de trois fois par seconde sur la musique", () => {
@@ -72,14 +66,12 @@ describe("le mur ne clignote jamais plus de trois fois par seconde sur la musiqu
     assert.equal(joues.size, PROGRAMME_MUSICAL.length);
   });
 
-  it("de l'allumage à la fin du programme, sur une boule et sur des blocs, en mode sombre et en mode clair", () => {
-    for (const clair of [false, true]) {
-      const spectacle = rejouer(DUREE, { musique: { piste, bascules: [0] }, clair });
-      assert.ok(pireBoule(spectacle.series) <= CHANGEMENTS_PERMIS, `${pireBoule(spectacle.series)} changements dans une seconde`);
-      for (const taille of [2, 3]) {
-        const pire = pireBloc(spectacle, taille);
-        assert.ok(pire <= CHANGEMENTS_PERMIS, `${pire} changements dans une seconde, blocs de ${taille}`);
-      }
+  it("de l'allumage à la fin du programme, sur une boule et sur des blocs", () => {
+    const spectacle = rejouer(DUREE, { musique: { piste, bascules: [0] } });
+    assert.ok(pireBoule(spectacle.series) <= CHANGEMENTS_PERMIS, `${pireBoule(spectacle.series)} changements dans une seconde`);
+    for (const taille of [2, 3]) {
+      const pire = pireBloc(spectacle, taille);
+      assert.ok(pire <= CHANGEMENTS_PERMIS, `${pire} changements dans une seconde, blocs de ${taille}`);
     }
   });
 
@@ -108,10 +100,8 @@ describe("le mur ne clignote jamais plus de trois fois par seconde sur la musiqu
   it("même quand on coupe et remet la musique sans cesse en touchant le mur", () => {
     const bascules = Array.from({ length: 40 }, (_, n) => 2500 + n * 300);
     const touchers = Array.from({ length: 40 }, (_, n) => 2000 + n * 250);
-    for (const clair of [false, true]) {
-      const agite = rejouer(16, { touchers, musique: { piste, bascules }, clair });
-      assert.ok(pireBoule(agite.series) <= CHANGEMENTS_PERMIS, `${pireBoule(agite.series)} changements dans une seconde`);
-      for (const taille of [2, 3]) assert.ok(pireBloc(agite, taille) <= CHANGEMENTS_PERMIS, `${pireBloc(agite, taille)} changements, blocs de ${taille}`);
-    }
+    const agite = rejouer(16, { touchers, musique: { piste, bascules } });
+    assert.ok(pireBoule(agite.series) <= CHANGEMENTS_PERMIS, `${pireBoule(agite.series)} changements dans une seconde`);
+    for (const taille of [2, 3]) assert.ok(pireBloc(agite, taille) <= CHANGEMENTS_PERMIS, `${pireBloc(agite, taille)} changements, blocs de ${taille}`);
   });
 });

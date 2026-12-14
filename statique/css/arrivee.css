@@ -1,7 +1,7 @@
 /* La page d'arrivée (maquette d'Anaïs du 12.12.2026, gabarits/arrivee.ts) :
    une grille de huit colonnes, marges et gouttières de 20 px, en Helvetica
-   Neue grasse, noir sur blanc (mode clair) ou blanc sur noir (mode
-   sombre, avec la pastille). La pastille en haut à gauche ; l'adresse sur
+   blanc sur noir : le site est toujours sombre depuis le 14.12.2026 (le
+   mode clair est supprimé ; la pastille passe du rose au vert). La pastille en haut à gauche ; l'adresse sur
    la 4e colonne, les horaires à côté, sur la 7e ; en bas, l'e-mail sous
    l'adresse et Instagram sous les horaires. Le bouton NO NAME au milieu.
    Le mur de boules reste caché ici : il revient sur la page des infos. */
@@ -11,15 +11,10 @@
   --taille-moyenne: var(--taille-arrivee);
   --taille-info: max(1rem, calc(var(--taille-arrivee) * 0.72));
   --taille-texte: max(1rem, calc(var(--taille-arrivee) * 0.72));
-  --papier: #fff;
-  --encre: #000;
-  --gouttiere: 20px;
-  --taille-arrivee: clamp(1rem, 2.35vw, 2.25rem);
-}
-
-[data-theme="sombre"] {
   --papier: #000;
   --encre: #fff;
+  --gouttiere: 20px;
+  --taille-arrivee: clamp(1rem, 2.35vw, 2.25rem);
 }
 
 /* Tout le site prend le papier et l'encre de l'accueil (demande d'Anaïs du
@@ -83,7 +78,7 @@ body {
 }
 
 /* La pastille : un rond coupé en deux, moitié rose, moitié verte, cerclé
-   de noir (demandes d'Anaïs du 14.12.2026) ; la couleur du site est à
+   de blanc (demandes d'Anaïs du 14.12.2026) ; la couleur du site est à
    gauche, elle tourne d'un demi-tour quand on passe au vert. Fixe en haut
    à gauche, sur toutes les pages. */
 .pastille {
@@ -95,7 +90,7 @@ body {
   min-width: 1.75rem;
   aspect-ratio: 1;
   padding: 0;
-  border: 2px solid #000;
+  border: 2px solid var(--encre);
   border-radius: 50%;
   background: linear-gradient(90deg, #e85dc8 50%, #3fd47e 50%);
   color: var(--encre);
@@ -295,11 +290,6 @@ html:not(.avec-script) .pastille {
   }
 }
 
-/* En mode sombre, les boules sont noires et la bande garde ses couleurs. */
-[data-theme="sombre"] .boule {
-  --lisere-fonce: #5d616b;
-  --lisere-clair: #2c2f36;
-}
 
 
 /* Les variations des boules, tirées une fois pour toutes : l'angle de la bande
@@ -339,9 +329,8 @@ html:not(.avec-script) .pastille {
   opacity: 0.35;
 }
 
-/* Les infos, à l'encre du mode : titres et texte. Les signes du mélange
-   gardent leurs couleurs : sur le papier blanc, ils se posent comme de
-   l'encre (multiply) ; en mode sombre, comme de la lumière (screen). */
+/* Les infos, à l'encre (blanche) : titres et texte. Les signes du mélange
+   se posent comme de la lumière (screen). */
 .bloc,
 .bloc__titre {
   color: var(--encre);
@@ -363,9 +352,5 @@ html:not(.avec-script) .pastille {
 }
 
 .signes {
-  mix-blend-mode: multiply;
-}
-
-[data-theme="sombre"] .signes {
   mix-blend-mode: screen;
 }

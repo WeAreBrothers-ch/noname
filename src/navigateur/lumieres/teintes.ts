@@ -25,19 +25,8 @@ export const TEINTES: readonly Teinte[] = [
 /** La boule blanche des éclats, un blanc chaud d'ampoule. */
 export const BLANCHE: Teinte = { nom: "blanc", teinte: 95, clarte: 0.93, chroma: 0.012, classe: -1 };
 
-/** Le panneau noir bleuté qui porte les boules (mode sombre, et les tests des éclats). */
+/** Le panneau noir bleuté qui porte les boules : le site est toujours sombre (14.12.2026). */
 export const PANNEAU = "oklch(0.12 0.02 265)";
-/** En mode clair (la pastille, theme.ts), le panneau est le papier du site. */
-export const PANNEAU_CLAIR = "oklch(1 0 0)";
-
-/** Le mode de la page : le mur se redessine quand il change (mur.ts). */
-export function modeClair(): boolean {
-  return document.documentElement.dataset["theme"] !== "sombre";
-}
-
-export function panneau(): string {
-  return modeClair() ? PANNEAU_CLAIR : PANNEAU;
-}
 
 /** La teinte au rang donné, en tournant si le rang dépasse. */
 export function teinteAuRang(rang: number): Teinte {

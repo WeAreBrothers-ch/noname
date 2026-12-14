@@ -21,14 +21,11 @@ export const CHANGEMENTS_PERMIS = 7;
 const luminance = (clarte: number): number => clarte ** 3;
 const encoder = (y: number): number => y ** (1 / 2.2);
 const CLARTE_PANNEAU = Number(/oklch\(([\d.]+)/.exec(PANNEAU)?.[1] ?? "0");
-/** En mode clair, la boule éteinte est un verre presque blanc (boules.ts) : le pire cas, les teintes y sont les plus sombres. */
-const CLARTE_VERRE_CLAIR = 0.95;
-
-/** La couche posée comme poserBoule la pose, composée comme sur une toile (valeurs encodées), sur le fond du mode. */
-function luminanceDeBoule(sortie: Sortie, clair: boolean): number {
+/** La couche posée comme poserBoule la pose, composée comme sur une toile (valeurs encodées), sur le panneau sombre. */
+function luminanceDeBoule(sortie: Sortie): number {
   const { rang, opacite } = couleurDeLaBoule(sortie);
   const alpha = Math.min(1, Math.max(0, opacite));
-  const dessous = encoder(luminance(clair ? CLARTE_VERRE_CLAIR : CLARTE_PANNEAU));
+  const dessous = encoder(luminance(CLARTE_PANNEAU));
   return (dessous * (1 - alpha) + encoder(luminance(teinteAuRang(rang).clarte)) * alpha) ** 2.2;
 }
 
@@ -87,12 +84,10 @@ export interface Essai {
   readonly ecran?: readonly [number, number];
   /** La place du bouton NO NAME à cet instant (ms), en boules depuis le centre : il envoie ses rayons sur la musique. */
   readonly bouton?: (maintenant: number) => Source | null;
-  /** Le mode clair (papier blanc) au lieu du panneau sombre. */
-  readonly clair?: boolean;
 }
 
 /** Rejoue le mur (le cœur, puis le spectacle) et renvoie la luminance de chaque boule, image par image. */
-export function rejouer(secondes: number, { touchers = [], musique, appels = [], ecran = [1440, 820], bouton, clair = false }: Essai = {}): { series: number[][]; colonnes: number; rangees: number } {
+export function rejouer(secondes: number, { touchers = [], musique, appels = [], ecran = [1440, 820], bouton }: Essai = {}): { series: number[][]; colonnes: number; rangees: number } {
   const grille = construireGrille(ecran[0], ecran[1], 1);
   const spectacle = creerScene(0, false);
   const sortie = sortieEteinte();
@@ -124,7 +119,7 @@ export function rejouer(secondes: number, { touchers = [], musique, appels = [],
     spectacle.avancer(maintenant, grille);
     grille.boules.forEach((boule, rang) => {
       spectacle.etat(boule, maintenant, sortie, grille);
-      series[rang]?.push(luminanceDeBoule(sortie, clair));
+      series[rang]?.push(luminanceDeBoule(sortie));
     });
   }
   return { series, colonnes: grille.colonnes, rangees: grille.rangees };

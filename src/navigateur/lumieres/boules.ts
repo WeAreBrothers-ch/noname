@@ -4,7 +4,7 @@
    Le mur se compose ensuite en posant ces images case par case : rien n'est
    redessiné pendant qu'il tourne. */
 
-import { BLANCHE, modeClair, panneau, TEINTES, type Teinte } from "./teintes.ts";
+import { BLANCHE, PANNEAU, TEINTES, type Teinte } from "./teintes.ts";
 import type { Sortie } from "./types.ts";
 
 const TOUR = Math.PI * 2;
@@ -37,22 +37,8 @@ function tracerBoule(ctx: CanvasRenderingContext2D, l: number, h: number, marge 
 
 function dessinerFond(l: number, h: number): HTMLCanvasElement {
   const { image, ctx } = toile(l, h);
-  ctx.fillStyle = panneau();
+  ctx.fillStyle = PANNEAU;
   ctx.fillRect(0, 0, l, h);
-  if (modeClair()) {
-    /* Sur le papier blanc : un verre éteint gris très clair, cerclé d'un fin liseré gris, comme les boules d'Anaïs. */
-    tracerBoule(ctx, l, h);
-    const verre = ctx.createRadialGradient(l * 0.46, h * 0.4, 0, l * 0.46, h * 0.4, l * 0.5);
-    verre.addColorStop(0, oklch(0.99, 0.002, 265));
-    verre.addColorStop(0.75, oklch(0.95, 0.004, 265));
-    verre.addColorStop(1, oklch(0.88, 0.006, 265));
-    ctx.fillStyle = verre;
-    ctx.fill();
-    ctx.strokeStyle = oklch(0.68, 0.01, 265);
-    ctx.lineWidth = Math.max(1, l * 0.018);
-    ctx.stroke();
-    return image;
-  }
   const ombre = ctx.createRadialGradient(l / 2, h / 2, l * 0.4, l / 2, h / 2, l * 0.56);
   ombre.addColorStop(0, oklch(0.04, 0.01, 265, 0.95));
   ombre.addColorStop(1, oklch(0.04, 0.01, 265, 0));

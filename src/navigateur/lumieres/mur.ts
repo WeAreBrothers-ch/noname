@@ -11,7 +11,7 @@ import { dessinerBoules, poserBoule, type ImagesBoule } from "./boules.ts";
 import { bouleSousLePoint, construireGrille } from "./grille.ts";
 import { creerScene } from "./scene.ts";
 import { suivreLeMur, type Suiveurs } from "./suiveurs.ts";
-import { panneau } from "./teintes.ts";
+import { PANNEAU } from "./teintes.ts";
 import { sortieEteinte, type AppelMusique, type Cadence, type GrilleMur } from "./types.ts";
 
 /* La toile est dessinée un peu moins finement que l'écran puis agrandie :
@@ -66,7 +66,7 @@ export function demarrerMur(mur: HTMLElement, suiveurs: Suiveurs): MurAllume | n
     scene.viser(suivi.source(grille, toile.getBoundingClientRect()));
     scene.avancer(maintenant, grille);
     ctx.globalAlpha = 1;
-    ctx.fillStyle = panneau();
+    ctx.fillStyle = PANNEAU;
     ctx.fillRect(0, 0, toile.width, toile.height);
     const l = grille.cote * FINESSE;
     const h = grille.haut * FINESSE;
@@ -136,15 +136,6 @@ export function demarrerMur(mur: HTMLElement, suiveurs: Suiveurs): MurAllume | n
     }
   });
   remesurer.observe(mur);
-  /* La pastille change le mode : le panneau et le verre éteint se redessinent. */
-  new MutationObserver(() => {
-    try {
-      dessin = mesurer();
-      peindre(performance.now());
-    } catch (erreur) {
-      abandonner(erreur);
-    }
-  }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
   if (sonde !== null) remesurer.observe(sonde);
   document.addEventListener("visibilitychange", () => (document.hidden ? arreter() : planifier()));
   reduit.addEventListener("change", () => {
