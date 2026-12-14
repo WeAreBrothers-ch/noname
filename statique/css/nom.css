@@ -76,23 +76,24 @@
   pointer-events: none;
 }
 
-/* Au survol, une lumière suit la souris sur la gélule, et seulement là où
-   elle passe (demandes d'Anaïs du 14.12.2026) ; navigateur/nom.ts donne sa
-   place (--lumiere-x, --lumiere-y). */
+/* Au survol, et seulement quand la souris arrive sur le bouton, un éclat
+   de lumière traverse la gélule en biais, en 1,6 s (demandes d'Anaïs du
+   14.12.2026). Quand la souris part, il revient à sa place sans se voir. */
 .nom::after {
   position: absolute;
   inset: 0;
-  background: radial-gradient(
-    circle at var(--lumiere-x, 50%) var(--lumiere-y, 50%),
-    rgb(255 255 255 / 0.5) 0,
-    rgb(255 255 255 / 0.18) 9%,
-    transparent 22%
+  background: linear-gradient(
+    105deg,
+    transparent 30%,
+    rgb(255 255 255 / 0.08) 40%,
+    rgb(255 255 255 / 0.55) 50%,
+    rgb(255 255 255 / 0.08) 60%,
+    transparent 70%
   );
   content: "";
   mix-blend-mode: screen;
-  opacity: 0;
   pointer-events: none;
-  transition: opacity 250ms ease;
+  transform: translateX(-110%);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -102,7 +103,8 @@
     }
 
     .nom:hover::after {
-      opacity: 1;
+      transform: translateX(110%);
+      transition: transform 1600ms var(--ease-in-out);
     }
   }
 

@@ -104,6 +104,19 @@ body {
   rotate: 180deg;
 }
 
+/* Le même grain léger que les bandes et les cartes (demande d'Anaïs du 14.12.2026). */
+.pastille::after {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--grain);
+  content: "";
+  image-rendering: pixelated;
+  mix-blend-mode: soft-light;
+  opacity: 0.6;
+  pointer-events: none;
+}
+
 .pastille:focus-visible {
   outline: var(--filet) solid var(--encre);
   outline-offset: var(--filet);
