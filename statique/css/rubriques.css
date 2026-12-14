@@ -1,0 +1,306 @@
+/* Les infos sous l'accueil (gabarits/rubriques.ts), dans la disposition de
+   la version d'Anaïs du 07.12.2026, au style du site d'aujourd'hui :
+   Swissposters Medium, l'encre et le papier du mode (arrivee.css), le mur
+   de boules derrière. Les bandes défilent de droite à gauche, à l'encre ;
+   les filets aussi. Les tailles sont celles de la version du 07.12.2026. */
+
+:root {
+  --texte-geant: clamp(28px, 4.5vw + 4px, 65px);
+  --texte-grand: clamp(22px, 2.6vw + 6px, 40px);
+  --texte-heure: clamp(30px, 4.4vw + 4px, 64px);
+  --texte-pied: clamp(15px, 1.5vw + 7px, 25px);
+  --texte-bande: 22px;
+  --gris-image: color-mix(in oklch, var(--encre) 14%, var(--papier));
+}
+
+/* Les bandes et le pied vont d'un bord à l'autre de l'écran. */
+.infos .bande {
+  margin-inline: calc(-1 * var(--gouttiere));
+}
+
+/* ---- La bande qui défile ---- */
+
+.bande {
+  position: relative;
+  height: calc(var(--texte-bande) * 1.4);
+  overflow: hidden;
+  background: var(--encre);
+  color: var(--papier);
+  scroll-margin-top: calc(var(--gouttiere) * 5);
+}
+
+.bande__piste {
+  display: flex;
+  width: max-content;
+  height: 100%;
+  animation: defiler 18s linear infinite;
+}
+
+.bande__morceau {
+  display: flex;
+  align-items: center;
+}
+
+.bande__morceau span {
+  padding-right: 48px;
+  font-size: var(--texte-bande);
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+@keyframes defiler {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bande__piste {
+    animation: none;
+  }
+}
+
+/* ---- Les colonnes des soirées et des rendez-vous ---- */
+
+/* Chaque colonne partage les rangées de la grille (subgrid) : titre,
+   fréquence, image, horaires, lien. La plus haute des colonnes dicte la
+   hauteur de chaque rangée : les fréquences et les images commencent à la
+   même hauteur partout. */
+.rdv-grille {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(5, auto);
+  column-gap: var(--gouttiere);
+  padding: 40px 0 160px;
+}
+
+.rdv {
+  display: grid;
+  grid-row: span 5;
+  grid-template-rows: subgrid;
+  align-items: start;
+}
+
+.rdv__titre {
+  font-size: var(--texte-geant);
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+
+.rdv__frequence {
+  margin-top: 10px;
+  font-size: var(--texte-grand);
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.rdv__image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  margin-top: 24px;
+  background: var(--gris-image);
+  object-fit: cover;
+}
+
+/* La bannière de 26 minutes, très large : entière, centrée sur le fond gris. */
+.rdv__image--contenue {
+  object-fit: contain;
+}
+
+.rdv__horaires {
+  margin-top: 20px;
+}
+
+.rdv__horaires dt {
+  margin-top: 20px;
+  font-size: var(--texte-grand);
+  line-height: 1.1;
+}
+
+.rdv__horaires dd {
+  margin: 0;
+  font-size: var(--texte-heure);
+  line-height: 1.05;
+}
+
+.rdv__lien {
+  justify-self: start;
+  margin-top: 28px;
+  overflow-wrap: anywhere;
+  font-size: var(--texte-grand);
+  line-height: 1.1;
+}
+
+/* ---- Infos pratiques ---- */
+
+.pratique {
+  display: flex;
+  flex-direction: column;
+  gap: 100px;
+  padding: 48px 0 200px;
+}
+
+.pratique__ligne {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--gouttiere);
+}
+
+/* Un filet entre deux rubriques, au plus près du titre suivant ; aucun avant la première ni après la dernière. */
+.pratique__ligne + .pratique__ligne {
+  padding-top: 20px;
+  border-top: 3px solid var(--encre);
+}
+
+.pratique__titre {
+  font-size: var(--texte-geant);
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+
+.pratique__texte {
+  font-size: var(--texte-grand);
+  line-height: 1.2;
+  hyphens: manual;
+}
+
+/* ---- Le pied de page : une grille de six colonnes ---- */
+
+.pied {
+  position: relative;
+  z-index: 1;
+  padding: var(--gouttiere);
+  border-top: 3px solid var(--encre);
+  color: var(--encre);
+}
+
+.pied a {
+  text-decoration: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .pied a:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 0.08em;
+  }
+}
+
+.pied__haut {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  column-gap: var(--gouttiere);
+  align-items: start;
+}
+
+.pied__gauche {
+  grid-column: 1 / 4;
+}
+
+.pied__nav {
+  font-size: var(--texte-grand);
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+
+.pied__nav a {
+  white-space: nowrap;
+}
+
+.pied__adresse {
+  grid-column: 4;
+  grid-row: 1;
+  font-size: var(--texte-pied);
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+/* Le tableau des numéros et des horaires, sur les colonnes 5 et 6 ; les lignes reprennent ses colonnes (subgrid), les filets courent d'un bout à l'autre. */
+.pied__tableau {
+  grid-column: 5 / 7;
+  grid-row: 1;
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  justify-content: space-between;
+  column-gap: 12px;
+  font-size: var(--texte-pied);
+  line-height: 1.2;
+}
+
+.pied__ligne {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  padding: 0 0 6px;
+  border-bottom: 3px solid var(--encre);
+  white-space: nowrap;
+}
+
+.pied__ligne + .pied__ligne {
+  padding-top: 6px;
+}
+
+.pied__ligne > :last-child {
+  justify-self: end;
+}
+
+.pied__bas {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 64px;
+  font-size: 10px;
+}
+
+/* Le tableau ne tient sur deux colonnes que sur un grand écran : en dessous, il passe sous l'adresse, sur les colonnes 4 à 6. */
+@media (max-width: 1419px) {
+  .pied__tableau {
+    grid-column: 4 / 7;
+    grid-row: 2;
+    margin-top: 24px;
+  }
+}
+
+/* ---- Téléphone ---- */
+
+@media (max-width: 760px) {
+  .rdv-grille {
+    grid-template-columns: 1fr;
+    grid-template-rows: none;
+    row-gap: 64px;
+    padding-bottom: 96px;
+  }
+
+  .rdv {
+    display: flex;
+    flex-direction: column;
+    grid-row: auto;
+  }
+
+  .pratique {
+    gap: 56px;
+    padding-bottom: 120px;
+  }
+
+  .pratique__ligne {
+    grid-template-columns: 1fr;
+  }
+
+  .pratique__ligne + .pratique__ligne {
+    padding-top: 16px;
+  }
+
+  .pied__haut {
+    grid-template-columns: 1fr;
+    row-gap: 32px;
+  }
+
+  .pied__gauche,
+  .pied__adresse,
+  .pied__tableau {
+    grid-column: 1;
+    grid-row: auto;
+    margin-top: 0;
+  }
+}

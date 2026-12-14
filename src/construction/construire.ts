@@ -10,13 +10,12 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { prochaineNuit, soireesAVenir, soireesPassees } from "../commun/calendrier.ts";
 import { phraseProchaineNuit } from "../commun/prochaine-nuit.ts";
-import type { ContenuClub, Nuit } from "../commun/types.ts";
+import type { ContenuClub } from "../commun/types.ts";
 import { ADRESSE_DE_LA_VUE, type Vue } from "../commun/vues.ts";
+import { existsSync } from "node:fs";
 import { gabaritArrivee } from "./gabarits/arrivee.ts";
-import { blocsArchives, piecesArchives } from "./gabarits/archives.ts";
-import { rendreLesBlocs, type Morceau } from "./gabarits/bloc.ts";
-import { blocAppeler, blocEcrire, blocInstagram, blocOuvert, blocReserver, blocsVenir } from "./gabarits/blocs-club.ts";
-import { blocNuit, blocsRendezVous, blocsSoirees } from "./gabarits/blocs-nuits.ts";
+import { gabaritPied, gabaritRubriques, IMAGES_RENDEZ_VOUS, type ImageLocale } from "./gabarits/rubriques.ts";
+import { piecesArchives } from "./gabarits/archives.ts";
 import { donneesStructurees } from "./gabarits/donnees-structurees.ts";
 import { gabaritDocument } from "./gabarits/document.ts";
 import { gabaritIntrouvable } from "./gabarits/introuvable.ts";
@@ -62,21 +61,18 @@ function description(contenu: ContenuClub, vue: Vue): string {
   return `Prochaine nuit, soirées, rendez-vous, horaires d’ouverture, adresse et réservations du No Name, ${rue}, ${ville}.`;
 }
 
-/** Les blocs dans l'ordre de lecture : la prochaine nuit d'abord, les archives en dernier. */
-function lesBlocs(contenu: ContenuClub, nuit: Nuit | undefined, maintenant: Date): string {
-  const { reglages } = contenu;
-  const pieces = piecesArchives(soireesPassees(contenu.soirees, maintenant), contenu.archives);
-  const presents = <T>(liste: readonly (T | undefined)[]): T[] => liste.filter((element): element is T => element !== undefined);
-  const morceaux: Morceau[] = [
-    ...presents([nuit === undefined ? undefined : blocNuit(nuit, maintenant), blocReserver(reglages), blocInstagram(reglages)]),
-    ...blocsSoirees(soireesAVenir(contenu.soirees, maintenant)),
-    ...blocsRendezVous(contenu.rendezVous, maintenant),
-    ...presents([blocOuvert(reglages)]),
-    ...blocsVenir(reglages),
-    ...presents([blocAppeler(reglages), blocEcrire(reglages)]),
-    ...blocsArchives(pieces),
-  ];
-  return rendreLesBlocs(morceaux);
+/** Les images des rendez-vous déposées dans statique/images/<id>.webp (version du 07.12.2026). */
+function imagesLocales(): ReadonlyMap<string, ImageLocale> {
+  const images = new Map<string, ImageLocale>();
+  for (const [id, image] of Object.entries(IMAGES_RENDEZ_VOUS)) {
+    if (existsSync(join(RACINE, "statique", "images", `${id}.webp`))) images.set(id, { ...image, url: `/images/${id}.webp` });
+  }
+  return images;
+}
+
+/** Sous l'accueil : les soirées à venir, les rendez-vous et les infos pratiques, dans la disposition du 07.12.2026. */
+function lesBlocs(contenu: ContenuClub, maintenant: Date): string {
+  return gabaritRubriques(soireesAVenir(contenu.soirees, maintenant), contenu.rendezVous, contenu.reglages, imagesLocales());
 }
 
 function rapportMusique(musique: MusiqueDuSite | undefined): string {
@@ -94,7 +90,8 @@ export async function construire({ maintenant, env, dossierContenu, dossierMusiq
     url,
     phrase: phraseProchaineNuit(nuit),
     ...(nuit === undefined ? {} : { valableJusquA: nuit.fin }),
-    blocs: lesBlocs(contenu, nuit, maintenant),
+    blocs: lesBlocs(contenu, maintenant),
+    pied: gabaritPied(reglages),
     arrivee: gabaritArrivee(reglages),
     son: gabaritSon(musique === undefined ? undefined : adressesMusique(musique)),
     jsonLd: donneesStructurees(reglages, aVenir, url),
