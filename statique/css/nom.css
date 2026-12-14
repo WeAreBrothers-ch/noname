@@ -77,7 +77,8 @@
 }
 
 /* Au survol, et seulement quand la souris arrive sur le bouton, un éclat
-   de lumière traverse la gélule en biais, en 1,6 s (demandes d'Anaïs du
+   de lumière traverse la gélule en biais : il part tout près du bord, entre
+   aussitôt, puis glisse lentement, en 2,2 s (demandes d'Anaïs du
    14.12.2026). Quand la souris part, il revient à sa place sans se voir. */
 .nom::after {
   position: absolute;
@@ -93,7 +94,7 @@
   content: "";
   mix-blend-mode: screen;
   pointer-events: none;
-  transform: translateX(-110%);
+  transform: translateX(-70%);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -103,8 +104,8 @@
     }
 
     .nom:hover::after {
-      transform: translateX(110%);
-      transition: transform 1600ms var(--ease-in-out);
+      transform: translateX(70%);
+      transition: transform 2200ms cubic-bezier(0.2, 0.6, 0.4, 1);
     }
   }
 
