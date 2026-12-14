@@ -7,7 +7,7 @@
 const ETOILE = "M0 -40 C0.6 -9 1.8 -2.5 34 0 C1.8 2.5 0.6 9 0 40 C-0.6 9 -1.8 2.5 -34 0 C-1.8 -2.5 -0.6 -9 0 -40 Z";
 const SVG = "http://www.w3.org/2000/svg";
 /** La distance (px) que la souris parcourt entre deux étoiles. */
-const PAS = 18;
+const PAS = 26;
 const VIE_MS = 700;
 const MAX = 24;
 
@@ -27,7 +27,7 @@ export function initEtoiles(): void {
   }, { passive: true });
 
   function poser(x: number, y: number): void {
-    const taille = 9 + Math.random() * 9;
+    const taille = 18 + Math.random() * 14;
     const etoile = document.createElementNS(SVG, "svg");
     etoile.setAttribute("class", "etoile");
     etoile.setAttribute("viewBox", "-40 -40 80 80");
