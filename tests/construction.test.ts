@@ -69,7 +69,7 @@ describe("construction du site", () => {
 
   it("dispose les infos comme la version du 07.12.2026 : les soirées, les rendez-vous, les infos pratiques, chacun sous sa bande, puis le pied de page", () => {
     const debut = infos.indexOf("<main");
-    const reperes = ['id="soirees"', 'id="soiree-proche"', 'id="rendez-vous"', ">Salsa Night<", 'id="infos-pratiques"', ">Objets trouvés<", ">Réservation<br>de table<", ">Âge et accès<", '<footer class="pied">'];
+    const reperes = ['id="soirees"', 'id="soiree-proche"', 'id="rendez-vous"', ">Salsa Night<", 'id="infos-pratiques"', ">Objets trouvés<", ">Réservation <br>de table<", ">Âge et accès<", '<footer class="pied">'];
     const places = reperes.map((repere) => infos.indexOf(repere, debut));
     assert.ok(places.every((place) => place > 0), `absent : ${reperes.filter((_, rang) => (places[rang] ?? -1) < 0).join(", ")}`);
     assert.deepEqual([...places].sort((a, b) => a - b), places);

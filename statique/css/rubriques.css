@@ -182,6 +182,12 @@
   letter-spacing: -0.01em;
 }
 
+/* Un numéro de téléphone ne se coupe jamais en deux (demande d'Anaïs du 14.12.2026). */
+.pratique__texte a[href^="tel:"],
+.pied a[href^="tel:"] {
+  white-space: nowrap;
+}
+
 .pratique__texte {
   font-size: var(--texte-grand);
   line-height: 1.2;
@@ -322,6 +328,21 @@
 
   .pratique__ligne {
     grid-template-columns: 1fr;
+  }
+
+  /* Sur un téléphone, chaque titre tient sur une ligne, et le texte prend un
+     peu plus de largeur (demande d'Anaïs du 14.12.2026). */
+  .pratique__titre {
+    font-size: min(var(--texte-geant), 8.4vw);
+    white-space: nowrap;
+  }
+
+  .pratique__titre br {
+    display: none;
+  }
+
+  .pratique__texte {
+    margin-right: calc(-0.5 * var(--gouttiere));
   }
 
   .pratique__ligne + .pratique__ligne {

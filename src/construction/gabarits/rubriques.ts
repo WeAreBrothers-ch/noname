@@ -114,7 +114,7 @@ function infosPratiques(reglages: Reglages): string {
     [["Âge et accès"], texteClub("Tous les événements du No Name sont accessibles uniquement aux personnes de + 21 ans. Des contrôles d’âge sont opérés à l’entrée. Merci de vous munir d’un document officiel (carte d’identité, passeport). Les documents imprimés ne sont pas acceptés.")],
   ];
   return `<div class="pratique">
-${rubriques.map(([titre, texte]) => `<section class="pratique__ligne"><h3 class="pratique__titre">${titre.map(texteClub).join("<br>")}</h3><p class="pratique__texte">${texte}</p></section>`).join("\n")}
+${rubriques.map(([titre, texte]) => `<section class="pratique__ligne"><h3 class="pratique__titre">${titre.map(texteClub).join(" <br>")}</h3><p class="pratique__texte">${texte}</p></section>`).join("\n")}
 </div>`;
 }
 
