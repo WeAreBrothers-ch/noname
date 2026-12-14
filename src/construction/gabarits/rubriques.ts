@@ -4,7 +4,7 @@
    à gauche ») : une bande qui défile, puis les soirées à venir s'il y en a,
    une colonne chacune ; la bande « NOS RENDEZ-VOUS » et une colonne par
    rendez-vous (titre, fréquence, horaires, lien), chacun sur sa carte
-   noire arrondie au texte blanc (demandes du 14.12.2026, sans les affiches), alignées d'une
+   rose arrondie au texte noir (demandes du 14.12.2026, sans les affiches), alignées d'une
    colonne à l'autre ; la bande « INFOS PRATIQUES » et trois rubriques, le
    titre à gauche, le texte à droite, séparées d'un filet ; enfin le pied
    de page sur une grille de six colonnes (liens, adresse, numéros et

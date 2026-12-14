@@ -15,7 +15,6 @@
   max-width: 100%;
   height: calc(var(--haut) * 2);
   margin-top: calc(var(--haut) / 2);
-  --rose-nom: #e85dc8;
   overflow: hidden;
   border-radius: 999px;
   background: var(--gelule, #000);
@@ -43,7 +42,7 @@
   height: 100%;
   max-width: none;
   overflow: visible;
-  fill: var(--rose-nom);
+  fill: var(--rose);
   pointer-events: none;
 }
 
@@ -62,6 +61,19 @@
   outline: var(--filet) solid currentColor;
   outline-offset: var(--filet);
   color: var(--encre, #000);
+}
+
+/* Un grain léger sur la gélule (demande d'Anaïs du 14.12.2026). */
+.nom::before {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: var(--grain);
+  content: "";
+  image-rendering: pixelated;
+  mix-blend-mode: screen;
+  opacity: 0.1;
+  pointer-events: none;
 }
 
 /* Au survol, un éclat de lumière traverse la gélule en biais, comme sur

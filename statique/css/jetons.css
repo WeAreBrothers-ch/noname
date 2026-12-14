@@ -42,6 +42,10 @@
 }
 
 :root {
+  /* Le rose du bouton NO NAME, des bandes et des cartes (maquette d'Anaïs du 14.12.2026). */
+  --rose: #e85dc8;
+  /* Le grain léger posé sur ces éléments roses et sur le bouton. */
+  --grain: url("../grain.png") 0 0 / 160px 160px;
   /* Couleurs fixes */
   --nuit: #040404;
   --blanc: oklch(0.94 0.004 95);

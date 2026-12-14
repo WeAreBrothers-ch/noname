@@ -10,8 +10,8 @@
   --texte-heure: clamp(30px, 4.4vw + 4px, 64px);
   --texte-pied: clamp(15px, 1.5vw + 7px, 25px);
   --texte-bande: 22px;
-  --carte: #000;
-  --carte-encre: #fff;
+  --carte: var(--rose);
+  --carte-encre: #000;
   --carte-arrondi: 24px;
 }
 
@@ -26,9 +26,23 @@
   position: relative;
   height: calc(var(--texte-bande) * 1.4);
   overflow: hidden;
-  background: var(--encre);
-  color: var(--papier);
+  background: var(--rose);
+  color: #000;
   scroll-margin-top: calc(var(--gouttiere) * 5);
+}
+
+/* Les bandes et les cartes, roses au texte noir dans les deux modes, avec
+   un grain léger par-dessus (demande d'Anaïs du 14.12.2026). */
+.bande::after,
+.rdv::after {
+  position: absolute;
+  inset: 0;
+  background: var(--grain);
+  content: "";
+  image-rendering: pixelated;
+  mix-blend-mode: soft-light;
+  opacity: 0.55;
+  pointer-events: none;
 }
 
 .bande__piste {
@@ -65,7 +79,7 @@
 
 /* ---- Les colonnes des soirées et des rendez-vous ---- */
 
-/* Chaque rendez-vous est une carte noire arrondie, au texte blanc, dans
+/* Chaque rendez-vous est une carte rose arrondie, au texte noir, dans
    les deux modes. Les cartes partagent les rangées de la grille (subgrid) :
    titre, fréquence, horaires, lien. La plus haute dicte la hauteur de
    chaque rangée : tout commence à la même hauteur d'une carte à l'autre. */
@@ -83,6 +97,8 @@
   grid-template-rows: subgrid;
   align-items: start;
   padding: var(--gouttiere) var(--gouttiere) calc(var(--gouttiere) * 1.5);
+  position: relative;
+  overflow: hidden;
   border-radius: var(--carte-arrondi);
   background: var(--carte);
   color: var(--carte-encre);
