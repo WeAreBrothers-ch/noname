@@ -1,7 +1,8 @@
 /* Le gros bouton NO NAME, au milieu de la page d'arrivée (maquette d'Anaïs
    du 12.12.2026) : une gélule noire (dans les deux modes), le nom en
-   Archivo Extra Bold (depuis le 14.12.2026), entre deux
-   étoiles, en blanc (l'effet chromatique irisé est retiré le 14.12.2026). Il mène à la page des infos ; sur elle, il ramène
+   Archivo Extra Bold italique, très condensé (resserré encore à 78 %), en
+   rose, une étoile accrochée en bas à gauche du N, l'autre en haut à
+   droite du E (maquette d'Anaïs du 14.12.2026). Il mène à la page des infos ; sur elle, il ramène
    à l'accueil. Le nom lisible par les lecteurs d'écran est dans le texte,
    le dessin est caché pour eux. */
 
@@ -15,9 +16,9 @@ const ETOILE = "M0 -40 C0.6 -9 1.8 -2.5 34 0 C1.8 2.5 0.6 9 0 40 C-0.6 9 -1.8 2.
 
 const DESSIN = `<svg class="nom__dessin" viewBox="0 0 698 213" aria-hidden="true" focusable="false">
 <g>
-<path d="${ETOILE}" transform="translate(126 106)"/>
-<text class="nom__texte" x="349" y="146" text-anchor="middle">NO NAME</text>
-<path d="${ETOILE}" transform="translate(587 104)"/>
+<g transform="translate(349 0) scale(0.78 1) translate(-349 0)"><text class="nom__texte" x="349" y="147" text-anchor="middle">NO NAME</text></g>
+<path d="${ETOILE}" transform="translate(202 152)"/>
+<path d="${ETOILE}" transform="translate(511 67)"/>
 </g>
 </svg>`;
 

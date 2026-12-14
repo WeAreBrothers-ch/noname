@@ -15,6 +15,8 @@
   max-width: 100%;
   height: calc(var(--haut) * 2);
   margin-top: calc(var(--haut) / 2);
+  --rose-nom: #e85dc8;
+  overflow: hidden;
   border-radius: 999px;
   background: var(--gelule, #000);
   color: transparent;
@@ -41,18 +43,19 @@
   height: 100%;
   max-width: none;
   overflow: visible;
-  fill: #fff;
+  fill: var(--rose-nom);
   pointer-events: none;
 }
 
-/* Le nom en Archivo, la police du site, en italique un peu condensée
-   (demandes d'Anaïs du 14.12.2026). */
+/* Le nom en Archivo, la police du site, en italique très condensée, rose
+   (maquette d'Anaïs du 14.12.2026). */
 .nom__texte {
   font-family: var(--police);
-  font-size: 84px;
+  font-size: 118px;
   font-style: italic;
   font-weight: 800;
-  font-stretch: 85%;
+  font-stretch: 62%;
+  font-variation-settings: "wdth" 62, "wght" 800;
 }
 
 .nom:focus-visible {
@@ -61,10 +64,34 @@
   color: var(--encre, #000);
 }
 
+/* Au survol, un éclat de lumière traverse la gélule en biais, comme sur
+   du vernis (demande d'Anaïs du 14.12.2026 : « un effet de shine »). */
+.nom::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    transparent 30%,
+    rgb(255 255 255 / 0.08) 40%,
+    rgb(255 255 255 / 0.55) 50%,
+    rgb(255 255 255 / 0.08) 60%,
+    transparent 70%
+  );
+  content: "";
+  mix-blend-mode: screen;
+  pointer-events: none;
+  transform: translateX(-110%);
+}
+
 @media (prefers-reduced-motion: no-preference) {
   @media (hover: hover) and (pointer: fine) {
     .nom:hover {
       transform: scale(1.02);
+    }
+
+    .nom:hover::after {
+      transform: translateX(110%);
+      transition: transform 900ms var(--ease-out);
     }
   }
 
