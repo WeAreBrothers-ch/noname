@@ -54,7 +54,7 @@ describe("le tirage du mélange", () => {
 
   it("prend ses signes dans la machine à écrire du club, et ses teintes dans le mur", () => {
     assert.deepEqual([...SIGNES], ["!", "?", "#", "*", "/", "«", "»", "-"]);
-    assert.equal(NOMBRE_DE_TEINTES, 6);
+    assert.equal(NOMBRE_DE_TEINTES, 4);
     const frappes = tirerLesFrappes(LETTRES, hasardAGraine(3));
     assert.ok(frappes.length > 0);
     for (const frappe of frappes) {

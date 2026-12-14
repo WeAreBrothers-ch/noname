@@ -23,9 +23,8 @@
 }
 
 /* Tout le site prend le papier et l'encre de l'accueil (demande d'Anaïs du
-   14.12.2026) : le mur de boules irisées reste derrière la page des infos,
-   l'ancien mur de verre sombre est caché (il sert encore à caler
-   l'escalier des infos sur sa grille). */
+   14.12.2026). Derrière, le mur de boules du début, qui réagit à la musique
+   (mur.css, lumieres/), posé sur le papier, en quatre couleurs calmes. */
 html,
 body {
   background: var(--papier);
@@ -33,9 +32,18 @@ body {
   scrollbar-color: var(--encre) var(--papier);
 }
 
-.grand-mur,
 [data-vue="accueil"] .son {
   visibility: hidden;
+}
+
+.grand-mur {
+  background: var(--papier);
+  --lumiere-sur-les-infos: 0.35;
+}
+
+/* Les boules irisées (12.12.2026) ne sont plus dans la page. */
+.mur-irise {
+  display: none;
 }
 
 /* Le premier écran : la page d'arrivée défile avec la page, les infos viennent dessous. */

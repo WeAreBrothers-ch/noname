@@ -1,8 +1,10 @@
-/* Les couleurs de fête du mur, choisies par Eliott le 04.12.2026 (« enlève
-   le orange, mets des couleurs plus festives ») : ni orange ni jaune, qui
-   viraient au brun dans le grain. Elles sont prises dans les teintes du mur
-   (jetons.css) et poussées au plus vif. « classe » est la teinte du site
-   (teinte-N) que reprennent le bouton NO NAME et le bouton Son. */
+/* Les couleurs du mur : un entre-deux entre les couleurs de fête d'Eliott
+   (04.12.2026 : bleu électrique, rose vif, magenta, turquoise, rouge, vert)
+   et les boules irisées pastel d'Anaïs (12.12.2026), à sa demande du
+   14.12.2026 : « calmons un peu les couleurs », trois ou quatre couleurs en
+   tout, une seule par boule à la fois (boules.ts). « classe » est la
+   teinte du site (teinte-N, jetons.css) que reprennent les signes posés sur
+   les infos et le bouton Son. */
 
 export interface Teinte {
   readonly nom: string;
@@ -13,19 +15,29 @@ export interface Teinte {
 }
 
 export const TEINTES: readonly Teinte[] = [
-  { nom: "bleu électrique", teinte: 266.5, clarte: 0.42, chroma: 0.2, classe: 3 },
-  { nom: "rose vif", teinte: 354.1, clarte: 0.6, chroma: 0.24, classe: 5 },
-  { nom: "magenta", teinte: 325, clarte: 0.55, chroma: 0.26, classe: 4 },
-  { nom: "turquoise", teinte: 200, clarte: 0.72, chroma: 0.14, classe: 1 },
-  { nom: "rouge", teinte: 22.7, clarte: 0.56, chroma: 0.22, classe: 6 },
-  { nom: "vert émeraude", teinte: 152.6, clarte: 0.64, chroma: 0.19, classe: 0 },
+  /* Clartés voisines (0,68 à 0,72) : une boule qui change de couleur ne change presque pas de lumière (WCAG 2.3.1, tests/lumieres-eclats.test.ts). */
+  { nom: "bleu", teinte: 250, clarte: 0.68, chroma: 0.12, classe: 3 },
+  { nom: "rose", teinte: 355, clarte: 0.72, chroma: 0.12, classe: 5 },
+  { nom: "lavande", teinte: 300, clarte: 0.68, chroma: 0.12, classe: 4 },
+  { nom: "menthe", teinte: 168, clarte: 0.72, chroma: 0.1, classe: 0 },
 ];
 
 /** La boule blanche des éclats, un blanc chaud d'ampoule. */
 export const BLANCHE: Teinte = { nom: "blanc", teinte: 95, clarte: 0.93, chroma: 0.012, classe: -1 };
 
-/** Le panneau noir bleuté qui porte les boules. */
+/** Le panneau noir bleuté qui porte les boules (mode sombre, et les tests des éclats). */
 export const PANNEAU = "oklch(0.12 0.02 265)";
+/** En mode clair (la pastille, theme.ts), le panneau est le papier du site. */
+export const PANNEAU_CLAIR = "oklch(1 0 0)";
+
+/** Le mode de la page : le mur se redessine quand il change (mur.ts). */
+export function modeClair(): boolean {
+  return document.documentElement.dataset["theme"] !== "sombre";
+}
+
+export function panneau(): string {
+  return modeClair() ? PANNEAU_CLAIR : PANNEAU;
+}
 
 /** La teinte au rang donné, en tournant si le rang dépasse. */
 export function teinteAuRang(rang: number): Teinte {

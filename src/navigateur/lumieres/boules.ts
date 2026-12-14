@@ -4,7 +4,7 @@
    Le mur se compose ensuite en posant ces images case par case : rien n'est
    redessiné pendant qu'il tourne. */
 
-import { BLANCHE, PANNEAU, TEINTES, type Teinte } from "./teintes.ts";
+import { BLANCHE, modeClair, panneau, TEINTES, type Teinte } from "./teintes.ts";
 import type { Sortie } from "./types.ts";
 
 const TOUR = Math.PI * 2;
@@ -37,8 +37,22 @@ function tracerBoule(ctx: CanvasRenderingContext2D, l: number, h: number, marge 
 
 function dessinerFond(l: number, h: number): HTMLCanvasElement {
   const { image, ctx } = toile(l, h);
-  ctx.fillStyle = PANNEAU;
+  ctx.fillStyle = panneau();
   ctx.fillRect(0, 0, l, h);
+  if (modeClair()) {
+    /* Sur le papier blanc : un verre éteint gris très clair, cerclé d'un fin liseré gris, comme les boules d'Anaïs. */
+    tracerBoule(ctx, l, h);
+    const verre = ctx.createRadialGradient(l * 0.46, h * 0.4, 0, l * 0.46, h * 0.4, l * 0.5);
+    verre.addColorStop(0, oklch(0.99, 0.002, 265));
+    verre.addColorStop(0.75, oklch(0.95, 0.004, 265));
+    verre.addColorStop(1, oklch(0.88, 0.006, 265));
+    ctx.fillStyle = verre;
+    ctx.fill();
+    ctx.strokeStyle = oklch(0.68, 0.01, 265);
+    ctx.lineWidth = Math.max(1, l * 0.018);
+    ctx.stroke();
+    return image;
+  }
   const ombre = ctx.createRadialGradient(l / 2, h / 2, l * 0.4, l / 2, h / 2, l * 0.56);
   ombre.addColorStop(0, oklch(0.04, 0.01, 265, 0.95));
   ombre.addColorStop(1, oklch(0.04, 0.01, 265, 0));
@@ -139,10 +153,23 @@ function poser(ctx: CanvasRenderingContext2D, image: HTMLCanvasElement | undefin
 }
 
 /**
- * Une case : le fond, la teinte a, la teinte b mélangée par-dessus, le
- * blanc, puis les reflets.
- * Les parts sont calculées pour que la somme donne exactement le niveau
- * voulu de chaque teinte.
+ * La couleur d'une boule et sa force, à un instant : une seule des deux
+ * teintes du tableau, celle qui domine, jamais un mélange. Les quatre
+ * teintes ont presque la même clarté (teintes.ts) : passer de l'une à
+ * l'autre ne fait pas sursauter la lumière.
+ */
+export function couleurDeLaBoule(sortie: Sortie): { readonly rang: number; readonly opacite: number } {
+  return {
+    rang: sortie.melange >= 0.5 ? sortie.b : sortie.a,
+    opacite: Math.min(1, Math.max(sortie.niveau, sortie.blanc)),
+  };
+}
+
+/**
+ * Une case : le fond, puis une seule couleur à la fois (demande d'Anaïs du
+ * 14.12.2026) : celle des deux teintes qui domine, jamais un mélange. Les
+ * éclats blancs des tableaux allument la boule plus fort dans sa couleur,
+ * au lieu de la blanchir : le mur garde ses quatre couleurs. Puis les reflets.
  */
 export function poserBoule(
   ctx: CanvasRenderingContext2D, images: ImagesBoule, px: number, py: number, l: number, h: number,
@@ -150,11 +177,8 @@ export function poserBoule(
 ): void {
   ctx.globalAlpha = 1;
   ctx.drawImage(images.fond, px, py, l, h);
-  const partB = sortie.niveau * sortie.melange;
-  const partA = sortie.melange > 0.999 ? 0 : (sortie.niveau * (1 - sortie.melange)) / (1 - partB);
-  poser(ctx, images.couleurs[sortie.a], partA, px, py, l, h);
-  poser(ctx, images.couleurs[sortie.b], partB, px, py, l, h);
-  poser(ctx, images.blanche, sortie.blanc, px, py, l, h);
+  const { rang, opacite } = couleurDeLaBoule(sortie);
+  poser(ctx, images.couleurs[rang], opacite, px, py, l, h);
   ctx.globalAlpha = 1;
   ctx.drawImage(images.reflets, px, py, l, h);
 }
