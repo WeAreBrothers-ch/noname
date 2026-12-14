@@ -15,6 +15,13 @@ export function initNom(envoyer: (x: number, y: number) => void): void {
   nom.addEventListener("pointerenter", (evenement) => {
     if (evenement.pointerType === "mouse") depuisLeBouton();
   });
+  /* La lumière du survol suit la souris (nom.css). */
+  nom.addEventListener("pointermove", (evenement) => {
+    if (evenement.pointerType !== "mouse") return;
+    const cadre = nom.getBoundingClientRect();
+    nom.style.setProperty("--lumiere-x", `${(((evenement.clientX - cadre.left) / cadre.width) * 100).toFixed(1)}%`);
+    nom.style.setProperty("--lumiere-y", `${(((evenement.clientY - cadre.top) / cadre.height) * 100).toFixed(1)}%`);
+  });
   nom.addEventListener("focus", () => {
     if (nom.matches(":focus-visible")) depuisLeBouton();
   });
