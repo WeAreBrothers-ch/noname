@@ -146,8 +146,18 @@
 
 /* Un filet entre deux rubriques, au plus près du titre suivant ; aucun avant la première ni après la dernière. */
 .pratique__ligne + .pratique__ligne {
+  position: relative;
   padding-top: 20px;
-  border-top: 3px solid var(--encre);
+}
+
+/* Le filet court d'un bord à l'autre de la fenêtre, fin (demande d'Anaïs du 14.12.2026). */
+.pratique__ligne + .pratique__ligne::before {
+  position: absolute;
+  top: 0;
+  left: calc(-1 * var(--gouttiere));
+  right: calc(-1 * var(--gouttiere));
+  border-top: 1.5px solid var(--encre);
+  content: "";
 }
 
 .pratique__titre {
@@ -234,7 +244,7 @@
   grid-column: 1 / -1;
   grid-template-columns: subgrid;
   padding: 0 0 6px;
-  border-bottom: 3px solid var(--encre);
+  border-bottom: 1.5px solid var(--encre);
   white-space: nowrap;
 }
 

@@ -5,7 +5,7 @@
    un lien texte ou sur le bouton NO NAME, chaque lettre devient une lettre
    ou un signe tiré au hasard, dans une couleur des boules, plusieurs fois
    de suite, puis retrouve sa vraie lettre, de gauche à droite, en un peu
-   plus d'une demi-seconde. Dans un lien, chaque lettre garde sa largeur :
+   plus d'une seconde. Dans un lien, chaque lettre garde sa largeur :
    le texte autour ne bouge pas. Le nom du lien reste lisible pour les
    lecteurs d'écran (aria-label le temps de l'effet), et rien ne se passe
    quand le système demande de réduire les animations. */
@@ -13,11 +13,11 @@
 import { TEINTES } from "./lumieres/teintes.ts";
 
 const CARACTERES = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!?#*/%&@+=<>«»$§";
-/** Une nouvelle frappe toutes les 55 ms. */
-const RYTHME = 55;
-/** La première lettre se pose après 180 ms, la dernière vers 650 ms. */
-const DEBUT = 180;
-const ETALEMENT = 470;
+/** Une nouvelle frappe toutes les 90 ms (ralenti le 14.12.2026). */
+const RYTHME = 90;
+/** La première lettre se pose après 320 ms, la dernière vers 1,2 s. */
+const DEBUT = 320;
+const ETALEMENT = 850;
 const LIENS = "a:not(.nom)";
 
 function auHasard<T>(liste: readonly T[]): T | undefined {
