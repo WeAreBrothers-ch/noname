@@ -90,22 +90,6 @@ function dessinerCouleur(l: number, h: number, { teinte, clarte, chroma }: Teint
   return image;
 }
 
-function reflet(ctx: CanvasRenderingContext2D, x: number, y: number, rx: number, ry: number, opacite: number): void {
-  ctx.save();
-  ctx.translate(x, y);
-  ctx.scale(1, ry / rx);
-  const degrade = ctx.createRadialGradient(0, 0, 0, 0, 0, rx);
-  degrade.addColorStop(0, oklch(0.99, 0, 0, opacite));
-  degrade.addColorStop(0.25, oklch(0.99, 0, 0, opacite));
-  degrade.addColorStop(0.55, oklch(0.99, 0, 0, opacite * 0.55));
-  degrade.addColorStop(1, oklch(0.99, 0, 0, 0));
-  ctx.fillStyle = degrade;
-  ctx.beginPath();
-  ctx.arc(0, 0, rx, 0, TOUR);
-  ctx.fill();
-  ctx.restore();
-}
-
 /** Le rebord de la douille : deux arcs clairs en haut (les navigateurs sans dégradé conique s'en passent). */
 function rebord(ctx: CanvasRenderingContext2D, l: number, h: number): void {
   if (typeof ctx.createConicGradient !== "function") return;
@@ -125,14 +109,10 @@ function rebord(ctx: CanvasRenderingContext2D, l: number, h: number): void {
   ctx.stroke();
 }
 
-/** Le rebord, deux reflets allongés des projecteurs et deux petits éclats plus bas. */
+/** Le rebord seul : les reflets des projecteurs sont retirés (demande d'Anaïs du 14.12.2026). */
 function dessinerReflets(l: number, h: number): HTMLCanvasElement {
   const { image, ctx } = toile(l, h);
   rebord(ctx, l, h);
-  reflet(ctx, l * 0.34, h * 0.246, l * 0.103, h * 0.061, 1);
-  reflet(ctx, l * 0.66, h * 0.237, l * 0.122, h * 0.042, 0.98);
-  reflet(ctx, l * 0.603, h * 0.547, l * 0.021, h * 0.011, 0.8);
-  reflet(ctx, l * 0.716, h * 0.509, l * 0.015, h * 0.0094, 0.6);
   return image;
 }
 

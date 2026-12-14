@@ -10,8 +10,8 @@
   --texte-heure: clamp(30px, 4.4vw + 4px, 64px);
   --texte-pied: clamp(15px, 1.5vw + 7px, 25px);
   --texte-bande: 22px;
-  --carte: #fff;
-  --carte-encre: #000;
+  --carte: #000;
+  --carte-encre: #fff;
   --carte-arrondi: 24px;
 }
 
@@ -65,7 +65,7 @@
 
 /* ---- Les colonnes des soirées et des rendez-vous ---- */
 
-/* Chaque rendez-vous est une carte blanche arrondie, au texte noir, dans
+/* Chaque rendez-vous est une carte noire arrondie, au texte blanc, dans
    les deux modes. Les cartes partagent les rangées de la grille (subgrid) :
    titre, fréquence, horaires, lien. La plus haute dicte la hauteur de
    chaque rangée : tout commence à la même hauteur d'une carte à l'autre. */
@@ -164,9 +164,14 @@
 
 /* ---- Le pied de page : une grille de six colonnes ---- */
 
+/* Fond noir, texte blanc, dans les deux modes (demande d'Anaïs du 14.12.2026) :
+   l'encre et le papier s'inversent dans le pied, ses filets suivent. */
 .pied {
+  --encre: #fff;
+  --papier: #000;
   position: relative;
   z-index: 1;
+  background: var(--papier);
   padding: var(--gouttiere);
   border-top: 3px solid var(--encre);
   color: var(--encre);
@@ -248,8 +253,8 @@
   font-size: 10px;
 }
 
-/* Le tableau ne tient sur deux colonnes que sur un grand écran : en dessous, il passe sous l'adresse, sur les colonnes 4 à 6. */
-@media (max-width: 1419px) {
+/* Le tableau ne tient sur deux colonnes que sur un très grand écran (Archivo est large) : en dessous, il passe sous l'adresse, sur les colonnes 4 à 6. */
+@media (max-width: 1919px) {
   .pied__tableau {
     grid-column: 4 / 7;
     grid-row: 2;

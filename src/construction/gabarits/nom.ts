@@ -1,6 +1,6 @@
 /* Le gros bouton NO NAME, au milieu de la page d'arrivée (maquette d'Anaïs
    du 12.12.2026) : une gélule noire (dans les deux modes), le nom en
-   Swissposters VAR Semi Condensed Semi Bold Tall Italic, entre deux
+   Archivo Extra Bold (depuis le 14.12.2026), entre deux
    étoiles, le tout dans un effet chromatique irisé (le filtre #chroma
    ci-dessous, nom.css). Il mène à la page des infos ; sur elle, il ramène
    à l'accueil. Le nom lisible par les lecteurs d'écran est dans le texte,

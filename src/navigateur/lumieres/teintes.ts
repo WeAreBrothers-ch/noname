@@ -15,11 +15,11 @@ export interface Teinte {
 }
 
 export const TEINTES: readonly Teinte[] = [
-  /* Clartés voisines (0,68 à 0,72) : une boule qui change de couleur ne change presque pas de lumière (WCAG 2.3.1, tests/lumieres-eclats.test.ts). */
+  /* Bleu, rose, jaune, vert (demande d'Anaïs du 14.12.2026). Clartés voisines (0,68 à 0,80 ; le jaune ne peut pas monter plus haut sans faire clignoter le mur) : une boule qui change de couleur ne change presque pas de lumière (WCAG 2.3.1, tests/lumieres-eclats.test.ts). */
   { nom: "bleu", teinte: 250, clarte: 0.68, chroma: 0.16, classe: 3 },
   { nom: "rose", teinte: 355, clarte: 0.72, chroma: 0.16, classe: 5 },
-  { nom: "lavande", teinte: 300, clarte: 0.68, chroma: 0.16, classe: 4 },
-  { nom: "menthe", teinte: 168, clarte: 0.72, chroma: 0.13, classe: 0 },
+  { nom: "jaune", teinte: 100, clarte: 0.8, chroma: 0.16, classe: 4 },
+  { nom: "vert", teinte: 150, clarte: 0.72, chroma: 0.17, classe: 0 },
 ];
 
 /** La boule blanche des éclats, un blanc chaud d'ampoule. */

@@ -1,16 +1,15 @@
 /* Point d'entrée du navigateur. Chaque module est indépendant : si l'un
    échoue, l'erreur est signalée et les autres continuent. Les blocs
    d'infos suivent la page ; le bouton NO NAME envoie ses vagues dans le
-   mur, et ses lettres se couvrent de signes au survol ; la musique prévient le mur quand elle attend
+   mur ; au survol, les mots des liens et du bouton se changent ; la musique prévient le mur quand elle attend
    (le cœur bat), quand elle part (il explose) et quand elle s'arrête ;
    sans mur, elle n'attend aucun cœur. */
 
+import { initBrouillage } from "./brouillage.ts";
 import { initFraicheur } from "./fraicheur.ts";
 import { demarrerMur, type MurAllume } from "./lumieres/mur.ts";
 import { initSon } from "./musique/son.ts";
 import { initNom } from "./nom.ts";
-import { initSignesDuNom } from "./nom-signes.ts";
-import { initSignesDesLiens } from "./signes-des-liens.ts";
 import { initTheme } from "./theme.ts";
 import { initVues } from "./vues.ts";
 
@@ -44,8 +43,7 @@ lancer("mur de lumières", () => {
   mur = initMur();
 });
 lancer("bouton NO NAME", () => initNom((x, y) => mur?.envoyer(x, y)));
-lancer("signes du bouton NO NAME", initSignesDuNom);
-lancer("signes des liens", initSignesDesLiens);
+lancer("mots qui se changent au survol", initBrouillage);
 lancer("musique", () =>
   initSon({
     suivre: (cadence) => mur?.suivre(cadence),

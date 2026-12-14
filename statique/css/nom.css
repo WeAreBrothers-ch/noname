@@ -1,6 +1,5 @@
 /* Le gros bouton NO NAME (maquette d'Anaïs du 12.12.2026) : une gélule
-   noire, le nom au centre en Swissposters VAR Semi Condensed Semi Bold
-   Tall Italic, une étoile de chaque côté, le nom et les étoiles dans un
+   noire, le nom au centre en Archivo Extra Bold (depuis le 14.12.2026), une étoile de chaque côté, le nom et les étoiles dans un
    effet chromatique irisé (le filtre #chroma de gabarits/nom.ts), qui
    tourne lentement dans l'arc-en-ciel. La gélule reste noire en mode
    sombre (demande d'Anaïs du 14.12.2026). Sur l'accueil, elle est au milieu de l'écran (arrivee.css) ; sur la
@@ -47,24 +46,12 @@
   pointer-events: none;
 }
 
+/* Le nom en Archivo, la police du site (demande d'Anaïs du 14.12.2026). */
 .nom__texte {
-  font-family: "Swissposters", "Helvetica Neue", Arial, sans-serif;
-  font-size: 112px;
-  font-weight: 600;
-  font-stretch: 90%;
-  font-variation-settings: "wdth" 90, "wght" 600, "XHGT" 500, "ital" 12;
-}
-
-/* Les signes de la machine à écrire posés sur les lettres au survol
-   (navigateur/nom-signes.ts), dans les teintes vives du mur, posés par-dessus
-   les lettres irisées. */
-
-.nom__signe {
-  font-family: "Special Elite", "Courier New", monospace;
-  font-size: 120px;
-  text-anchor: middle;
-  dominant-baseline: central;
-  fill: var(--vive);
+  font-family: var(--police);
+  font-size: 76px;
+  font-weight: 800;
+  font-stretch: 100%;
 }
 
 /* Le liseré gris-bleu derrière les lettres. */

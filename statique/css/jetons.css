@@ -49,7 +49,7 @@
   --panneau: oklch(0.12 0.02 265);
 
   /* Typographie : Archivo Medium, largeur normale, pour tout (demandes
-     d'Anaïs du 14.12.2026) ; le bouton NO NAME garde la Swissposters (nom.css). */
+     d'Anaïs du 14.12.2026) ; le bouton NO NAME aussi, en Extra Bold (nom.css). */
   --police: "Archivo", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --taille-texte: clamp(1rem, 0.946rem + 0.268vw, 1.1875rem);
   --taille-petit: clamp(0.875rem, 0.857rem + 0.089vw, 0.9375rem);
@@ -111,7 +111,7 @@
    elle est déclarée, et doit donc voir sa propre teinte. */
 .bloc,
 .signe,
-.nom__signe,
+.brouille__lettre,
 .nom,
 .son,
 .introuvable {
@@ -136,9 +136,9 @@
    vert, turquoise, bleu, magenta, rose, rouge), en clair pour les titres
    des blocs d'infos et le bouton Son, en vif pour les lettres du bouton
    NO NAME et les signes du mélange. */
-.teinte-0 { --teinte: 168; --clarte-fond: 0.85; --chroma-fond: 0.09; --clarte-vive: 0.78; --chroma-vive: 0.11; }
+.teinte-0 { --teinte: 150; --clarte-fond: 0.86; --chroma-fond: 0.1; --clarte-vive: 0.72; --chroma-vive: 0.17; }
 .teinte-1 { --teinte: 204.6; --clarte-fond: 0.83; --chroma-fond: 0.13; --clarte-vive: 0.8; --chroma-vive: 0.135; }
 .teinte-3 { --teinte: 250; --clarte-fond: 0.84; --chroma-fond: 0.07; --clarte-vive: 0.62; --chroma-vive: 0.13; }
-.teinte-4 { --teinte: 300; --clarte-fond: 0.85; --chroma-fond: 0.08; --clarte-vive: 0.64; --chroma-vive: 0.13; }
+.teinte-4 { --teinte: 95; --clarte-fond: 0.9; --chroma-fond: 0.1; --clarte-vive: 0.8; --chroma-vive: 0.16; }
 .teinte-5 { --teinte: 355; --clarte-fond: 0.86; --chroma-fond: 0.08; --clarte-vive: 0.72; --chroma-vive: 0.14; }
 .teinte-6 { --teinte: 22.7; --clarte-fond: 0.853; --chroma-fond: 0.078; --clarte-vive: 0.7; --chroma-vive: 0.19; }
