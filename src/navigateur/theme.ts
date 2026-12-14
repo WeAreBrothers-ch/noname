@@ -18,7 +18,12 @@ export function initTheme(): void {
   }
 
   appliquer(racine.dataset["couleur"] === "vert");
+  /* Au clic, un tour complet (arrivee.css) : la classe s'enlève à la fin, pour pouvoir le refaire. */
+  pastille.addEventListener("animationend", () => pastille.classList.remove("pastille--tour"));
   pastille.addEventListener("click", () => {
+    pastille.classList.remove("pastille--tour");
+    void pastille.offsetWidth;
+    pastille.classList.add("pastille--tour");
     const vert = racine.dataset["couleur"] !== "vert";
     appliquer(vert);
     try {

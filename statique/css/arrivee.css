@@ -129,6 +129,32 @@ body {
 }
 
 /* La pastille ne marche qu'avec le script. */
+/* Un tour complet au survol et au clic (demande d'Anaïs du 14.12.2026) :
+   le survol par la règle ci-dessous, le clic par la classe que pose
+   navigateur/theme.ts. Deux noms d'animation, pour qu'un clic pendant le
+   survol relance bien le tour. */
+@media (prefers-reduced-motion: no-preference) {
+  @media (hover: hover) and (pointer: fine) {
+    .pastille:hover {
+      animation: pastille-tour 600ms var(--ease-in-out);
+    }
+  }
+
+  .pastille.pastille--tour {
+    animation: pastille-tour-clic 600ms var(--ease-in-out);
+  }
+}
+
+@keyframes pastille-tour {
+  from { transform: rotate(0turn); }
+  to { transform: rotate(1turn); }
+}
+
+@keyframes pastille-tour-clic {
+  from { transform: rotate(0turn); }
+  to { transform: rotate(1turn); }
+}
+
 html:not(.avec-script) .pastille {
   visibility: hidden;
 }
