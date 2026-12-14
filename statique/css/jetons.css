@@ -48,9 +48,9 @@
   --blanc-doux: oklch(0.87 0.004 95);
   --panneau: oklch(0.12 0.02 265);
 
-  /* Typographie : Swissposters VAR, droite et en Medium, pour tout (demande
-     d'Anaïs du 14.12.2026) ; le bouton NO NAME garde son italique (nom.css). */
-  --police: "Swissposters", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  /* Typographie : Archivo Medium, largeur normale, pour tout (demandes
+     d'Anaïs du 14.12.2026) ; le bouton NO NAME garde la Swissposters (nom.css). */
+  --police: "Archivo", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --taille-texte: clamp(1rem, 0.946rem + 0.268vw, 1.1875rem);
   --taille-petit: clamp(0.875rem, 0.857rem + 0.089vw, 0.9375rem);
   /* Les trois tailles des blocs d'infos (maquette validée le 08.12.2026) :

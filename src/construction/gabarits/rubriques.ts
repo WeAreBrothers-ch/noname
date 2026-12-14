@@ -3,14 +3,15 @@
    le style ; on garde le style actuel, et les bandes qui défilent de droite
    à gauche ») : une bande qui défile, puis les soirées à venir s'il y en a,
    une colonne chacune ; la bande « NOS RENDEZ-VOUS » et une colonne par
-   rendez-vous (titre, fréquence, image, horaires, lien), alignées d'une
+   rendez-vous (titre, fréquence, horaires, lien), chacun sur sa carte
+   blanche arrondie (demande du 14.12.2026, sans les affiches), alignées d'une
    colonne à l'autre ; la bande « INFOS PRATIQUES » et trois rubriques, le
    titre à gauche, le texte à droite, séparées d'un filet ; enfin le pied
    de page sur une grille de six colonnes (liens, adresse, numéros et
    horaires). Le style est celui du site (rubriques.css). */
 
 import { dateLongue, finDeNuit, heureClub, nomJour } from "../../commun/dates.ts";
-import type { Frequence, Horaire, Reglages, RendezVous, Soiree, Telephone, Visuel } from "../../commun/types.ts";
+import type { Frequence, Horaire, Reglages, RendezVous, Soiree, Telephone } from "../../commun/types.ts";
 import { echapper, libelleEntree, lienTelephone, texteClub } from "./outils.ts";
 
 /**
@@ -25,25 +26,6 @@ export function bande(texte: string, id: string): string {
   <div class="bande__piste" aria-hidden="true"><div class="bande__morceau">${morceau}</div><div class="bande__morceau">${morceau}</div></div>
 </div>`;
 }
-
-/** Une image déposée dans statique/images/<id>.webp, montrée dans la colonne d'un rendez-vous. */
-export interface ImageLocale {
-  readonly url: string;
-  readonly texteAlternatif: string;
-  readonly largeur: number;
-  readonly hauteur: number;
-  /** « contenir » : l'image entière sur le fond gris (bannière large) ; sinon elle remplit le rectangle. */
-  readonly contenir?: boolean;
-}
-
-/* Les images choisies par Anaïs le 07.12.2026. Une image n'est montrée que
-   si son fichier existe dans statique/images/ (construire.ts) ; sinon le
-   rectangle reste gris. Une photo saisie dans Sanity passe avant. */
-export const IMAGES_RENDEZ_VOUS: Readonly<Record<string, Omit<ImageLocale, "url">>> = {
-  "26-minutes": { texteAlternatif: "Logo de l’émission 26 minutes, noir et jaune sur une bande gris-vert, entre deux visages en noir et blanc.", largeur: 608, hauteur: 202, contenir: true },
-  "comedy-club": { texteAlternatif: "Affiche du Swiss Comedy Club au No Name, or et noir, avec une grille de photos d’humoristes.", largeur: 1200, hauteur: 1697 },
-  "salsa": { texteAlternatif: "Affiche rose et saumon de la soirée Pretty Vacant, new year’s eve party, au No Name.", largeur: 1192, hauteur: 1684 },
-};
 
 /** Les horaires détaillés de chaque rendez-vous (libellé, heure), par identifiant (version du 07.12.2026). */
 const HORAIRES_RENDEZ_VOUS: Readonly<Record<string, readonly (readonly [string, string])[]>> = {
@@ -84,28 +66,20 @@ function lienRendezVous(rdv: RendezVous, reglages: Reglages): string {
   return `<a class="rdv__lien" href="${lienTelephone(reglages.telephoneReservation)}">Réserver → téléphone</a>`;
 }
 
-function image(visuel: Visuel | ImageLocale | undefined, contenir: boolean): string {
-  if (visuel === undefined) return `<div class="rdv__image" aria-hidden="true"></div>`;
-  return `<img class="rdv__image${contenir ? " rdv__image--contenue" : ""}" src="${echapper(visuel.url)}" alt="${echapper(visuel.texteAlternatif)}" width="${visuel.largeur}" height="${visuel.hauteur}" loading="lazy">`;
-}
-
 function horaires(lignes: readonly (readonly [string, string])[]): string {
   return `<dl class="rdv__horaires">${lignes.map(([libelle, heure]) => `<dt>${texteClub(libelle)}</dt><dd>${echapper(heure)}</dd>`).join("")}</dl>`;
 }
 
-function colonneRendezVous(rdv: RendezVous, reglages: Reglages, images: ReadonlyMap<string, ImageLocale>): string {
-  const locale = images.get(rdv.id);
-  const visuel = rdv.photo ?? locale;
+function colonneRendezVous(rdv: RendezVous, reglages: Reglages): string {
   return `<article class="rdv">
   <h3 class="rdv__titre">${texteClub(rdv.nom)}</h3>
   <p class="rdv__frequence">${frequenceHtml(rdv.frequence)}</p>
-  ${image(visuel, rdv.photo === undefined && locale?.contenir === true)}
   ${horaires(horairesDuRendezVous(rdv))}
   ${lienRendezVous(rdv, reglages)}
 </article>`;
 }
 
-/** Une soirée annoncée par le club, dans la même colonne qu'un rendez-vous : nom, date, affiche, heures et entrée, billetterie. */
+/** Une soirée annoncée par le club, dans la même colonne qu'un rendez-vous : nom, date, heures et entrée, billetterie. */
 function colonneSoiree(soiree: Soiree, reglages: Reglages): string {
   const lignes: (readonly [string, string])[] = [["Horaires", plage(soiree.ouverture, soiree.fermeture)]];
   const entree = libelleEntree(soiree.entree);
@@ -118,7 +92,6 @@ function colonneSoiree(soiree: Soiree, reglages: Reglages): string {
   return `<article class="rdv" id="soiree-${echapper(soiree.id)}" data-fin="${fin}">
   <h3 class="rdv__titre">${texteClub(soiree.nom)}</h3>
   <p class="rdv__frequence">${echapper(dateLongue(soiree.date).toLocaleUpperCase("fr-CH"))}</p>
-  ${image(soiree.affiche, false)}
   ${horaires(lignes)}
   ${lien}
 </article>`;
@@ -145,7 +118,7 @@ ${rubriques.map(([titre, texte]) => `<section class="pratique__ligne"><h3 class=
 </div>`;
 }
 
-export function gabaritRubriques(soirees: readonly Soiree[], rendezVous: readonly RendezVous[], reglages: Reglages, images: ReadonlyMap<string, ImageLocale>): string {
+export function gabaritRubriques(soirees: readonly Soiree[], rendezVous: readonly RendezVous[], reglages: Reglages): string {
   const blocSoirees = soirees.length === 0 ? "" : `${bande("SOIRÉES", "soirees")}
 <div class="rdv-grille">
 ${soirees.map((soiree) => colonneSoiree(soiree, reglages)).join("\n")}
@@ -153,7 +126,7 @@ ${soirees.map((soiree) => colonneSoiree(soiree, reglages)).join("\n")}
 `;
   return `${blocSoirees}${bande("NOS RENDEZ-VOUS", "rendez-vous")}
 <div class="rdv-grille">
-${rendezVous.map((rdv) => colonneRendezVous(rdv, reglages, images)).join("\n")}
+${rendezVous.map((rdv) => colonneRendezVous(rdv, reglages)).join("\n")}
 </div>
 ${bande("INFOS PRATIQUES", "infos-pratiques")}
 ${infosPratiques(reglages)}`;

@@ -63,3 +63,16 @@
   font-style: normal;
   font-display: block;
 }
+
+/* Archivo (Omnibus-Type, licence SIL OFL, LICENSE-archivo.txt), le texte de
+   tout le site depuis le 14.12.2026 : libre et gratuite, largeur réglable de
+   62 % à 125 %, ici en largeur normale (moins condensée que la
+   Swissposters). Réduite aux caractères latins. */
+@font-face {
+  font-family: "Archivo";
+  src: url("../polices/archivo-vf.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-style: normal;
+  font-display: swap;
+}

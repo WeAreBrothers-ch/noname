@@ -12,9 +12,8 @@ import { prochaineNuit, soireesAVenir, soireesPassees } from "../commun/calendri
 import { phraseProchaineNuit } from "../commun/prochaine-nuit.ts";
 import type { ContenuClub } from "../commun/types.ts";
 import { ADRESSE_DE_LA_VUE, type Vue } from "../commun/vues.ts";
-import { existsSync } from "node:fs";
 import { gabaritArrivee } from "./gabarits/arrivee.ts";
-import { gabaritPied, gabaritRubriques, IMAGES_RENDEZ_VOUS, type ImageLocale } from "./gabarits/rubriques.ts";
+import { gabaritPied, gabaritRubriques } from "./gabarits/rubriques.ts";
 import { piecesArchives } from "./gabarits/archives.ts";
 import { donneesStructurees } from "./gabarits/donnees-structurees.ts";
 import { gabaritDocument } from "./gabarits/document.ts";
@@ -61,18 +60,9 @@ function description(contenu: ContenuClub, vue: Vue): string {
   return `Prochaine nuit, soirées, rendez-vous, horaires d’ouverture, adresse et réservations du No Name, ${rue}, ${ville}.`;
 }
 
-/** Les images des rendez-vous déposées dans statique/images/<id>.webp (version du 07.12.2026). */
-function imagesLocales(): ReadonlyMap<string, ImageLocale> {
-  const images = new Map<string, ImageLocale>();
-  for (const [id, image] of Object.entries(IMAGES_RENDEZ_VOUS)) {
-    if (existsSync(join(RACINE, "statique", "images", `${id}.webp`))) images.set(id, { ...image, url: `/images/${id}.webp` });
-  }
-  return images;
-}
-
 /** Sous l'accueil : les soirées à venir, les rendez-vous et les infos pratiques, dans la disposition du 07.12.2026. */
 function lesBlocs(contenu: ContenuClub, maintenant: Date): string {
-  return gabaritRubriques(soireesAVenir(contenu.soirees, maintenant), contenu.rendezVous, contenu.reglages, imagesLocales());
+  return gabaritRubriques(soireesAVenir(contenu.soirees, maintenant), contenu.rendezVous, contenu.reglages);
 }
 
 function rapportMusique(musique: MusiqueDuSite | undefined): string {

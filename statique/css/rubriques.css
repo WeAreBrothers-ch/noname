@@ -1,6 +1,6 @@
 /* Les infos sous l'accueil (gabarits/rubriques.ts), dans la disposition de
    la version d'Anaïs du 07.12.2026, au style du site d'aujourd'hui :
-   Swissposters Medium, l'encre et le papier du mode (arrivee.css), le mur
+   Archivo Medium, l'encre et le papier du mode (arrivee.css), le mur
    de boules derrière. Les bandes défilent de droite à gauche, à l'encre ;
    les filets aussi. Les tailles sont celles de la version du 07.12.2026. */
 
@@ -10,7 +10,9 @@
   --texte-heure: clamp(30px, 4.4vw + 4px, 64px);
   --texte-pied: clamp(15px, 1.5vw + 7px, 25px);
   --texte-bande: 22px;
-  --gris-image: color-mix(in oklch, var(--encre) 14%, var(--papier));
+  --carte: #fff;
+  --carte-encre: #000;
+  --carte-arrondi: 24px;
 }
 
 /* Les bandes et le pied vont d'un bord à l'autre de l'écran. */
@@ -63,23 +65,31 @@
 
 /* ---- Les colonnes des soirées et des rendez-vous ---- */
 
-/* Chaque colonne partage les rangées de la grille (subgrid) : titre,
-   fréquence, image, horaires, lien. La plus haute des colonnes dicte la
-   hauteur de chaque rangée : les fréquences et les images commencent à la
-   même hauteur partout. */
+/* Chaque rendez-vous est une carte blanche arrondie, au texte noir, dans
+   les deux modes. Les cartes partagent les rangées de la grille (subgrid) :
+   titre, fréquence, horaires, lien. La plus haute dicte la hauteur de
+   chaque rangée : tout commence à la même hauteur d'une carte à l'autre. */
 .rdv-grille {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  grid-template-rows: repeat(5, auto);
+  grid-template-rows: repeat(4, auto);
   column-gap: var(--gouttiere);
   padding: 40px 0 160px;
 }
 
 .rdv {
   display: grid;
-  grid-row: span 5;
+  grid-row: span 4;
   grid-template-rows: subgrid;
   align-items: start;
+  padding: var(--gouttiere) var(--gouttiere) calc(var(--gouttiere) * 1.5);
+  border-radius: var(--carte-arrondi);
+  background: var(--carte);
+  color: var(--carte-encre);
+}
+
+.rdv a {
+  color: inherit;
 }
 
 .rdv__titre {
@@ -93,21 +103,6 @@
   font-size: var(--texte-grand);
   line-height: 1.1;
   text-transform: uppercase;
-}
-
-.rdv__image {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 3 / 4;
-  margin-top: 24px;
-  background: var(--gris-image);
-  object-fit: cover;
-}
-
-/* La bannière de 26 minutes, très large : entière, centrée sur le fond gris. */
-.rdv__image--contenue {
-  object-fit: contain;
 }
 
 .rdv__horaires {
@@ -268,7 +263,7 @@
   .rdv-grille {
     grid-template-columns: 1fr;
     grid-template-rows: none;
-    row-gap: 64px;
+    row-gap: var(--gouttiere);
     padding-bottom: 96px;
   }
 
