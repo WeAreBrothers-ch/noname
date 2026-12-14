@@ -55,6 +55,18 @@
   font-variation-settings: "wdth" 90, "wght" 600, "XHGT" 500, "ital" 12;
 }
 
+/* Les signes de la machine à écrire posés sur les lettres au survol
+   (navigateur/nom-signes.ts), dans les teintes vives du mur, posés par-dessus
+   les lettres irisées. */
+
+.nom__signe {
+  font-family: "Special Elite", "Courier New", monospace;
+  font-size: 120px;
+  text-anchor: middle;
+  dominant-baseline: central;
+  fill: var(--vive);
+}
+
 /* Le liseré gris-bleu derrière les lettres : plus clair sur la gélule blanche. */
 .nom__ombre {
   flood-color: #8d95b4;

@@ -16,10 +16,10 @@ export interface Teinte {
 
 export const TEINTES: readonly Teinte[] = [
   /* Clartés voisines (0,68 à 0,72) : une boule qui change de couleur ne change presque pas de lumière (WCAG 2.3.1, tests/lumieres-eclats.test.ts). */
-  { nom: "bleu", teinte: 250, clarte: 0.68, chroma: 0.12, classe: 3 },
-  { nom: "rose", teinte: 355, clarte: 0.72, chroma: 0.12, classe: 5 },
-  { nom: "lavande", teinte: 300, clarte: 0.68, chroma: 0.12, classe: 4 },
-  { nom: "menthe", teinte: 168, clarte: 0.72, chroma: 0.1, classe: 0 },
+  { nom: "bleu", teinte: 250, clarte: 0.68, chroma: 0.16, classe: 3 },
+  { nom: "rose", teinte: 355, clarte: 0.72, chroma: 0.16, classe: 5 },
+  { nom: "lavande", teinte: 300, clarte: 0.68, chroma: 0.16, classe: 4 },
+  { nom: "menthe", teinte: 168, clarte: 0.72, chroma: 0.13, classe: 0 },
 ];
 
 /** La boule blanche des éclats, un blanc chaud d'ampoule. */

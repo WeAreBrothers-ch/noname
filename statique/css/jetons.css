@@ -111,6 +111,7 @@
    elle est déclarée, et doit donc voir sa propre teinte. */
 .bloc,
 .signe,
+.nom__signe,
 .nom,
 .son,
 .introuvable {

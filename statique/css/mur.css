@@ -93,7 +93,8 @@
 }
 
 /* Le grain d'une vieille vidéo, comme sur l'ancien site (demande d'Eliott
-   du 04.12.2026) : un carreau de bruit fixe, jamais animé, sur tout le mur. */
+   du 04.12.2026) : un carreau de bruit fixe, jamais animé, sur tout le mur.
+   Allégé de moitié le 14.12.2026 (demande d'Anaïs : « enlever un peu de grain »). */
 .grand-mur::after {
   position: absolute;
   inset: 0;
@@ -102,6 +103,6 @@
   content: "";
   image-rendering: pixelated;
   mix-blend-mode: hard-light;
-  opacity: 0.11;
+  opacity: 0.06;
   pointer-events: none;
 }
