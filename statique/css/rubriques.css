@@ -6,7 +6,11 @@
 
 :root {
   --texte-geant: clamp(28px, 4.5vw + 4px, 65px);
-  --texte-grand: clamp(22px, 2.6vw + 6px, 40px);
+  /* 2 px de moins que la version du 07.12.2026 (demande d'Anaïs du 14.12.2026). */
+  --texte-grand: clamp(20px, 2.6vw + 4px, 38px);
+  /* Le même espace au-dessus et au-dessous de chaque bande, et avant le pied
+     de page (demande d'Anaïs du 14.12.2026). */
+  --espace: clamp(56px, 4vw + 40px, 112px);
   --texte-heure: clamp(30px, 4.4vw + 4px, 64px);
   --texte-pied: clamp(15px, 1.5vw + 7px, 25px);
   --texte-bande: 22px;
@@ -18,6 +22,10 @@
 /* Les bandes et le pied vont d'un bord à l'autre de l'écran. */
 .infos .bande {
   margin-inline: calc(-1 * var(--gouttiere));
+}
+
+.infos {
+  padding-bottom: var(--espace);
 }
 
 /* ---- La bande qui défile ---- */
@@ -88,7 +96,7 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   grid-template-rows: repeat(4, auto);
   column-gap: var(--gouttiere);
-  padding: 40px 0 120px;
+  padding: var(--espace) 0;
 }
 
 .rdv {
@@ -151,7 +159,7 @@
   display: flex;
   flex-direction: column;
   gap: 100px;
-  padding: 48px 0 200px;
+  padding: var(--espace) 0 0;
 }
 
 .pratique__ligne {
@@ -312,7 +320,6 @@
     grid-template-columns: 1fr;
     grid-template-rows: none;
     row-gap: var(--gouttiere);
-    padding-bottom: 96px;
   }
 
   .rdv {
@@ -323,15 +330,13 @@
 
   .pratique {
     gap: 56px;
-    padding-bottom: 120px;
   }
 
   .pratique__ligne {
     grid-template-columns: 1fr;
   }
 
-  /* Sur un téléphone, chaque titre tient sur une ligne, et le texte prend un
-     peu plus de largeur (demande d'Anaïs du 14.12.2026). */
+  /* Sur un téléphone, chaque titre tient sur une ligne (demande d'Anaïs du 14.12.2026). */
   .pratique__titre {
     font-size: min(var(--texte-geant), 8.4vw);
     white-space: nowrap;
@@ -339,10 +344,6 @@
 
   .pratique__titre br {
     display: none;
-  }
-
-  .pratique__texte {
-    margin-right: calc(-0.5 * var(--gouttiere));
   }
 
   .pratique__ligne + .pratique__ligne {
