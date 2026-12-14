@@ -10,6 +10,7 @@ import { demarrerMur, type MurAllume } from "./lumieres/mur.ts";
 import { initSon } from "./musique/son.ts";
 import { initNom } from "./nom.ts";
 import { initSignesDuNom } from "./nom-signes.ts";
+import { initSignesDesLiens } from "./signes-des-liens.ts";
 import { initTheme } from "./theme.ts";
 import { initVues } from "./vues.ts";
 
@@ -44,6 +45,7 @@ lancer("mur de lumières", () => {
 });
 lancer("bouton NO NAME", () => initNom((x, y) => mur?.envoyer(x, y)));
 lancer("signes du bouton NO NAME", initSignesDuNom);
+lancer("signes des liens", initSignesDesLiens);
 lancer("musique", () =>
   initSon({
     suivre: (cadence) => mur?.suivre(cadence),

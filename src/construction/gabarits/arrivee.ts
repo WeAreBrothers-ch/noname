@@ -9,7 +9,7 @@
 
 import { heureClub } from "../../commun/dates.ts";
 import type { Reglages } from "../../commun/types.ts";
-import { echapper, texteClub } from "./outils.ts";
+import { echapper, lienCarte, texteClub } from "./outils.ts";
 
 const JOURS_COURTS = ["LU", "MA", "ME", "JE", "VE", "SA", "DI"] as const;
 const JOURS_LONGS = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"] as const;
@@ -27,7 +27,7 @@ export function gabaritArrivee(reglages: Reglages): string {
   const compte = reglages.instagram;
   return `<button class="pastille" type="button" aria-pressed="false"><span class="visuellement-cache">Mode sombre</span></button>
 <div class="arrivee">
-<address class="arrivee__adresse">${texteClub(rue)}<br>${texteClub(`${npa} ${ville}`)}</address>
+<address class="arrivee__adresse"><a href="${lienCarte(rue, npa, ville)}">${texteClub(rue)}<br>${texteClub(`${npa} ${ville}`)}</a></address>
 ${horaires(reglages)}
 <p class="arrivee__mail"><a href="mailto:${echapper(reglages.email)}">${echapper(reglages.email)}</a></p>
 <p class="arrivee__instagram"><a href="https://www.instagram.com/${encodeURIComponent(compte)}/" aria-label="Instagram : @${echapper(compte)}">Instagram</a></p>

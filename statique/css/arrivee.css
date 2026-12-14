@@ -82,20 +82,21 @@ body {
   }
 }
 
-/* La pastille : un rond plein percé au milieu, encre sur papier ; en mode
-   sombre, les deux s'inversent. Fixe en haut à gauche, sur toutes les pages. */
+/* La pastille : un rond coupé en deux, moitié encre, moitié papier, cerclé
+   d'encre (demande d'Anaïs du 14.12.2026) ; en mode sombre, les deux
+   moitiés s'inversent. Fixe en haut à gauche, sur toutes les pages. */
 .pastille {
   position: fixed;
   top: var(--gouttiere);
   left: var(--gouttiere);
   z-index: 4;
-  width: calc(var(--taille-arrivee) * 2.55);
-  min-width: 2.75rem;
+  width: calc(var(--taille-arrivee) * 1.6);
+  min-width: 1.75rem;
   aspect-ratio: 1;
   padding: 0;
-  border: 0;
+  border: 2px solid var(--encre);
   border-radius: 50%;
-  background: radial-gradient(circle closest-side, var(--papier) 0 36%, var(--encre) 37%);
+  background: linear-gradient(90deg, var(--encre) 50%, var(--papier) 50%);
   color: var(--encre);
   cursor: pointer;
   transition: transform var(--duree-pression) var(--ease-out);
@@ -167,10 +168,6 @@ html:not(.avec-script) .pastille {
 
 .arrivee__instagram {
   grid-column: 7 / -1;
-}
-
-[data-theme="sombre"] .nom {
-  --gelule: #fff;
 }
 
 /* Sur un téléphone, les huit colonnes sont trop étroites pour les infos côte

@@ -61,3 +61,28 @@
     cursor: pointer;
   }
 }
+
+/* Les signes des liens texte, au survol (navigateur/signes-des-liens.ts) :
+   une couche posée sur la page, en haut à gauche du document, au-dessus de
+   tout. Des signes gras et vifs, pour qu'ils se voient aussi sur un petit
+   texte : plus sombres sur le papier clair, plus clairs sur le sombre. */
+.signes-des-liens {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 5;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  user-select: none;
+}
+
+.signes-des-liens .signe {
+  font-weight: 800;
+  color: oklch(0.62 0.2 var(--teinte));
+  opacity: 1;
+}
+
+[data-theme="sombre"] .signes-des-liens .signe {
+  color: oklch(0.82 0.15 var(--teinte));
+}

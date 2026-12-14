@@ -28,6 +28,11 @@ export function libelleEntree(entree: Entree | undefined): string | undefined {
 }
 
 /** « 077 410 19 91 » → « tel:+41774101991 ». */
+/** Le lien vers l'adresse sur une carte (Google Maps), déjà échappé pour un attribut. */
+export function lienCarte(rue: string, npa: string, ville: string): string {
+  return echapper(`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`No Name, ${rue}, ${npa} ${ville}`)}`);
+}
+
 export function lienTelephone(numero: string): string {
   const chiffres = numero.replace(/[^\d+]/g, "");
   const international = chiffres.startsWith("+") ? chiffres : `+41${chiffres.replace(/^0/, "")}`;

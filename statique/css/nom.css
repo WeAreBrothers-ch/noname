@@ -2,8 +2,8 @@
    noire, le nom au centre en Swissposters VAR Semi Condensed Semi Bold
    Tall Italic, une étoile de chaque côté, le nom et les étoiles dans un
    effet chromatique irisé (le filtre #chroma de gabarits/nom.ts), qui
-   tourne lentement dans l'arc-en-ciel. En mode sombre, la gélule passe au
-   blanc. Sur l'accueil, elle est au milieu de l'écran (arrivee.css) ; sur la
+   tourne lentement dans l'arc-en-ciel. La gélule reste noire en mode
+   sombre (demande d'Anaïs du 14.12.2026). Sur l'accueil, elle est au milieu de l'écran (arrivee.css) ; sur la
    page des infos, elle garde sa place en haut de l'escalier (infos.css). */
 
 .nom {
@@ -67,13 +67,9 @@
   fill: var(--vive);
 }
 
-/* Le liseré gris-bleu derrière les lettres : plus clair sur la gélule blanche. */
+/* Le liseré gris-bleu derrière les lettres. */
 .nom__ombre {
   flood-color: #8d95b4;
-}
-
-[data-theme="sombre"] .nom__ombre {
-  flood-color: #c4c8d6;
 }
 
 .nom:focus-visible {

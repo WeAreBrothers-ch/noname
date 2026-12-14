@@ -12,7 +12,7 @@
 
 import { dateLongue, finDeNuit, heureClub, nomJour } from "../../commun/dates.ts";
 import type { Frequence, Horaire, Reglages, RendezVous, Soiree, Telephone } from "../../commun/types.ts";
-import { echapper, libelleEntree, lienTelephone, texteClub } from "./outils.ts";
+import { echapper, libelleEntree, lienCarte, lienTelephone, texteClub } from "./outils.ts";
 
 /**
  * Une bande qui défile de droite à gauche. Le texte est répété deux fois à
@@ -175,7 +175,7 @@ export function gabaritPied(reglages: Reglages): string {
       <li><a href="https://www.instagram.com/${encodeURIComponent(reglages.instagram)}/">Instagram</a></li>
       <li><a href="mailto:${echapper(reglages.email)}">E-mail</a></li>
     </ul></nav>
-    <p class="pied__adresse">${echapper(rue)}<br>${echapper(`${npa} ${ville}`)}</p>
+    <p class="pied__adresse"><a href="${lienCarte(rue, npa, ville)}">${echapper(rue)}<br>${echapper(`${npa} ${ville}`)}</a></p>
     ${tableauPied(reglages)}
   </div>
   <div class="pied__bas"><span>${texteClub("Identité Anaïs Polo & Eliott Pina")}</span><span>2026</span></div>
