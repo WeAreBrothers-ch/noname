@@ -36,7 +36,7 @@
   overflow: hidden;
   background: var(--rose);
   color: #000;
-  scroll-margin-top: calc(var(--gouttiere) * 5);
+  scroll-margin-top: calc(var(--gouttiere) * 3);
 }
 
 /* Les bandes et les cartes, roses au texte noir dans les deux modes, avec
@@ -159,7 +159,8 @@
   display: flex;
   flex-direction: column;
   gap: 100px;
-  padding: var(--espace) 0 0;
+  /* La première info pratique, plus près de sa bande (demande d'Anaïs du 14.12.2026). */
+  padding: calc(var(--espace) * 0.5) 0 0;
 }
 
 .pratique__ligne {
