@@ -76,3 +76,15 @@
   font-style: normal;
   font-display: swap;
 }
+
+/* Archivo Italique (même licence), seulement pour le bouton NO NAME
+   (demande d'Anaïs du 14.12.2026 : italique, un peu condensée) : réduite
+   aux capitales. */
+@font-face {
+  font-family: "Archivo";
+  src: url("../polices/archivo-italique-vf.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-style: italic;
+  font-display: swap;
+}

@@ -2,7 +2,7 @@
    « que le hover soit plutôt des lettres qui changent, comme si le mot se
    changeait, avec des lettres random et des signes du clavier, et que ça
    prenne les mêmes couleurs que les boules »). Quand la souris arrive sur
-   un lien texte ou sur le bouton NO NAME, chaque lettre devient une lettre
+   un lien texte (pas le bouton NO NAME, qui reste net), chaque lettre devient une lettre
    ou un signe tiré au hasard, dans une couleur des boules, plusieurs fois
    de suite, puis retrouve sa vraie lettre, de gauche à droite, en un peu
    plus d'une seconde. Dans un lien, chaque lettre garde sa largeur :
@@ -106,26 +106,7 @@ function brouillerLeLien(lien: HTMLElement, fin: () => void): void {
   frapper();
 }
 
-/** Le bouton NO NAME : son texte est dans le dessin (SVG), les couleurs y viennent du filtre irisé. */
-function brouillerLeNom(texte: SVGTextElement, fin: () => void): void {
-  const vrai = texte.textContent ?? "";
-  const retours = Array.from(vrai, (_, rang) => instantDeRetour(rang, vrai.length));
-  const depart = performance.now();
-  const frapper = (): void => {
-    const ecoule = performance.now() - depart;
-    texte.textContent = Array.from(vrai, (caractere, rang) =>
-      /\s/.test(caractere) || ecoule >= (retours[rang] ?? 0) ? caractere : signeAuHasard().toUpperCase()).join("");
-    if (retours.every((retour) => ecoule >= retour)) {
-      window.clearInterval(minuterie);
-      texte.textContent = vrai;
-      fin();
-    }
-  };
-  const minuterie = window.setInterval(frapper, RYTHME);
-  frapper();
-}
-
-/** Toutes les 6 s, un lien ou le bouton visible à l'écran se change tout seul, pour attirer l'œil (demande d'Anaïs du 14.12.2026). */
+/** Toutes les 6 s, un lien visible à l'écran se change tout seul, pour attirer l'œil (demande d'Anaïs du 14.12.2026). */
 const APPEL = 6000;
 
 function visible(element: Element): boolean {
@@ -143,27 +124,21 @@ export function initBrouillage(): void {
     const finir = (): void => {
       enCours.delete(cible);
     };
-    if (cible.matches("a.nom")) {
-      const texte = cible.querySelector<SVGTextElement>(".nom__texte");
-      if (texte === null) finir();
-      else brouillerLeNom(texte, finir);
-    } else {
-      brouillerLeLien(cible, finir);
-    }
+    brouillerLeLien(cible, finir);
   }
 
   document.addEventListener("pointerover", (evenement) => {
     if (evenement.pointerType !== "mouse" || sansMouvement.matches || !(evenement.target instanceof Element)) return;
     /* Seulement en arrivant sur l'élément, pas en passant d'une de ses lettres à l'autre. */
     const depuis = evenement.relatedTarget instanceof Node ? evenement.relatedTarget : null;
-    const cible = evenement.target.closest<HTMLElement>("a.nom") ?? evenement.target.closest<HTMLElement>(LIENS);
+    const cible = evenement.target.closest<HTMLElement>(LIENS);
     if (cible === null || (depuis !== null && cible.contains(depuis))) return;
     brouiller(cible);
   });
 
   window.setInterval(() => {
     if (sansMouvement.matches || document.hidden) return;
-    const candidats = [...document.querySelectorAll<HTMLElement>(`a.nom, ${LIENS}`)].filter((element) => !enCours.has(element) && visible(element) && element.textContent?.trim() !== "");
+    const candidats = [...document.querySelectorAll<HTMLElement>(LIENS)].filter((element) => !enCours.has(element) && visible(element) && element.textContent?.trim() !== "");
     const choisi = auHasard(candidats);
     if (choisi !== undefined) brouiller(choisi);
   }, APPEL);
