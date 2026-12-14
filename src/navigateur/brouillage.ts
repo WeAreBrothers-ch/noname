@@ -8,7 +8,8 @@
    plus d'une seconde. Dans un lien, chaque lettre garde sa largeur :
    le texte autour ne bouge pas. Le nom du lien reste lisible pour les
    lecteurs d'écran (aria-label le temps de l'effet), et rien ne se passe
-   quand le système demande de réduire les animations. */
+   quand le système demande de réduire les animations. Toutes les 6 s, un
+   lien visible à l'écran se change tout seul, au hasard. */
 
 import { TEINTES } from "./lumieres/teintes.ts";
 
@@ -124,28 +125,46 @@ function brouillerLeNom(texte: SVGTextElement, fin: () => void): void {
   frapper();
 }
 
+/** Toutes les 6 s, un lien ou le bouton visible à l'écran se change tout seul, pour attirer l'œil (demande d'Anaïs du 14.12.2026). */
+const APPEL = 6000;
+
+function visible(element: Element): boolean {
+  const cadre = element.getBoundingClientRect();
+  return cadre.width > 0 && cadre.bottom > 0 && cadre.top < window.innerHeight && cadre.right > 0 && cadre.left < window.innerWidth;
+}
+
 export function initBrouillage(): void {
   const sansMouvement = window.matchMedia("(prefers-reduced-motion: reduce)");
   const enCours = new WeakSet<Element>();
+
+  function brouiller(cible: HTMLElement): void {
+    if (enCours.has(cible)) return;
+    enCours.add(cible);
+    const finir = (): void => {
+      enCours.delete(cible);
+    };
+    if (cible.matches("a.nom")) {
+      const texte = cible.querySelector<SVGTextElement>(".nom__texte");
+      if (texte === null) finir();
+      else brouillerLeNom(texte, finir);
+    } else {
+      brouillerLeLien(cible, finir);
+    }
+  }
 
   document.addEventListener("pointerover", (evenement) => {
     if (evenement.pointerType !== "mouse" || sansMouvement.matches || !(evenement.target instanceof Element)) return;
     /* Seulement en arrivant sur l'élément, pas en passant d'une de ses lettres à l'autre. */
     const depuis = evenement.relatedTarget instanceof Node ? evenement.relatedTarget : null;
-    const nom = evenement.target.closest<HTMLElement>("a.nom");
-    const lien = nom === null ? evenement.target.closest<HTMLElement>(LIENS) : null;
-    const cible = nom ?? lien;
-    if (cible === null || enCours.has(cible) || (depuis !== null && cible.contains(depuis))) return;
-    enCours.add(cible);
-    const finir = (): void => {
-      enCours.delete(cible);
-    };
-    if (nom !== null) {
-      const texte = nom.querySelector<SVGTextElement>(".nom__texte");
-      if (texte === null) finir();
-      else brouillerLeNom(texte, finir);
-    } else if (lien !== null) {
-      brouillerLeLien(lien, finir);
-    }
+    const cible = evenement.target.closest<HTMLElement>("a.nom") ?? evenement.target.closest<HTMLElement>(LIENS);
+    if (cible === null || (depuis !== null && cible.contains(depuis))) return;
+    brouiller(cible);
   });
+
+  window.setInterval(() => {
+    if (sansMouvement.matches || document.hidden) return;
+    const candidats = [...document.querySelectorAll<HTMLElement>(`a.nom, ${LIENS}`)].filter((element) => !enCours.has(element) && visible(element) && element.textContent?.trim() !== "");
+    const choisi = auHasard(candidats);
+    if (choisi !== undefined) brouiller(choisi);
+  }, APPEL);
 }
