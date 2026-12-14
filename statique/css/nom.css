@@ -103,7 +103,7 @@
 
     .nom:hover::after {
       transform: translateX(110%);
-      transition: transform 900ms var(--ease-out);
+      transition: transform 1600ms var(--ease-in-out);
     }
   }
 
