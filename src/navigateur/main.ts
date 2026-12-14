@@ -9,6 +9,7 @@ import { initBrouillage } from "./brouillage.ts";
 import { initFraicheur } from "./fraicheur.ts";
 import { demarrerMur, type MurAllume } from "./lumieres/mur.ts";
 import { initSon } from "./musique/son.ts";
+import { initEtoiles } from "./etoiles.ts";
 import { initNom } from "./nom.ts";
 import { initTheme } from "./theme.ts";
 import { initVues } from "./vues.ts";
@@ -52,4 +53,5 @@ lancer("musique", () =>
   }),
 );
 lancer("pastille rose / vert", initTheme);
+lancer("traînée d'étoiles sous la souris", initEtoiles);
 lancer("fraîcheur du programme", () => initFraicheur(new Date(), () => undefined));

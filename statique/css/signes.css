@@ -74,3 +74,12 @@
 .brouille__lettre[class*="teinte-"] {
   color: var(--vive);
 }
+
+/* La traînée d'étoiles sous la souris (navigateur/etoiles.ts), dans la
+   couleur de la pastille, au-dessus de tout, sans jamais gêner un clic. */
+.etoile {
+  position: fixed;
+  z-index: 1000;
+  fill: var(--rose);
+  pointer-events: none;
+}

@@ -78,7 +78,7 @@
 
 /* Au survol, et seulement quand la souris arrive sur le bouton, un éclat
    de lumière traverse la gélule en biais : il part tout près du bord, entre
-   aussitôt, puis glisse lentement, en 1,8 s (demandes d'Anaïs du
+   aussitôt, puis glisse, en 1,4 s (demandes d'Anaïs du
    14.12.2026). Quand la souris part, il revient à sa place sans se voir. */
 .nom::after {
   position: absolute;
@@ -105,7 +105,7 @@
 
     .nom:hover::after {
       transform: translateX(70%);
-      transition: transform 1800ms cubic-bezier(0.2, 0.6, 0.4, 1);
+      transition: transform 1400ms cubic-bezier(0.2, 0.6, 0.4, 1);
     }
   }
 
