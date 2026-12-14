@@ -62,7 +62,7 @@ function nomDuSite(adresse: string): string {
 }
 
 function lienRendezVous(rdv: RendezVous, reglages: Reglages): string {
-  if (rdv.lien !== undefined) return `<a class="rdv__lien" href="${echapper(rdv.lien)}">Site →<br>${nomDuSite(rdv.lien)}</a>`;
+  if (rdv.lien !== undefined) return `<a class="rdv__lien" href="${echapper(rdv.lien)}">${nomDuSite(rdv.lien)}</a>`;
   return `<a class="rdv__lien" href="${lienTelephone(reglages.telephoneReservation)}">Réserver → téléphone</a>`;
 }
 
