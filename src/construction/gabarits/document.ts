@@ -43,7 +43,7 @@ function entete(d: DonneesDocument, titre: string, adresse: string): string {
 <title>${echapper(titre)}</title>
 <meta name="description" content="${echapper(d.description)}">
 <link rel="canonical" href="${echapper(adresse)}">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#000000">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_CH">
 <meta property="og:site_name" content="No Name">
@@ -68,7 +68,7 @@ export function gabaritDocument(d: DonneesDocument): string {
   const adresse = `${d.url}${ADRESSE_DE_LA_VUE[d.vue].slice(1)}`;
   const validite = d.valableJusquA === undefined ? "" : ` data-valable-jusqu-a="${d.valableJusquA.toISOString()}"`;
   return `<!DOCTYPE html>
-<html lang="fr-CH" data-vue="${d.vue}">
+<html lang="fr-CH" data-vue="${d.vue}" data-theme="sombre">
 <head>
 ${entete(d, titre, adresse)}
 </head>
