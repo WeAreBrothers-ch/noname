@@ -1,7 +1,6 @@
 /* Le gros bouton NO NAME (maquette d'Anaïs du 12.12.2026) : une gélule
-   noire, le nom au centre en Archivo Extra Bold (depuis le 14.12.2026), une étoile de chaque côté, le nom et les étoiles dans un
-   effet chromatique irisé (le filtre #chroma de gabarits/nom.ts), qui
-   tourne lentement dans l'arc-en-ciel. La gélule reste noire en mode
+   noire, le nom au centre en Archivo Extra Bold (depuis le 14.12.2026), une étoile de chaque côté, le nom et les étoiles en blanc (l'effet
+   chromatique irisé est retiré le 14.12.2026). La gélule reste noire en mode
    sombre (demande d'Anaïs du 14.12.2026). Sur l'accueil, elle est au milieu de l'écran (arrivee.css) ; sur la
    page des infos, elle garde sa place en haut de l'escalier (infos.css). */
 
@@ -54,11 +53,6 @@
   font-stretch: 100%;
 }
 
-/* Le liseré gris-bleu derrière les lettres. */
-.nom__ombre {
-  flood-color: #8d95b4;
-}
-
 .nom:focus-visible {
   outline: var(--filet) solid currentColor;
   outline-offset: var(--filet);
@@ -66,31 +60,13 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .nom__dessin {
-    animation: irise 14s linear infinite;
-  }
-
   @media (hover: hover) and (pointer: fine) {
     .nom:hover {
       transform: scale(1.02);
-    }
-
-    .nom:hover .nom__dessin {
-      animation-duration: 3s;
     }
   }
 
   .nom:active {
     transform: scale(0.97);
-  }
-}
-
-@keyframes irise {
-  from {
-    filter: hue-rotate(0deg);
-  }
-
-  to {
-    filter: hue-rotate(360deg);
   }
 }

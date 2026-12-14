@@ -109,10 +109,29 @@ function rebord(ctx: CanvasRenderingContext2D, l: number, h: number): void {
   ctx.stroke();
 }
 
-/** Le rebord seul : les reflets des projecteurs sont retirés (demande d'Anaïs du 14.12.2026). */
+/** Un seul reflet doux, venu d'en haut à droite (demande d'Anaïs du 14.12.2026). */
+function reflet(ctx: CanvasRenderingContext2D, l: number, h: number): void {
+  ctx.save();
+  ctx.translate(l * 0.66, h * 0.27);
+  ctx.rotate(Math.PI / 5);
+  ctx.scale(1, 0.55);
+  const rayon = l * 0.16;
+  const degrade = ctx.createRadialGradient(0, 0, 0, 0, 0, rayon);
+  degrade.addColorStop(0, oklch(0.99, 0, 0, 0.42));
+  degrade.addColorStop(0.5, oklch(0.99, 0, 0, 0.18));
+  degrade.addColorStop(1, oklch(0.99, 0, 0, 0));
+  ctx.fillStyle = degrade;
+  ctx.beginPath();
+  ctx.arc(0, 0, rayon, 0, TOUR);
+  ctx.fill();
+  ctx.restore();
+}
+
+/** Le rebord et un léger reflet en haut à droite. */
 function dessinerReflets(l: number, h: number): HTMLCanvasElement {
   const { image, ctx } = toile(l, h);
   rebord(ctx, l, h);
+  reflet(ctx, l, h);
   return image;
 }
 
