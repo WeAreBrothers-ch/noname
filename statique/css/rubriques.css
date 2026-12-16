@@ -13,9 +13,11 @@
   --espace: clamp(56px, 4vw + 40px, 112px);
   --texte-heure: clamp(30px, 4.4vw + 4px, 64px);
   --texte-pied: clamp(15px, 1.5vw + 7px, 25px);
-  --texte-bande: 22px;
-  --carte: var(--rose);
-  --carte-encre: #000;
+  /* Le texte des bandes, aussi grand que le titre des cartes, en minuscules (demande d'Anaïs du 16.12.2026). */
+  --texte-bande: var(--texte-geant);
+  /* Cartes en contour rose, texte blanc, sur fond noir (demande d'Anaïs du 16.12.2026). */
+  --carte-contour: var(--rose);
+  --carte-encre: #fff;
   --carte-arrondi: 24px;
 }
 
@@ -28,11 +30,27 @@
   padding-bottom: var(--espace);
 }
 
+/* Le texte des bandes, les titres des infos pratiques et les boutons
+   (Réserver, Site, Écris-nous), en Archivo italique très condensée, comme
+   NO NAME (nom.css ; demandes d'Anaïs du 16.12.2026). La phrase sous les
+   cartes garde l'Archivo droite. */
+.bande__morceau span,
+.pratique__titre,
+.rdv__lien,
+.rdv-idee__bouton {
+  /* En capitales, à l'essai (demande d'Anaïs du 16.12.2026). */
+  text-transform: uppercase;
+  font-style: italic;
+  font-weight: 800;
+  font-stretch: 62%;
+  font-variation-settings: "wdth" 62, "wght" 800;
+}
+
 /* ---- La bande qui défile ---- */
 
 .bande {
   position: relative;
-  height: calc(var(--texte-bande) * 1.4);
+  height: calc(var(--texte-bande) * 1.5);
   overflow: hidden;
   background: var(--rose);
   color: #000;
@@ -42,7 +60,7 @@
 /* Les bandes et les cartes, roses au texte noir dans les deux modes, avec
    un grain léger par-dessus (demande d'Anaïs du 14.12.2026). */
 .bande::after,
-.rdv::after {
+.rdv-grille::after {
   position: absolute;
   inset: 0;
   background: var(--grain);
@@ -57,7 +75,8 @@
   display: flex;
   width: max-content;
   height: 100%;
-  animation: defiler 18s linear infinite;
+  /* Plus lente (demande d'Anaïs du 16.12.2026). */
+  animation: defiler 40s linear infinite;
 }
 
 .bande__morceau {
@@ -66,10 +85,10 @@
 }
 
 .bande__morceau span {
-  padding-right: 48px;
+  padding-right: 1.2em;
   font-size: var(--texte-bande);
   line-height: 1;
-  text-transform: uppercase;
+  letter-spacing: -0.01em;
   white-space: nowrap;
 }
 
@@ -96,20 +115,50 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   grid-template-rows: repeat(4, auto);
   column-gap: var(--gouttiere);
-  padding: var(--espace) 0;
+  /* Fond noir d'un bord à l'autre, comme le pied de page (demande d'Anaïs du 16.12.2026). */
+  position: relative;
+  margin-inline: calc(-1 * var(--gouttiere));
+  /* Moins d'espace sous la bande, au-dessus des titres (demande d'Anaïs du 16.12.2026). */
+  /* Moins d'espace sous la phrase aussi (demande d'Anaïs du 16.12.2026). */
+  padding: calc(var(--espace) * 0.4) var(--gouttiere) calc(var(--espace) * 0.5);
+  background: #000;
 }
 
+.rdv-grille::after {
+  mix-blend-mode: screen;
+  opacity: 0.1;
+}
+
+/* Le titre et les infos dans un seul contour arrondi
+   (demandes d'Anaïs du 16.12.2026). Le contour est le ::before, posé sur
+   toutes les rangées de la colonne : les cartes restent alignées. */
 .rdv {
   display: grid;
   grid-row: span 4;
   grid-template-rows: subgrid;
+  grid-template-columns: minmax(0, 1fr);
   align-items: start;
-  padding: var(--gouttiere) var(--gouttiere) calc(var(--gouttiere) * 1.5);
   position: relative;
-  overflow: hidden;
-  border-radius: var(--carte-arrondi);
-  background: var(--carte);
+  z-index: 1;
   color: var(--carte-encre);
+}
+
+.rdv::before {
+  /* Toute la soirée dans le tracé, titre compris (demande d'Anaïs du 16.12.2026). */
+  grid-row: 1 / -1;
+  grid-column: 1;
+  align-self: stretch;
+  border: 2px solid var(--carte-contour);
+  border-radius: var(--carte-arrondi);
+  content: "";
+}
+
+.rdv > * {
+  grid-column: 1;
+}
+
+.rdv > * {
+  margin-inline: var(--gouttiere);
 }
 
 .rdv a {
@@ -117,19 +166,25 @@
 }
 
 .rdv__titre {
+  grid-row: 1;
+  /* Les titres alignés en haut (demande d'Anaïs du 16.12.2026). */
+  align-self: start;
+  margin-top: var(--gouttiere);
   font-size: var(--texte-geant);
   line-height: 1;
   letter-spacing: -0.01em;
 }
 
 .rdv__frequence {
-  margin-top: 10px;
+  grid-row: 2;
+  margin-top: 20px;
   font-size: var(--texte-grand);
   line-height: 1.1;
   text-transform: uppercase;
 }
 
 .rdv__horaires {
+  grid-row: 3;
   margin-top: 20px;
 }
 
@@ -146,11 +201,86 @@
 }
 
 .rdv__lien {
+  grid-row: 4;
+  /* La même marge en bas qu'en haut de la carte (demande d'Anaïs du 16.12.2026). */
+  margin-bottom: var(--gouttiere);
+  /* Un bouton en rectangle arrondi, au contour rose, au texte plus petit (demande d'Anaïs du 16.12.2026). */
   justify-self: start;
   margin-top: 28px;
-  overflow-wrap: anywhere;
-  font-size: var(--texte-grand);
-  line-height: 1.1;
+  padding: 0.55em 1.4em;
+  border: 2px solid var(--carte-contour);
+  border-radius: 999px;
+  font-size: var(--texte-pied);
+  line-height: 1;
+  text-decoration: none;
+  transition: background-color var(--duree-survol) var(--ease-out), color var(--duree-survol) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .rdv__lien:hover {
+    background: var(--carte-contour);
+    color: #000;
+  }
+}
+
+/* Sous les cartes, sur la grille des cartes (demandes d'Anaïs du 16.12.2026) :
+   la phrase en grand, en capitales, sur les colonnes 1 et 2 ; les liens
+   Instagram et Mail côte à côte en colonne 3, sur la ligne du bas de la
+   phrase, en simple texte. */
+.rdv-idee {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-items: center;
+  row-gap: 32px;
+  margin-top: var(--espace);
+  color: #fff;
+}
+
+.rdv-idee__phrase {
+  grid-column: 1 / 3;
+  grid-row: 1;
+  text-transform: uppercase;
+  hyphens: none;
+  /* Exactement le style du texte NO NAME de l'accueil (nom.css, gabarits/
+     nom.ts) : Archivo extra-grasse, italique, très condensée (62), resserrée
+     encore à 78 % en largeur, rose, à la même taille (≈ 143 px sur un écran
+     de 1440 px) ; demande d'Anaïs du 16.12.2026. Le resserrement à 78 % se
+     fait par scaleX : la boîte est élargie d'autant pour garder sa place. */
+  width: calc(100% / 0.78);
+  transform: scaleX(0.78);
+  transform-origin: left center;
+  color: var(--rose);
+  font-size: clamp(44px, 9.9vw, 160px);
+  font-style: italic;
+  font-weight: 800;
+  font-stretch: 62%;
+  font-variation-settings: "wdth" 62, "wght" 800;
+  line-height: 0.95;
+}
+
+.rdv-idee__liens {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px var(--gouttiere);
+  grid-column: 3;
+  grid-row: 1;
+  /* Sur la ligne du bas de la phrase (demande d'Anaïs du 16.12.2026). */
+  align-self: last baseline;
+}
+
+.rdv-idee__bouton {
+  color: inherit;
+  /* La taille du texte des boutons Réserver (demande d'Anaïs du 16.12.2026). */
+  font-size: var(--texte-pied);
+  line-height: 1;
+  text-decoration: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .rdv-idee__bouton:hover {
+    color: var(--rose);
+  }
 }
 
 /* ---- Infos pratiques ---- */
@@ -323,10 +453,24 @@
     row-gap: var(--gouttiere);
   }
 
+  .rdv-idee {
+    grid-template-columns: 1fr;
+    row-gap: 24px;
+  }
+
+  .rdv-idee__phrase {
+    grid-column: 1;
+  }
+
+  .rdv-idee__liens {
+    grid-column: 1;
+    grid-row: 2;
+    align-self: start;
+  }
+
   .rdv {
-    display: flex;
-    flex-direction: column;
     grid-row: auto;
+    grid-template-rows: repeat(4, auto);
   }
 
   .pratique {

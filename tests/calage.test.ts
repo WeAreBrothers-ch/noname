@@ -62,7 +62,7 @@ describe("le calage des blocs sur le mur", () => {
   });
 
   it("pose les blocs sur onze colonnes au plus, centrées sous le bouton", () => {
-    const zones = [[390, 5, 1], [768, 11, 1], [1440, 11, 2], [2560, 11, 5]] as const;
+    const zones = [[390, 5, 1], [768, 11, 1], [1440, 11, 2], [2560, 11, 4]] as const;
     for (const [largeur, colonnes, premiere] of zones) {
       const calage = calerSurLeMur(largeur, 900);
       assert.equal(colonnesDesBlocs(calage), colonnes, `zone à ${largeur} px`);

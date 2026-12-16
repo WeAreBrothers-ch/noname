@@ -35,7 +35,7 @@
 /* Les boules en CSS, posées sur le panneau : le verre allumé, puis deux
    reflets allongés des projecteurs. */
 .grand-mur::before {
-  --boule: clamp(4rem, 100cqw / 14, 8rem);
+  --boule: clamp(4rem, 100cqw / 13, 8.5rem);
   position: absolute;
   inset: 0;
   background-image:

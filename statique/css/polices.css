@@ -77,9 +77,10 @@
   font-display: swap;
 }
 
-/* Archivo Italique (même licence), seulement pour le bouton NO NAME
-   (demande d'Anaïs du 14.12.2026 : italique, un peu condensée) : réduite
-   aux capitales. */
+/* Archivo Italique (même licence), pour le bouton NO NAME (demande
+   d'Anaïs du 14.12.2026), puis les bandes, les titres des infos pratiques
+   et la phrase sous les cartes (16.12.2026) : réduite aux mêmes caractères
+   latins que l'Archivo droite. */
 @font-face {
   font-family: "Archivo";
   src: url("../polices/archivo-italique-vf.woff2") format("woff2");

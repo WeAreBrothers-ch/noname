@@ -9,14 +9,14 @@ import { sortieEteinte } from "../src/navigateur/lumieres/types.ts";
 describe("la grille du grand mur", () => {
   it("met quatorze boules sur la largeur d'un écran moyen, et couvre tout le mur", () => {
     const grille = construireGrille(1440, 820, 1);
-    assert.ok(Math.abs(grille.cote - 1440 / 14) < 1e-9);
+    assert.ok(Math.abs(grille.cote - 1440 / 13) < 1e-9);
     assert.ok(grille.origineX <= 0 && grille.origineX + grille.colonnes * grille.cote >= 1440);
     assert.ok(grille.origineY <= 0 && grille.origineY + grille.rangees * grille.haut >= 820);
   });
 
-  it("garde des boules de 64 à 128 pixels, du téléphone au très grand écran", () => {
+  it("garde des boules de 64 à 136 pixels, du téléphone au très grand écran", () => {
     assert.equal(construireGrille(390, 780, 1).cote, 64);
-    assert.equal(construireGrille(2560, 1300, 1).cote, 128);
+    assert.equal(construireGrille(2560, 1300, 1).cote, 136);
   });
 
   it("pose toujours une boule au centre exact, comme le mur dessiné en CSS", () => {

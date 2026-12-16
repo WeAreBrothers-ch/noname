@@ -85,7 +85,7 @@
   /* La grille du mur : quatorze boules sur la largeur, de 4 à 8rem
      (lumieres/grille.ts). Le navigateur remplace ces valeurs par les
      mesures exactes du mur (escalier.ts). */
-  --cote: clamp(4rem, 100vw / 14, 8rem);
+  --cote: clamp(4rem, 100vw / 13, 8.5rem);
   --haut: calc(var(--cote) * 0.94);
   /* L'arrondi d'une boule du mur (demande d'Eliott du 09.12.2026, « plus
      arrondi, plus friendly ») : un bouton moins haut qu'une boule en prend
@@ -146,9 +146,9 @@
    vert, turquoise, bleu, magenta, rose, rouge), en clair pour les titres
    des blocs d'infos et le bouton Son, en vif pour les lettres du bouton
    NO NAME et les signes du mélange. */
-.teinte-0 { --teinte: 150; --clarte-fond: 0.86; --chroma-fond: 0.1; --clarte-vive: 0.72; --chroma-vive: 0.17; }
-.teinte-1 { --teinte: 204.6; --clarte-fond: 0.83; --chroma-fond: 0.13; --clarte-vive: 0.8; --chroma-vive: 0.135; }
-.teinte-3 { --teinte: 250; --clarte-fond: 0.84; --chroma-fond: 0.07; --clarte-vive: 0.62; --chroma-vive: 0.13; }
-.teinte-4 { --teinte: 100; --clarte-fond: 0.9; --chroma-fond: 0.12; --clarte-vive: 0.8; --chroma-vive: 0.2; }
-.teinte-5 { --teinte: 355; --clarte-fond: 0.86; --chroma-fond: 0.1; --clarte-vive: 0.72; --chroma-vive: 0.24; }
-.teinte-6 { --teinte: 22.7; --clarte-fond: 0.853; --chroma-fond: 0.078; --clarte-vive: 0.7; --chroma-vive: 0.19; }
+/* Uniquement les quatre couleurs des boules (demande d'Anaïs du 16.12.2026) :
+   vert et rose du site, violet, ambre. Plus de bleu. */
+.teinte-0 { --teinte: 153.4; --clarte-fond: 0.86; --chroma-fond: 0.1; --clarte-vive: 0.772; --chroma-vive: 0.175; }
+.teinte-3 { --teinte: 295; --clarte-fond: 0.84; --chroma-fond: 0.09; --clarte-vive: 0.68; --chroma-vive: 0.19; }
+.teinte-5 { --teinte: 337.7; --clarte-fond: 0.86; --chroma-fond: 0.1; --clarte-vive: 0.69; --chroma-vive: 0.208; }
+.teinte-6 { --teinte: 65; --clarte-fond: 0.88; --chroma-fond: 0.08; --clarte-vive: 0.78; --chroma-vive: 0.16; }

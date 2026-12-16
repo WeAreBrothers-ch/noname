@@ -2,10 +2,10 @@
    07.12.2026 (demande du 14.12.2026 : « comme la version verte, mais sans
    le style ; on garde le style actuel, et les bandes qui défilent de droite
    à gauche ») : une bande qui défile, puis les soirées à venir s'il y en a,
-   une colonne chacune ; la bande « NOS RENDEZ-VOUS » et une colonne par
+   une colonne chacune ; la bande « Nos rendez-vous » et une colonne par
    rendez-vous (titre, fréquence, horaires, lien), chacun sur sa carte
    rose arrondie au texte noir (demandes du 14.12.2026, sans les affiches), alignées d'une
-   colonne à l'autre ; la bande « INFOS PRATIQUES » et trois rubriques, le
+   colonne à l'autre ; la bande « Infos pratiques » et trois rubriques, le
    titre à gauche, le texte à droite, séparées d'un filet ; enfin le pied
    de page sur une grille de six colonnes (liens, adresse, numéros et
    horaires). Le style est celui du site (rubriques.css). */
@@ -62,8 +62,8 @@ function nomDuSite(adresse: string): string {
 }
 
 function lienRendezVous(rdv: RendezVous, reglages: Reglages): string {
-  if (rdv.lien !== undefined) return `<a class="rdv__lien" href="${echapper(rdv.lien)}">${nomDuSite(rdv.lien)}</a>`;
-  return `<a class="rdv__lien" href="${lienTelephone(reglages.telephoneReservation)}">Réserver → téléphone</a>`;
+  if (rdv.lien !== undefined) return `<a class="rdv__lien" href="${echapper(rdv.lien)}" aria-label="Site de ${echapper(rdv.nom)}">Site</a>`;
+  return `<a class="rdv__lien" href="${lienTelephone(reglages.telephoneReservation)}" aria-label="Réserver par téléphone">Réserver</a>`;
 }
 
 function horaires(lignes: readonly (readonly [string, string])[]): string {
@@ -85,8 +85,8 @@ function colonneSoiree(soiree: Soiree, reglages: Reglages): string {
   const entree = libelleEntree(soiree.entree);
   if (entree !== undefined) lignes.push(["Entrée", entree.replace(/^entrée /, "")]);
   const lien = soiree.billetterie === undefined
-    ? `<a class="rdv__lien" href="${lienTelephone(reglages.telephoneReservation)}">Réserver → téléphone</a>`
-    : `<a class="rdv__lien" href="${echapper(soiree.billetterie)}">Billets →<br>${nomDuSite(soiree.billetterie)}</a>`;
+    ? `<a class="rdv__lien" href="${lienTelephone(reglages.telephoneReservation)}" aria-label="Réserver par téléphone">Réserver</a>`
+    : `<a class="rdv__lien" href="${echapper(soiree.billetterie)}" aria-label="Billets sur ${nomDuSite(soiree.billetterie).replaceAll("<wbr>", ".")}">Billets</a>`;
   /* Elle se cache d'elle-même à la fin de sa nuit (navigateur/fraicheur.ts), et le moteur de recherche la trouve à son adresse (#soiree-…). */
   const fin = finDeNuit(soiree.date, soiree.ouverture, soiree.fermeture).toISOString();
   return `<article class="rdv" id="soiree-${echapper(soiree.id)}" data-fin="${fin}">
@@ -118,17 +118,24 @@ ${rubriques.map(([titre, texte]) => `<section class="pratique__ligne"><h3 class=
 </div>`;
 }
 
+/** Sous les cartes, en grand : une idée de soirée ? un mail au club (demande d'Anaïs du 16.12.2026). */
+function appelAuxIdees(reglages: Reglages): string {
+  const compte = reglages.instagram;
+  return `<div class="rdv-idee"><p class="rdv-idee__phrase">${texteClub("Une idée pour une")} <br>${texteClub("future soirée ?")}</p><p class="rdv-idee__liens"><a class="rdv-idee__bouton" href="https://www.instagram.com/${encodeURIComponent(compte)}/" aria-label="Instagram : @${echapper(compte)}">Instagram</a><a class="rdv-idee__bouton" href="mailto:${echapper(reglages.email)}" aria-label="Mail : ${echapper(reglages.email)}">Mail</a></p></div>`;
+}
+
 export function gabaritRubriques(soirees: readonly Soiree[], rendezVous: readonly RendezVous[], reglages: Reglages): string {
-  const blocSoirees = soirees.length === 0 ? "" : `${bande("SOIRÉES", "soirees")}
+  const blocSoirees = soirees.length === 0 ? "" : `${bande("Soirées", "soirees")}
 <div class="rdv-grille">
 ${soirees.map((soiree) => colonneSoiree(soiree, reglages)).join("\n")}
 </div>
 `;
-  return `${blocSoirees}${bande("NOS RENDEZ-VOUS", "rendez-vous")}
+  return `${blocSoirees}${bande("Nos rendez-vous", "rendez-vous")}
 <div class="rdv-grille">
 ${rendezVous.map((rdv) => colonneRendezVous(rdv, reglages)).join("\n")}
+${appelAuxIdees(reglages)}
 </div>
-${bande("INFOS PRATIQUES", "infos-pratiques")}
+${bande("Infos pratiques", "infos-pratiques")}
 ${infosPratiques(reglages)}`;
 }
 

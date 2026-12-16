@@ -74,7 +74,7 @@ describe("construction du site", () => {
     assert.ok(places.every((place) => place > 0), `absent : ${reperes.filter((_, rang) => (places[rang] ?? -1) < 0).join(", ")}`);
     assert.deepEqual([...places].sort((a, b) => a - b), places);
     assert.equal(blocs(infos).length, 0, "plus de blocs en escalier");
-    assert.match(infos, /<h2 class="visuellement-cache">NOS RENDEZ-VOUS<\/h2>/);
+    assert.match(infos, /<h2 class="visuellement-cache">Nos rendez-vous<\/h2>/);
   });
 
   it("met chaque lien sur son texte seulement : les numéros, le compte, l'e-mail", () => {

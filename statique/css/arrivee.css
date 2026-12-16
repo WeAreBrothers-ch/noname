@@ -95,13 +95,16 @@ body {
   background: linear-gradient(90deg, #e85dc8 50%, #3fd47e 50%);
   color: var(--encre);
   cursor: pointer;
+  /* Elle tourne avec le défilement de la page (demande d'Anaïs du
+     16.12.2026) : navigateur/theme.ts pose --defilement. */
+  rotate: calc(var(--demi-tour, 0deg) + var(--defilement, 0deg));
   transition:
     transform var(--duree-pression) var(--ease-out),
     rotate 400ms var(--ease-out);
 }
 
 .pastille[aria-pressed="true"] {
-  rotate: 180deg;
+  --demi-tour: 180deg;
 }
 
 /* Le même grain léger que les bandes et les cartes (demande d'Anaïs du 14.12.2026). */

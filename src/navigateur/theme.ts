@@ -18,6 +18,7 @@ export function initTheme(): void {
   }
 
   appliquer(racine.dataset["couleur"] === "vert");
+  suivreLeDefilement(pastille);
   /* Au clic, un tour complet (arrivee.css) : la classe s'enlève à la fin, pour pouvoir le refaire. */
   pastille.addEventListener("animationend", () => pastille.classList.remove("pastille--tour"));
   pastille.addEventListener("click", () => {
@@ -32,4 +33,22 @@ export function initTheme(): void {
       /* Stockage refusé : la couleur vaut pour cette visite seulement. */
     }
   });
+}
+
+/** Un tour complet de la pastille pour 900 pixels de défilement (demande d'Anaïs du 16.12.2026). */
+const DEGRES_PAR_PIXEL = 360 / 900;
+
+function suivreLeDefilement(pastille: HTMLElement): void {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  let attente = false;
+  const tourner = (): void => {
+    attente = false;
+    pastille.style.setProperty("--defilement", `${(window.scrollY * DEGRES_PAR_PIXEL).toFixed(1)}deg`);
+  };
+  window.addEventListener("scroll", () => {
+    if (attente) return;
+    attente = true;
+    requestAnimationFrame(tourner);
+  }, { passive: true });
+  tourner();
 }
