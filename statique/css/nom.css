@@ -1,8 +1,14 @@
-/* Le gros bouton NO NAME (maquette d'Anaïs du 12.12.2026) : une gélule
-   noire, le nom au centre en Archivo Extra Bold italique, un peu condensée (depuis le 14.12.2026), une étoile de chaque côté, le nom et les étoiles en blanc (l'effet
-   chromatique irisé est retiré le 14.12.2026). La gélule est noire, sur le mur
-   sombre (demande d'Anaïs du 14.12.2026). Sur l'accueil, elle est au milieu de l'écran (arrivee.css) ; sur la
-   page des infos, elle garde sa place en haut de l'escalier (infos.css). */
+/* Le gros bouton NO NAME (maquette d'Anaïs du 12.12.2026) : une gélule, le
+   nom au centre, en rose, dans la police du club (demande d'Eliott du
+   17.12.2026). Sur l'accueil, elle est au milieu de l'écran ; elle défile
+   avec la page (infos.css).
+   Sa matière est celle des boules du mur (lumieres/boules.ts), à la demande
+   d'Eliott du 16.12.2026 (« je trouve que le bouton ne va pas avec le fond ») :
+   elle était d'un noir plat. C'est maintenant une boule du mur, étirée et allumée
+   tout bas : un verre plus clair au cœur, dans la teinte du mur, qu'elle suit ;
+   le rebord éclairé en haut, l'ombre du verre en bas, le noir de son alvéole
+   autour ; le reflet du mur en haut à droite (dessiné dans gabarits/nom.ts) ;
+   le grain du mur par-dessus. */
 
 .nom {
   grid-column: var(--colonne-nom, auto) / span var(--largeur-nom, 5);
@@ -17,13 +23,28 @@
   margin-top: calc(var(--haut) / 2);
   overflow: hidden;
   border-radius: 999px;
-  background: var(--gelule, #000);
+  /* Le verre, du cœur au bord, dans la teinte du mur. Assez sombre pour que le nom, rose ou vert, se lise toujours (paires.txt). */
+  --chroma-verre: 0.09;
+  --verre-coeur: oklch(0.33 var(--chroma-verre) var(--teinte));
+  --verre-milieu: oklch(0.27 calc(var(--chroma-verre) * 0.8) var(--teinte));
+  --verre-bas: oklch(0.17 calc(var(--chroma-verre) * 0.5) var(--teinte));
+  --verre-bord: oklch(0.1 calc(var(--chroma-verre) * 0.2) var(--teinte));
+  background: radial-gradient(ellipse 58% 78% at 52% 38%, var(--verre-coeur), var(--verre-milieu) 50%, var(--verre-bas) 82%, var(--verre-bord));
+  /* L'ombre du verre en bas, et le noir de l'alvéole autour, comme chaque boule. */
+  box-shadow:
+    inset 0 calc(var(--haut) * -0.1) calc(var(--haut) * 0.2) oklch(0.04 0.01 265 / 0.6),
+    0 0 calc(var(--cote) * 0.07) calc(var(--cote) * 0.035) oklch(0.04 0.01 265 / 0.9);
   color: transparent;
   text-decoration: none;
   view-transition-name: nom;
   transition:
-    background-color var(--duree-survol) ease,
+    --teinte var(--duree-couleur) ease,
     transform var(--duree-pression) var(--ease-out);
+}
+
+/* Le jaune sombre a moins de couleur à donner sur un écran courant (sRGB). */
+.nom.teinte-4 {
+  --chroma-verre: 0.068;
 }
 
 .nom__mots {
@@ -46,33 +67,39 @@
   pointer-events: none;
 }
 
-/* Le nom en Archivo, la police du site, en italique très condensée, rose
-   (maquette d'Anaïs du 14.12.2026). */
+/* Le rebord éclairé et le reflet du verre, sous le nom (gabarits/nom.ts). */
+.nom__rebord {
+  fill: url("#nom-epaule");
+}
+
+.nom__reflet {
+  fill: url("#nom-reflet");
+}
+
+/* Le nom dans Special Elite, la police du site actuel du club, dans sa seule
+   graisse. Ses capitales (0,69 em) sont au milieu exact de la gélule. */
 .nom__texte {
   font-family: var(--police);
-  font-size: 118px;
-  font-style: italic;
-  font-weight: 800;
-  font-stretch: 62%;
-  font-variation-settings: "wdth" 62, "wght" 800;
+  font-size: 124px;
+  font-weight: 400;
 }
 
 .nom:focus-visible {
-  outline: var(--filet) solid currentColor;
+  outline: var(--filet) solid var(--blanc);
   outline-offset: var(--filet);
-  color: var(--encre, #000);
 }
 
-/* Un grain léger sur la gélule (demande d'Anaïs du 14.12.2026). */
+/* Un grain léger sur la gélule (demande d'Anaïs du 14.12.2026) : celui du
+   mur (mur.css), même carreau, même dosage, pour qu'ils soient de la même image. */
 .nom::before {
   position: absolute;
   inset: 0;
   z-index: 1;
-  background: var(--grain);
+  background: url("../grain.png") 0 0 / 256px 256px;
   content: "";
   image-rendering: pixelated;
-  mix-blend-mode: screen;
-  opacity: 0.1;
+  mix-blend-mode: hard-light;
+  opacity: 0.06;
   pointer-events: none;
 }
 
@@ -99,10 +126,6 @@
 
 @media (prefers-reduced-motion: no-preference) {
   @media (hover: hover) and (pointer: fine) {
-    .nom:hover {
-      transform: scale(1.02);
-    }
-
     .nom:hover::after {
       transform: translateX(70%);
       transition: transform 1400ms cubic-bezier(0.2, 0.6, 0.4, 1);

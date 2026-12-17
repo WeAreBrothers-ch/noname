@@ -1,0 +1,155 @@
+/* Les cartes des soirées et des rendez-vous (gabarits/cartes.ts), à la
+   demande d'Eliott du 16.12.2026 : une carte par ligne, avec sa photo. La
+   photo a sa place, jamais sous le texte : toute la moitié droite sur un
+   écran large, le haut de la carte sur un téléphone, jusqu'au bord. Le nom
+   est dans le rose ou le vert du site, le reste en blanc sur noir. La ligne
+   du temps et le bouton, en bas, sont dans cartes-bas.css. */
+
+:root {
+  --texte-carte: clamp(1rem, 0.35vw + 0.9rem, 1.25rem);
+  --texte-heure: clamp(1.5rem, 1.9vw + 1rem, 2.75rem);
+  --carte-arrondi: 24px;
+  --carte-attente: #2b2b2b;
+  /* Le texte commence après la pastille, fixe à gauche de l'écran (arrivee.css) : elle ne passe jamais dessus au défilement. */
+  --carte-gauche: calc(max(1.25rem, var(--taille-arrivee) * 1.15) + 0.5rem);
+}
+
+.cartes {
+  display: grid;
+  row-gap: var(--gouttiere);
+  padding: var(--espace) 0;
+}
+
+.carte {
+  container-type: inline-size;
+  overflow: hidden;
+  border-radius: var(--carte-arrondi);
+  background: var(--papier);
+  color: var(--encre);
+}
+
+/* ---- La photo ---- */
+
+.carte__visuel {
+  position: relative;
+  aspect-ratio: 3 / 2;
+}
+
+.carte__visuel img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--cadre-x, 50%) var(--cadre-y, 50%);
+}
+
+/* Une affiche se montre en entier. */
+.carte__visuel--affiche {
+  aspect-ratio: auto;
+  padding: var(--gouttiere) var(--gouttiere) 0;
+}
+
+.carte__visuel--affiche img {
+  position: static;
+  height: auto;
+  object-fit: contain;
+}
+
+/* La photo n'est pas encore là : sa place se voit, et elle le dit. */
+.carte__visuel--attendu {
+  display: grid;
+  place-items: center;
+  background: var(--carte-attente);
+  font-size: var(--texte-carte);
+}
+
+/* ---- Le nom et la fréquence ---- */
+
+.carte__tete {
+  padding: calc(var(--gouttiere) * 1.25) var(--gouttiere) 0 var(--carte-gauche);
+}
+
+.carte__titre {
+  color: var(--rose);
+  /* Le plus long mot (« INTERNATIONAL », 7,63 em en Special Elite) tient dans la carte, même à 320 px. */
+  font-size: clamp(1.875rem, 10.8cqi, 4.6875rem);
+  overflow-wrap: break-word;
+  line-height: 1;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.carte__frequence {
+  margin-top: 0.5em;
+  font-size: var(--texte-carte);
+  line-height: 1.2;
+}
+
+.carte__entree {
+  display: flex;
+  gap: 0.3em;
+  margin: 0;
+  font-size: var(--texte-carte);
+}
+
+.carte__entree dd {
+  margin: 0;
+}
+
+/* Tablette : la photo reste au-dessus, plus allongée. */
+@media (min-width: 600px) {
+  .carte__visuel:not(.carte__visuel--affiche) {
+    aspect-ratio: 2 / 1;
+  }
+}
+
+/* ---- Écran large : le texte à gauche, la photo sur toute la moitié droite ---- */
+
+@media (min-width: 900px) {
+  :root {
+    --carte-gauche: calc(var(--taille-arrivee) * 1.15 + var(--gouttiere));
+  }
+
+  .carte {
+    display: grid;
+    grid-template-rows: 1fr auto;
+    min-height: clamp(26rem, 37vw, 38rem);
+  }
+
+  .carte:has(.carte__visuel) {
+    grid-template-columns: minmax(0, 48fr) minmax(0, 52fr);
+  }
+
+  /* Sans photo ni affiche, la carte n'a pas de hauteur à remplir. */
+  .carte:not(:has(.carte__visuel)) {
+    min-height: 0;
+  }
+
+  .carte__visuel,
+  .carte__visuel:not(.carte__visuel--affiche) {
+    grid-row: 1 / -1;
+    grid-column: 2;
+    aspect-ratio: auto;
+  }
+
+  .carte__visuel--affiche img {
+    position: absolute;
+    inset: var(--gouttiere);
+    width: calc(100% - 2 * var(--gouttiere));
+    height: calc(100% - 2 * var(--gouttiere));
+  }
+
+  .carte__tete,
+  .carte__bas {
+    grid-column: 1;
+  }
+
+  .carte__tete {
+    padding-top: calc(var(--gouttiere) * 1.5);
+  }
+
+  .carte__titre {
+    font-size: clamp(2.5rem, 5.2cqi, 6.25rem);
+  }
+}

@@ -14,7 +14,7 @@ import { lireProgramme } from "./programme-distant.ts";
 
 /** Cache les blocs des soirées finies, et leurs affiches. */
 function cacherSoireesPassees(maintenant: Date): void {
-  document.querySelectorAll<HTMLElement>(".bloc[data-fin], .rdv[data-fin]").forEach((bloc) => {
+  document.querySelectorAll<HTMLElement>(".bloc[data-fin], .carte[data-fin]").forEach((bloc) => {
     if (Date.parse(bloc.dataset["fin"] ?? "") <= maintenant.getTime()) bloc.hidden = true;
   });
 }

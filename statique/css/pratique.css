@@ -1,0 +1,86 @@
+/* Les infos pratiques (gabarits/pratique.ts), avec les cartes de cartes.css :
+   l'âge sur toute la largeur, les deux contacts côte à côte dessous ; une
+   seule colonne sur un téléphone. */
+
+.cartes--pratique {
+  /* La première info pratique, plus près de sa bande ; l'espace avant le pied est celui de .infos (demandes d'Anaïs du 14.12.2026). */
+  padding: calc(var(--espace) * 0.5) 0 0;
+}
+
+.carte__texte {
+  max-width: 46ch;
+  margin-top: 1em;
+  font-size: clamp(1rem, 0.75vw + 0.75rem, 1.5rem);
+  line-height: 1.35;
+  hyphens: manual;
+  text-wrap: pretty;
+}
+
+/* Ce qu'il faut avoir sur soi : à la taille des heures des rendez-vous. */
+.carte__fort {
+  font-size: var(--texte-heure);
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+.carte__fort + .carte__texte {
+  margin-top: 0.5em;
+}
+
+/* Dans une carte de contact, le bouton va d'une marge à l'autre : les deux sont égales. */
+.carte--demi .carte__tete,
+.carte--demi .carte__bas {
+  padding-right: var(--carte-gauche);
+}
+
+/* Le numéro est l'action : il remplit la largeur, assez grand pour se lire de loin et se recopier. */
+.carte__lien--numero {
+  justify-content: center;
+  justify-self: stretch;
+  min-height: 4.5rem;
+  font-size: var(--texte-heure);
+}
+
+/* ---- L'enseigne « +21 » (gabarits/enseigne.ts) ---- */
+
+.carte__visuel--enseigne {
+  overflow: hidden;
+  background: #050609;
+}
+
+/* Les signes tiennent toujours dans leur place ; le mur déborde autour et la remplit. */
+.enseigne {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.enseigne__coeur {
+  stop-color: var(--rose);
+}
+
+.enseigne__flanc {
+  stop-color: color-mix(in oklab, var(--rose) 72%, #000);
+}
+
+.enseigne__bord {
+  stop-color: color-mix(in oklab, var(--rose) 36%, #000);
+}
+
+@media (min-width: 900px) {
+  .cartes--pratique {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--gouttiere);
+  }
+
+  .cartes--pratique .carte:not(.carte--demi) {
+    grid-column: 1 / -1;
+  }
+
+  /* « RÉSERVATION DE TABLE » (11,4 em) tient sur une ligne : les deux cartes s'alignent. */
+  .carte--demi .carte__titre {
+    font-size: clamp(1.75rem, 6.9cqi, 4.375rem);
+  }
+}

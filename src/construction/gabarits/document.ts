@@ -12,7 +12,7 @@ import { ADRESSE_DE_LA_VUE, TITRE_DE_LA_VUE, type Vue } from "../../commun/vues.
 import { gabaritNom, TEINTE_DE_DEPART } from "./nom.ts";
 import { echapper } from "./outils.ts";
 
-const FEUILLES = ["polices", "jetons", "base", "mur", "nom", "son", "infos", "bloc", "bloc-image", "signes", "arrivee", "rubriques"] as const;
+const FEUILLES = ["polices", "jetons", "base", "mur", "nom", "son", "infos", "bloc", "bloc-image", "signes", "arrivee", "rubriques", "pied", "cartes", "cartes-bas", "pratique"] as const;
 
 /** Les feuilles de style, liées une par une depuis la racine du site. */
 export function feuillesDeStyle(feuilles: readonly string[] = FEUILLES): string {
@@ -57,7 +57,7 @@ function entete(d: DonneesDocument, titre: string, adresse: string): string {
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" href="/polices/archivo-vf.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/polices/special-elite.woff2" as="font" type="font/woff2" crossorigin>
 <script src="/js/navigateur/avant.js"></script>
 ${feuillesDeStyle()}
 <script type="application/ld+json">${d.jsonLd}</script>`;

@@ -20,6 +20,7 @@ import { gabaritDocument } from "./gabarits/document.ts";
 import { gabaritIntrouvable } from "./gabarits/introuvable.ts";
 import { gabaritSon } from "./gabarits/son.ts";
 import { adressesMusique, chargerMusique, publierMusique, type MusiqueDuSite } from "./musique.ts";
+import { verifierPhotos, type PhotosVerifiees } from "./photos.ts";
 import { chargerContenuLocal, chargerContenuSanity, configurationSanity } from "./sources.ts";
 
 const RACINE = fileURLToPath(new URL("../../", import.meta.url));
@@ -61,8 +62,17 @@ function description(contenu: ContenuClub, vue: Vue): string {
 }
 
 /** Sous l'accueil : les soirées à venir, les rendez-vous et les infos pratiques, dans la disposition du 07.12.2026. */
-function lesBlocs(contenu: ContenuClub, maintenant: Date): string {
-  return gabaritRubriques(soireesAVenir(contenu.soirees, maintenant), contenu.rendezVous, contenu.reglages);
+function lesBlocs(contenu: ContenuClub, photos: PhotosVerifiees, maintenant: Date): string {
+  return gabaritRubriques({
+    soirees: soireesAVenir(contenu.soirees, maintenant),
+    rendezVous: photos.rendezVous,
+    photosAttendues: photos.manquantes,
+    reglages: contenu.reglages,
+  });
+}
+
+function rapportPhotos(photos: PhotosVerifiees): string {
+  return photos.manquantes.size === 0 ? "" : ` Photos à déposer dans statique/ : ${[...photos.manquantes.values()].join(", ")}.`;
 }
 
 function rapportMusique(musique: MusiqueDuSite | undefined): string {
@@ -72,6 +82,7 @@ function rapportMusique(musique: MusiqueDuSite | undefined): string {
 export async function construire({ maintenant, env, dossierContenu, dossierMusique, sortie }: OptionsConstruction): Promise<string> {
   const { contenu, origine } = await chargerContenu(env, dossierContenu);
   const musique = await chargerMusique(dossierMusique);
+  const photos = await verifierPhotos(contenu.rendezVous, join(RACINE, "statique"));
   const { reglages } = contenu;
   const nuit = prochaineNuit(reglages.horaires, contenu.soirees, maintenant);
   const aVenir = soireesAVenir(contenu.soirees, maintenant);
@@ -80,7 +91,7 @@ export async function construire({ maintenant, env, dossierContenu, dossierMusiq
     url,
     phrase: phraseProchaineNuit(nuit),
     ...(nuit === undefined ? {} : { valableJusquA: nuit.fin }),
-    blocs: lesBlocs(contenu, maintenant),
+    blocs: lesBlocs(contenu, photos, maintenant),
     pied: gabaritPied(reglages),
     arrivee: gabaritArrivee(reglages),
     son: gabaritSon(musique === undefined ? undefined : adressesMusique(musique)),
@@ -101,7 +112,7 @@ export async function construire({ maintenant, env, dossierContenu, dossierMusiq
   await writeFile(join(sortie, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${adresses}</urlset>\n`, "utf8");
 
   const archives = piecesArchives(soireesPassees(contenu.soirees, maintenant), contenu.archives).length;
-  return `Site construit dans ${sortie} à partir de ${origine} : ${aVenir.length} soirée(s) à venir, ${contenu.rendezVous.length} rendez-vous régulier(s), ${archives} affiche(s) d'archives, ${rapportMusique(musique)}.\n`;
+  return `Site construit dans ${sortie} à partir de ${origine} : ${aVenir.length} soirée(s) à venir, ${contenu.rendezVous.length} rendez-vous régulier(s), ${archives} affiche(s) d'archives, ${rapportMusique(musique)}.${rapportPhotos(photos)}\n`;
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

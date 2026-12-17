@@ -33,24 +33,22 @@ oklch(0.846 0.074 266.5) | #26282d | contenu
 oklch(0.856 0.107 317.4) | #26282d | contenu
 oklch(0.856 0.087 354.1) | #26282d | contenu
 oklch(0.853 0.078 22.7) | #26282d | contenu
-# Bouton NO NAME, en verre depuis le 12.12.2026 (nom.css) : lettres vives sur le cœur du verre éteint (oklch 0.27 0.03, le plus clair sous
-# elles), au repos et au plus fort du temps (pouls : plus claires, moins colorées) ; noires au survol sur le verre allumé, là où il est le
-# plus sombre sous une lettre (couleur mesurée dans le navigateur le 12.12.2026, lettres au repos et grossies sur le temps) (gros)
-oklch(0.8 0.2 152.6) | oklch(0.27 0.03 152.6) | gros
-oklch(0.92 0.09 152.6) | oklch(0.27 0.03 152.6) | gros
---nuit | #00a354 | gros
-oklch(0.8 0.135 204.6) | oklch(0.27 0.03 204.6) | gros
-oklch(0.92 0.0608 204.6) | oklch(0.27 0.03 204.6) | gros
---nuit | #009ba8 | gros
-oklch(0.72 0.14 266.5) | oklch(0.27 0.03 266.5) | gros
-oklch(0.84 0.063 266.5) | oklch(0.27 0.03 266.5) | gros
---nuit | #526db1 | gros
-oklch(0.72 0.22 317.4) | oklch(0.27 0.03 317.4) | gros
-oklch(0.84 0.099 317.4) | oklch(0.27 0.03 317.4) | gros
---nuit | #9846b2 | gros
-oklch(0.74 0.18 354.1) | oklch(0.27 0.03 354.1) | gros
-oklch(0.86 0.081 354.1) | oklch(0.27 0.03 354.1) | gros
---nuit | #b74d7e | gros
-oklch(0.7 0.19 22.7) | oklch(0.27 0.03 22.7) | gros
-oklch(0.82 0.0855 22.7) | oklch(0.27 0.03 22.7) | gros
---nuit | #b53f41 | gros
+# Bouton NO NAME, en verre depuis le 16.12.2026 (nom.css) : le nom, rose ou vert selon la pastille, sur le cœur du verre
+# (clarté 0.33, l'endroit le plus clair sous les lettres), dans chacune des quatre couleurs du mur : bleu, rose, jaune, vert (gros)
+--rose | oklch(0.33 0.09 250) | gros
+--vert | oklch(0.33 0.09 250) | gros
+--rose | oklch(0.33 0.09 355) | gros
+--vert | oklch(0.33 0.09 355) | gros
+--rose | oklch(0.33 0.068 100) | gros
+--vert | oklch(0.33 0.068 100) | gros
+--rose | oklch(0.33 0.09 150) | gros
+--vert | oklch(0.33 0.09 150) | gros
+# Cartes des soirées et des rendez-vous (16.12.2026, cartes.css), à côté de la photo, jamais dessus : le nom, rose ou vert (gros),
+# les infos en blanc (contenu) sur le noir ; « [Photo à fournir] » sur le gris de sa place ; le bouton, noir sur la couleur de la pastille, et blanc au survol
+--rose | #000 | gros
+--vert | #000 | gros
+--blanc | #000 | contenu
+--blanc | #2b2b2b | contenu
+--nuit | --rose | contenu
+--nuit | --vert | contenu
+--nuit | --blanc | contenu

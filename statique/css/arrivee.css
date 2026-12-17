@@ -1,5 +1,5 @@
 /* La page d'arrivée (maquette d'Anaïs du 12.12.2026, gabarits/arrivee.ts) :
-   une grille de huit colonnes, marges et gouttières de 20 px, en Helvetica
+   une grille de huit colonnes, marges et gouttières de 20 px,
    blanc sur noir : le site est toujours sombre depuis le 14.12.2026 (le
    mode clair est supprimé ; la pastille passe du rose au vert). La pastille en haut à gauche ; l'adresse sur
    la 4e colonne, les horaires à côté, sur la 7e ; en bas, l'e-mail sous
@@ -237,6 +237,16 @@ html:not(.avec-script) .pastille {
 
   .arrivee__instagram {
     grid-row: 5;
+  }
+}
+
+/* Sur un petit téléphone, l'e-mail est plus long que la place qui reste : tout part une colonne plus tôt. */
+@media (width < 24rem) {
+  .arrivee__adresse,
+  .arrivee__horaires,
+  .arrivee__mail,
+  .arrivee__instagram {
+    grid-column: 3 / -1;
   }
 }
 

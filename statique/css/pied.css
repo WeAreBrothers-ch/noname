@@ -1,0 +1,151 @@
+/* Le pied de page (gabarits/rubriques.ts) : une grille de six colonnes. */
+
+:root {
+  /* 2 px de moins que la version du 07.12.2026 (demande d'Anaïs du 14.12.2026). */
+  --texte-grand: clamp(20px, 2.6vw + 4px, 38px);
+  /* La ligne du tableau (19 em en Special Elite) tient dans sa moitié de page dès 761 px. */
+  --texte-pied: clamp(15px, 2.6vw - 4px, 25px);
+}
+
+/* Un numéro de téléphone ne se coupe jamais en deux (demande d'Anaïs du 14.12.2026). */
+.pied a[href^="tel:"] {
+  white-space: nowrap;
+}
+
+/* Fond noir, texte rose, dans les deux modes (demandes d'Anaïs du 14.12.2026) :
+   l'encre et le papier s'inversent dans le pied, ses filets suivent. */
+.pied {
+  --encre: var(--rose);
+  --papier: #000;
+  position: relative;
+  z-index: 1;
+  background: var(--papier);
+  padding: var(--gouttiere);
+  color: var(--encre);
+}
+
+.pied a {
+  text-decoration: none;
+}
+
+/* Le texte rose sur le noir, avec le même grain léger que le bouton (demande d'Anaïs du 14.12.2026). */
+.pied::after {
+  position: absolute;
+  inset: 0;
+  background: var(--grain);
+  content: "";
+  image-rendering: pixelated;
+  mix-blend-mode: screen;
+  opacity: 0.1;
+  pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .pied a:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 0.08em;
+  }
+}
+
+.pied__haut {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  column-gap: var(--gouttiere);
+  align-items: start;
+}
+
+.pied__gauche {
+  grid-column: 1 / 4;
+}
+
+.pied__nav {
+  font-size: var(--texte-grand);
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+
+.pied__nav a {
+  white-space: nowrap;
+}
+
+.pied__adresse {
+  grid-column: 4;
+  grid-row: 1;
+  font-size: var(--texte-pied);
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+/* Le tableau des numéros et des horaires, sur les colonnes 5 et 6 ; les lignes reprennent ses colonnes (subgrid), les filets courent d'un bout à l'autre. */
+.pied__tableau {
+  grid-column: 5 / 7;
+  grid-row: 1;
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  justify-content: space-between;
+  column-gap: 12px;
+  font-size: var(--texte-pied);
+  line-height: 1.2;
+}
+
+.pied__ligne {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  padding: 0 0 6px;
+  border-bottom: 1.5px solid var(--encre);
+  white-space: nowrap;
+}
+
+.pied__ligne + .pied__ligne {
+  padding-top: 6px;
+}
+
+.pied__ligne > :last-child {
+  justify-self: end;
+}
+
+.pied__bas {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 64px;
+  font-size: 12px;
+}
+
+/* Le tableau ne tient sur deux colonnes que sur un très grand écran (la police est large) : en dessous, il passe sous l'adresse, sur les colonnes 4 à 6. */
+@media (max-width: 1919px) {
+  .pied__adresse {
+    grid-column: 4 / 7;
+  }
+
+  .pied__tableau {
+    grid-column: 4 / 7;
+    grid-row: 2;
+    margin-top: 24px;
+  }
+}
+
+/* ---- Téléphone ---- */
+
+@media (max-width: 760px) {
+  .pied__haut {
+    grid-template-columns: 1fr;
+    row-gap: 32px;
+  }
+
+  .pied__gauche,
+  .pied__adresse,
+  .pied__tableau {
+    grid-column: 1;
+    grid-row: auto;
+    margin-top: 0;
+  }
+}
+
+/* Petit téléphone : la ligne du tableau prend toute la largeur, sans en sortir. */
+@media (width < 24rem) {
+  .pied__tableau {
+    column-gap: 8px;
+    font-size: clamp(12px, 4.1vw, 15px);
+  }
+}

@@ -1,9 +1,8 @@
 /* Le gros bouton NO NAME, au milieu de la page d'arrivée (maquette d'Anaïs
-   du 12.12.2026) : une gélule noire (dans les deux modes), le nom en
-   Archivo Extra Bold italique, très condensé (resserré encore à 78 %), en
-   rose, une étoile accrochée en bas à gauche du N, l'autre en haut à
-   droite du E (maquette d'Anaïs du 14.12.2026). Il mène à la page des infos ; sur elle, il ramène
-   à l'accueil. Le nom lisible par les lecteurs d'écran est dans le texte,
+   du 12.12.2026) : une gélule de verre, comme une boule du mur allumée tout bas
+   (demande d'Eliott du 16.12.2026, nom.css), le nom en rose, dans Special
+   Elite, la police du site actuel du club, et sans étoiles (demande d'Eliott
+   du 17.12.2026). Il mène aux infos. Le nom lisible par les lecteurs d'écran est dans le texte,
    le dessin est caché pour eux. */
 
 import { ADRESSE_DE_LA_VUE, OU_MENE_LE_NOM, type Vue } from "../../commun/vues.ts";
@@ -11,15 +10,21 @@ import { ADRESSE_DE_LA_VUE, OU_MENE_LE_NOM, type Vue } from "../../commun/vues.t
 /** Le mur s'allume en bleu : le bouton commence dans la même teinte (jetons.css). */
 export const TEINTE_DE_DEPART = "teinte-3";
 
-/* Une étoile à quatre branches, plus longue que large, centrée sur 0,0. */
-const ETOILE = "M0 -40 C0.6 -9 1.8 -2.5 34 0 C1.8 2.5 0.6 9 0 40 C-0.6 9 -1.8 2.5 -34 0 C-1.8 -2.5 -0.6 -9 0 -40 Z";
+/* Le verre, aux proportions d'une boule du mur (navigateur/lumieres/boules.ts) :
+   le rebord clair sur les deux épaules du haut, et le reflet doux en haut à droite,
+   penché de 36°. La gélule finit à droite par une demi-boule de 213 : le reflet y
+   tombe au même endroit que sur une boule. */
+const VERRE = `<defs>
+<radialGradient id="nom-epaule"><stop offset="0" stop-color="#f1e9dc" stop-opacity="0.9"/><stop offset="1" stop-color="#f1e9dc" stop-opacity="0"/></radialGradient>
+<radialGradient id="nom-reflet"><stop offset="0" stop-color="#fcfcfc" stop-opacity="0.42"/><stop offset="0.5" stop-color="#fcfcfc" stop-opacity="0.18"/><stop offset="1" stop-color="#fcfcfc" stop-opacity="0"/></radialGradient>
+<clipPath id="nom-filet"><path clip-rule="evenodd" d="M106.5 0H591.5A106.5 106.5 0 0 1 591.5 213H106.5A106.5 106.5 0 0 1 106.5 0ZM106.5 3.5A103 103 0 0 0 106.5 209.5H591.5A103 103 0 0 0 591.5 3.5Z"/></clipPath>
+</defs>
+<g class="nom__rebord" clip-path="url(#nom-filet)"><ellipse cx="58" cy="22" rx="92" ry="60"/><ellipse cx="640" cy="22" rx="80" ry="52" opacity="0.65"/></g>
+<ellipse class="nom__reflet" rx="34" ry="18.7" transform="translate(626 58) rotate(36)"/>`;
 
 const DESSIN = `<svg class="nom__dessin" viewBox="0 0 698 213" aria-hidden="true" focusable="false">
-<g>
-<g transform="translate(349 0) scale(0.78 1) translate(-349 0)"><text class="nom__texte" x="349" y="147" text-anchor="middle">NO NAME</text></g>
-<path d="${ETOILE}" transform="translate(202 152)"/>
-<path d="${ETOILE}" transform="translate(511 67)"/>
-</g>
+${VERRE}
+<text class="nom__texte" x="349" y="149.3" text-anchor="middle">NO NAME</text>
 </svg>`;
 
 /* Une seule page (navigateur/vues.ts) : depuis l'accueil comme depuis /infos/, il mène aux infos. */

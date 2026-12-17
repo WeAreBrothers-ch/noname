@@ -2,27 +2,30 @@
   {
     "id": "salsa",
     "nom": "Salsa Night",
-    "frequence": { "type": "mensuelle", "rang": 2, "jour": 4 },
+    "frequence": {"type": "mensuelle", "rang": 2, "jour": 4},
     "ouverture": "20:30",
     "fermeture": "00:00",
     "description": "Cours de salsa cubaine de 20h30 à 21h30, puis Salsa Night jusqu’à minuit.",
+    "photo": {"url": "images/salsa.jpg", "largeur": 1600, "hauteur": 1068, "texteAlternatif": "Les platines du No Name devant la piste vide, le mur de boules allumé à gauche, la scène rouge à droite.", "genre": "photo", "pointFocal": {"x": 0.3, "y": 0.6}},
     "aConfirmer": true
   },
   {
     "id": "26-minutes",
     "nom": "26 Minutes",
-    "frequence": { "type": "hebdomadaire", "jour": 5 },
+    "frequence": {"type": "hebdomadaire", "jour": 5},
     "ouverture": "19:00",
     "description": "Enregistrement live. Portes à 19h, enregistrement à 20h.",
+    "photo": {"url": "images/26-minutes.jpg", "largeur": 1600, "hauteur": 1068, "texteAlternatif": "Une table de mixage au premier plan, le bar et le mur de boules allumé derrière, au No Name.", "genre": "photo", "pointFocal": {"x": 0.62, "y": 0.45}},
     "aConfirmer": true
   },
   {
     "id": "comedy-club",
     "nom": "The International Comedy Club",
-    "frequence": { "type": "mensuelle", "rang": "dernier", "jour": 5 },
+    "frequence": {"type": "mensuelle", "rang": "dernier", "jour": 5},
     "ouverture": "20:00",
     "lien": "http://internationalcomedy.club/",
     "description": "Spectacles vers 20h.",
+    "photo": {"url": "images/comedy-club.jpg", "largeur": 1600, "hauteur": 1068, "texteAlternatif": "Des fauteuils de velours rouge autour d’une table basse, dans la salle du No Name.", "genre": "photo", "pointFocal": {"x": 0.6, "y": 0.65}},
     "aConfirmer": true
   }
 ]

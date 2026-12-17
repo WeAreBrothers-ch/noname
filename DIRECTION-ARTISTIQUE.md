@@ -540,6 +540,91 @@ décalé par rapport au reste », puis : « Ce n'est pas la position qui pose pr
   écrites : CT-03 et CO-11 pour `nom.css` (`.anti-slop-exceptions`).
 - **Le bouton Son** reste une petite gélule noire plate : Eliott n'en a pas parlé.
 
+### Ajout du 16.12.2026 : le verre du mur sur le bouton d'Anaïs
+
+**Demande d'Eliott**, sur une capture de l'accueil de la version d'Anaïs : « je trouve que le
+bouton ne va pas avec le fond ». La gélule était d'un noir plat, sans volume, avec un grain
+deux fois plus gros que celui du mur.
+
+- **Ce qui ne change pas** : sa place, sa forme, sa taille, le nom en Archivo italique, les deux
+  étoiles, le rose (ou le vert de la pastille), l'éclat qui la traverse au survol. Seul le
+  grossissement de 2 % au survol est retiré (anti-slop MV-03).
+- **Sa matière** devient celle des boules d'Anaïs (`lumieres/boules.ts`) : une boule étirée,
+  allumée tout bas, plus claire au cœur et sombre au bord ; le rebord éclairé sur les deux
+  épaules du haut ; un seul reflet doux en haut à droite, penché de 36° ; le noir de l'alvéole
+  autour ; le grain du mur, même carreau, même dosage.
+- **Sa couleur** suit la teinte principale du mur (bleu, rose, jaune, vert), en 300 ms. Le verre
+  reste assez sombre pour que le nom se lise dans les huit cas (`paires.txt`).
+- **Au clavier**, le contour est blanc : il était noir sur le mur noir, donc invisible.
+
+### Ajout du 16.12.2026 : une photo dans chaque carte de rendez-vous
+
+**Demande d'Eliott**, sur une capture de la carte Salsa Night : « ces cartes ne vont pas, elle sont
+ennuyantes et il faudra mettre une photo aussi qui accompgen les infos ». C'étaient trois aplats
+roses identiques, côte à côte, au texte noir.
+
+- **Une carte par ligne, et la photo a sa place** : toute la moitié droite sur un ordinateur, le haut
+  de la carte sur un téléphone, jusqu'au bord, jamais sous le texte ni sous un voile. Une première
+  version, texte posé sur la photo, a été refusée par Eliott le même jour (« on met où la photo ? Ça
+  va pas »). Les photos montrent le club, de nuit (demande d'Eliott du 01.12.2026).
+- **Le nom en très grand**, en Archivo condensé, rose ou vert selon la pastille : c'est le seul
+  élément dominant. La fréquence dessous, en blanc.
+- **La soirée en ligne du temps** (20h30, 21h30, 00h), au même trait que les horaires de l'accueil.
+  Les heures de 26 Minutes sont remises dans l'ordre : les portes à 19h, puis l'enregistrement à 20h.
+- **Le texte commence après la pastille**, fixe à gauche de l'écran : elle ne passe plus sur les
+  heures quand la page défile.
+- **Une affiche** de soirée se montre en entier, à la même place, sans recadrage.
+- **Photos prévues** (accord d'Eliott du 16.12.2026) : trois vues de la salle publiées en 2014 dans
+  la galerie de chauderon18.ch. `img-6` (les platines) pour Salsa Night, `img-2` (la table de mixage)
+  pour 26 Minutes, `img-1` (les fauteuils rouges) pour le Comedy Club. Elles montrent le lieu, pas
+  les soirées. **Le club doit confirmer les droits avant la mise en ligne.**
+- **Tant qu'un fichier manque**, sa place reste visible, en gris, avec « [Photo à fournir] », et la
+  construction nomme le fichier attendu dans `statique/images/`.
+
+### Ajout du 17.12.2026 : les infos pratiques retravaillées
+
+**Demande d'Eliott**, sur une capture des infos pratiques : « cette partie aussi doit être plus
+travailler, ça ne va pas ». C'étaient trois paragraphes blancs de la même taille, posés sur les
+boules, séparés de filets : rien ne ressortait, et le fond gênait la lecture.
+
+- **Ce qui décide de l'entrée vient d'abord**, sur toute la largeur : l'âge et la pièce d'identité.
+  Les objets trouvés passent en dernier.
+- **« +21 » s'écrit en boules allumées**, sur un morceau du mur du club (D1) : la même boule que
+  derrière (`lumieres/boules.ts`), rose ou verte selon la pastille. C'est l'idée d'Eliott du
+  29.11.2026 (« Lettres en points lumineux »), et l'image de cette carte à la place d'une photo.
+  Immobile, cachée aux lecteurs d'écran : le texte dit l'âge.
+- **Les deux raisons d'appeler** sont côte à côte dessous, chacune avec son numéro en grand dans
+  le bouton : il se lit de loin sur un ordinateur, et il s'appelle d'un doigt sur un téléphone.
+- **Même matière que les rendez-vous** (`cartes.css`) : noir, titres en Archivo condensé.
+- **Les règles du club sont inchangées** ; seules les tournures qui entouraient les numéros sont
+  raccourcies, puisque le numéro est sorti du texte.
+
+### Ajout du 17.12.2026 : le nom dans la police du club, sans étoiles
+
+**Demande d'Eliott**, sur une capture du bouton : « enleve les étoiles et change la police pour leur
+police officiel, celle qui avait avant ».
+
+- **NO NAME passe en Special Elite**, la police du site actuel du club, chauderon18.ch (D9), déjà
+  celle du bouton de la version d'Eliott. Il quitte l'Archivo italique condensée du 14.12.2026.
+- **Les deux étoiles du bouton sont retirées.** Le verre, la couleur du nom et l'éclat au survol ne
+  changent pas.
+
+### Ajout du 17.12.2026 : tout le site dans la police du club
+
+**Demande d'Eliott**, sur une capture de la carte Salsa Night : « il faut aussi changer les
+polices ».
+
+- **Special Elite partout**, comme sur chauderon18.ch (D9) : elle remplace l'Archivo du 14.12.2026,
+  retirée du site (elle reste dans l'historique Git, jusqu'au commit 85acff7). Une seule police, une
+  seule graisse : la hiérarchie passe par la taille, la couleur et la place.
+- **Tailles reprises sur ses mesures** : elle est plus large que l'Archivo condensée. Le nom des
+  rendez-vous suit son plus long mot (« INTERNATIONAL », 7,63 em) ; « RÉSERVATION DE TABLE » tient
+  sur une ligne sur un écran large, les deux cartes de contact s'alignent.
+- **Pied de page** : le tableau tient dans sa moitié de page dès 761 px ; la signature passe de 10 à
+  12 px, la machine à écrire ne se lit pas plus petit.
+- **Petit téléphone (moins de 384 px)** : les infos de l'accueil partent une colonne plus tôt, pour
+  que l'e-mail tienne en entier.
+
 ## 5. Boîte morphologique (P-04)
 
 | Paramètre | Valeurs permises | Ancre |

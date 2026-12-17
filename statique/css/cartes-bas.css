@@ -1,0 +1,122 @@
+/* Le bas des cartes (cartes.css) : la soirée en une ligne du temps, au même
+   trait que les horaires de l'accueil (arrivee.css), et le bouton. */
+
+.carte__bas {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(var(--gouttiere) * 1.25);
+  padding: calc(var(--gouttiere) * 2) var(--gouttiere) calc(var(--gouttiere) * 1.25) var(--carte-gauche);
+}
+
+.deroule {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Chaque moment : son heure, puis le trait jusqu'à l'heure suivante ; dessous, ce qui commence. */
+.deroule__moment {
+  display: grid;
+  flex: 1 1 0;
+  grid-template-columns: auto 1fr;
+  align-content: start;
+  align-items: center;
+  min-width: 0;
+}
+
+.deroule__moment::after {
+  grid-row: 1;
+  grid-column: 2;
+  margin: 0.08em 0.5rem 0;
+  height: 2px;
+  background: currentColor;
+  content: "";
+}
+
+.deroule__moment:last-child {
+  flex: 0 0 auto;
+  max-width: 55%;
+}
+
+.deroule__moment:last-child::after {
+  content: none;
+}
+
+.deroule time {
+  font-size: var(--texte-heure);
+  line-height: 1.1;
+}
+
+.deroule__libelle {
+  grid-column: 1 / -1;
+  padding-right: 0.75em;
+  font-size: var(--texte-carte);
+  line-height: 1.2;
+}
+
+.deroule__moment:last-child .deroule__libelle {
+  padding-right: 0;
+}
+
+/* ---- Le bouton ---- */
+
+.carte__lien {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  min-height: 3rem;
+  max-width: 100%;
+  padding: 0 1.25em;
+  border-radius: 999px;
+  background: var(--rose);
+  color: var(--nuit);
+  font-size: var(--texte-carte);
+  line-height: 1.1;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color var(--duree-survol) ease,
+    transform var(--duree-pression) var(--ease-out);
+}
+
+/* Les lettres qui changent au survol (navigateur/brouillage.ts) restent noires : leurs couleurs ne se liraient pas sur le bouton. */
+.carte__lien .brouille__lettre[class*="teinte-"] {
+  color: inherit;
+}
+
+.carte__lien:focus-visible {
+  outline: var(--filet) solid var(--encre);
+  outline-offset: var(--filet);
+}
+
+/* Petit téléphone : le bouton va d'une marge à l'autre, son texte reste sur une ligne. */
+@media (width < 24rem) {
+  .carte__lien {
+    justify-content: center;
+    justify-self: stretch;
+    padding-inline: 0.5em;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .carte__lien:hover {
+    background: var(--encre);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .carte__lien:active {
+    transform: scale(0.97);
+  }
+}
+
+@media (min-width: 900px) {
+  .carte__bas {
+    padding-bottom: calc(var(--gouttiere) * 1.5);
+  }
+
+  .deroule {
+    max-width: 40rem;
+  }
+}

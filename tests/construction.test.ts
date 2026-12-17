@@ -69,7 +69,7 @@ describe("construction du site", () => {
 
   it("dispose les infos comme la version du 07.12.2026 : les soirées, les rendez-vous, les infos pratiques, chacun sous sa bande, puis le pied de page", () => {
     const debut = infos.indexOf("<main");
-    const reperes = ['id="soirees"', 'id="soiree-proche"', 'id="rendez-vous"', ">Salsa Night<", 'id="infos-pratiques"', ">Objets trouvés<", ">Réservation <br>de table<", ">Âge et accès<", '<footer class="pied">'];
+    const reperes = ['id="soirees"', 'id="soiree-proche"', 'id="rendez-vous"', ">Salsa Night<", 'id="infos-pratiques"', ">Âge et accès<", ">Réservation de table<", ">Objets trouvés<", '<footer class="pied">'];
     const places = reperes.map((repere) => infos.indexOf(repere, debut));
     assert.ok(places.every((place) => place > 0), `absent : ${reperes.filter((_, rang) => (places[rang] ?? -1) < 0).join(", ")}`);
     assert.deepEqual([...places].sort((a, b) => a - b), places);
@@ -84,8 +84,8 @@ describe("construction du site", () => {
   });
 
   it("donne une colonne à chaque soirée annoncée, qui se cache après sa nuit", () => {
-    assert.match(infos, /<article class="rdv" id="soiree-proche" data-fin="2026-12-04T03:00:00.000Z">/);
-    assert.match(infos, /<article class="rdv" id="soiree-piege" data-fin="2026-12-06T04:00:00.000Z">/);
+    assert.match(infos, /<article class="carte" id="soiree-proche" data-fin="2026-12-04T03:00:00.000Z">/);
+    assert.match(infos, /<article class="carte" id="soiree-piege" data-fin="2026-12-06T04:00:00.000Z">/);
   });
 
   it("ne montre jamais une soirée passée", () => {
@@ -104,7 +104,7 @@ describe("construction du site", () => {
   });
 
   it("écrit la fréquence de chaque rendez-vous en capitales", () => {
-    assert.match(infos, /<p class="rdv__frequence">2E JEUDI DU MOIS<\/p>/);
+    assert.match(infos, /<p class="carte__frequence">2E JEUDI DU MOIS<\/p>/);
   });
 
   it("annonce aux moteurs de recherche les soirées confirmées, chacune avec l'adresse de son bloc", () => {

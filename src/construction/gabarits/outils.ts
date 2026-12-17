@@ -42,10 +42,11 @@ export function lienTelephone(numero: string): string {
 /**
  * Les attributs src et srcset d'une image affichée à `largeur` pixels. Les
  * images de Sanity sont recadrées et compressées par son serveur d'images ;
- * une image du site est servie telle quelle.
+ * une image du site est servie telle quelle, depuis la racine, pour que les
+ * deux adresses (/ et /infos/) la trouvent.
  */
 export function sourcesImage(url: string, largeur: number, qualite: number): string {
-  if (!estSurSanity(url)) return `src="${echapper(url)}"`;
+  if (!estSurSanity(url)) return `src="${echapper(url.startsWith("https:") ? url : `/${url}`)}"`;
   const taille = (l: number): string => `${url}?w=${l}&auto=format&q=${qualite}`;
   return `src="${echapper(taille(largeur))}" srcset="${echapper(`${taille(largeur)} 1x, ${taille(largeur * 2)} 2x`)}"`;
 }
