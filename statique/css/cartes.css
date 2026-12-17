@@ -2,7 +2,7 @@
    demande d'Eliott du 16.12.2026 : une carte par ligne, avec sa photo. La
    photo a sa place, jamais sous le texte : toute la moitié droite sur un
    écran large, le haut de la carte sur un téléphone, jusqu'au bord. Le nom
-   est dans le rose ou le vert du site, le reste en blanc sur noir. La ligne
+   est dans le rose du site, le reste en blanc sur noir. La ligne
    du temps et le bouton, en bas, sont dans cartes-bas.css. */
 
 :root {
@@ -10,8 +10,8 @@
   --texte-heure: clamp(1.5rem, 1.9vw + 1rem, 2.75rem);
   --carte-arrondi: 24px;
   --carte-attente: #2b2b2b;
-  /* Le texte commence après la pastille, fixe à gauche de l'écran (arrivee.css) : elle ne passe jamais dessus au défilement. */
-  --carte-gauche: calc(max(1.25rem, var(--taille-arrivee) * 1.15) + 0.5rem);
+  /* Le texte commence après le bouton Son, fixe à gauche de l'écran (son.css) : il ne passe jamais dessus au défilement. */
+  --carte-gauche: calc(var(--son-boule) + 0.5rem);
 }
 
 .cartes {
@@ -73,7 +73,7 @@
 .carte__titre {
   color: var(--rose);
   /* Le plus long mot (« INTERNATIONAL », 7,63 em en Special Elite) tient dans la carte, même à 320 px. */
-  font-size: clamp(1.875rem, 10.8cqi, 4.6875rem);
+  font-size: clamp(1.75rem, calc((100cqi - var(--carte-gauche) - var(--gouttiere)) / 7.7), 4.6875rem);
   overflow-wrap: break-word;
   line-height: 1;
   text-transform: uppercase;
@@ -108,7 +108,7 @@
 
 @media (min-width: 900px) {
   :root {
-    --carte-gauche: calc(var(--taille-arrivee) * 1.15 + var(--gouttiere));
+    --carte-gauche: calc(var(--son-boule) + var(--gouttiere));
   }
 
   .carte {

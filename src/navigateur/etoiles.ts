@@ -1,8 +1,8 @@
 /* Une traînée de petites étoiles à quatre branches, celles du bouton NO NAME
    (gabarits/nom.ts), qui naissent sous la souris et s'éteignent derrière elle
    (demande d'Anaïs du 14.12.2026). Seulement à la souris, jamais au doigt ;
-   rien si la personne demande moins de mouvement. Les étoiles prennent la
-   couleur de la pastille (--rose, rose ou vert) et ne gênent aucun clic. */
+   rien si la personne demande moins de mouvement. Les étoiles prennent le
+   rose du site (--rose) et ne gênent aucun clic. */
 
 const ETOILE = "M0 -40 C0.6 -9 1.8 -2.5 34 0 C1.8 2.5 0.6 9 0 40 C-0.6 9 -1.8 2.5 -34 0 C-1.8 -2.5 -0.6 -9 0 -40 Z";
 const SVG = "http://www.w3.org/2000/svg";

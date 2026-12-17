@@ -23,12 +23,7 @@
   margin-top: calc(var(--haut) / 2);
   overflow: hidden;
   border-radius: 999px;
-  /* Le verre, du cœur au bord, dans la teinte du mur. Assez sombre pour que le nom, rose ou vert, se lise toujours (paires.txt). */
-  --chroma-verre: 0.09;
-  --verre-coeur: oklch(0.33 var(--chroma-verre) var(--teinte));
-  --verre-milieu: oklch(0.27 calc(var(--chroma-verre) * 0.8) var(--teinte));
-  --verre-bas: oklch(0.17 calc(var(--chroma-verre) * 0.5) var(--teinte));
-  --verre-bord: oklch(0.1 calc(var(--chroma-verre) * 0.2) var(--teinte));
+  /* Le verre, du cœur au bord (jetons.css). */
   background: radial-gradient(ellipse 58% 78% at 52% 38%, var(--verre-coeur), var(--verre-milieu) 50%, var(--verre-bas) 82%, var(--verre-bord));
   /* L'ombre du verre en bas, et le noir de l'alvéole autour, comme chaque boule. */
   box-shadow:
@@ -40,11 +35,6 @@
   transition:
     --teinte var(--duree-couleur) ease,
     transform var(--duree-pression) var(--ease-out);
-}
-
-/* Le jaune sombre a moins de couleur à donner sur un écran courant (sRGB). */
-.nom.teinte-4 {
-  --chroma-verre: 0.068;
 }
 
 .nom__mots {

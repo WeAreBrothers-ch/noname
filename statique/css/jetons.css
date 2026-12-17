@@ -44,7 +44,6 @@
 :root {
   /* Le rose du bouton NO NAME, des bandes et des cartes (maquette d'Anaïs du 14.12.2026). */
   --rose: #e85dc8;
-  --vert: #3fd47e;
   /* Le grain léger posé sur ces éléments roses et sur le bouton. */
   --grain: url("../grain.png") 0 0 / 160px 160px;
   /* Couleurs fixes */
@@ -79,6 +78,8 @@
   --marge: var(--ligne);
   --filet: 3px;
   --mesure: 34em;
+  /* Le bouton Son : la boule, un peu plus petite sur un téléphone, où les cartes ont besoin de la place. */
+  --son-boule: 2.25rem;
   /* Le bouton Son, musique coupée : le haut de son égaliseur, estompé. */
   --opacite-onde-coupee: 0.3;
 
@@ -108,11 +109,6 @@
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
 }
 
-/* La pastille passe le rose au vert (navigateur/theme.ts). */
-[data-couleur="vert"] {
-  --rose: var(--vert);
-}
-
 /* Les couleurs qui suivent la teinte d'un élément : sa couleur allumée en
    clair (--fond, le titre des blocs d'infos) et en vif (--vive, les
    lettres du bouton NO NAME sur le noir, les signes posés sur les infos).
@@ -127,6 +123,29 @@
 .introuvable {
   --fond: oklch(var(--clarte-fond) var(--chroma-fond) var(--teinte));
   --vive: oklch(var(--clarte-vive) var(--chroma-vive) var(--teinte));
+}
+
+/* Le verre des boutons posés sur le mur (NO NAME, Son), du cœur au bord, dans
+   la teinte du mur. Assez sombre pour que le rose s'y lise toujours (paires.txt). */
+.nom,
+.son {
+  --chroma-verre: 0.09;
+  --verre-coeur: oklch(0.33 var(--chroma-verre) var(--teinte));
+  --verre-milieu: oklch(0.27 calc(var(--chroma-verre) * 0.8) var(--teinte));
+  --verre-bas: oklch(0.17 calc(var(--chroma-verre) * 0.5) var(--teinte));
+  --verre-bord: oklch(0.1 calc(var(--chroma-verre) * 0.2) var(--teinte));
+}
+
+/* Le jaune sombre a moins de couleur à donner sur un écran courant (sRGB). */
+.nom.teinte-4,
+.son.teinte-4 {
+  --chroma-verre: 0.068;
+}
+
+@media (min-width: 48rem) {
+  :root {
+    --son-boule: 2.75rem;
+  }
 }
 
 @media (min-width: 64rem) {

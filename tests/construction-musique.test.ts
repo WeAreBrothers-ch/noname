@@ -40,7 +40,8 @@ describe("construction du site avec sa musique", () => {
     const { rapport, sortie } = await construireAvecMusique("valide");
     for (const chemin of ["index.html", join("infos", "index.html")]) {
       const page = await readFile(join(sortie, chemin), "utf8");
-      assert.match(page, /<button class="son teinte-3" type="button" aria-pressed="false" data-son="\/musique\/piste\.m4a" data-rythme="\/musique\/piste\.json"><svg [^>]+>(<circle[^>]*\/>){11}<\/svg><span class="son__mot">Son<\/span><\/button>/);
+      assert.doesNotMatch(page, /pastille/, "la pastille rose / vert n'existe plus");
+      assert.match(page, /<button class="son teinte-3" type="button" aria-pressed="false" data-son="\/musique\/piste\.m4a" data-rythme="\/musique\/piste\.json"><span class="son__boule"><svg [^>]+>(<circle[^>]*\/>){6}<\/svg><\/span><span class="son__mot">Son<\/span><\/button>/);
     }
     assert.match(rapport, /avec la musique : Batterie, « Essai »/);
   });

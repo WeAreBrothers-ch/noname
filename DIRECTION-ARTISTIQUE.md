@@ -625,6 +625,26 @@ polices ».
 - **Petit téléphone (moins de 384 px)** : les infos de l'accueil partent une colonne plus tôt, pour
   que l'e-mail tienne en entier.
 
+### Ajout du 17.12.2026 : le bouton Son à la place de la pastille
+
+**Demandes d'Eliott**, sur une capture de la pastille : « J'aime pas trop cette idée que ce soit soit
+rose, soit vert. Et tu peux enlever ce bouton en fait », puis « tu peux remplacer ce bouton par le
+bouton du son, parce que là quand on arrive il n'y a pas de son, ça ça ne va pas ».
+
+- **Le site est rose, toujours.** La pastille d'Anaïs et la version verte sont retirées. Les couleurs
+  du mur ne changent pas.
+- **Le bouton Son prend sa place**, en haut à gauche, fixe. Il était caché sur l'accueil : rien ne
+  disait qu'il y avait de la musique, et un visiteur qui l'avait coupée ne pouvait plus la remettre.
+- **Sa matière** est celle du bouton NO NAME : une boule du mur, en verre, dans la teinte du mur.
+  Dedans, trois colonnes de points : roses et tous allumés quand la musique joue, une seule rangée
+  blanche quand elle est coupée.
+- **Le mot « Son »** est écrit à côté à l'arrivée, à la taille de l'adresse et sur sa ligne. Il s'efface
+  quand on descend, et sur les petits téléphones (moins de 384 px) : il reste la boule.
+- **Le son sans aucun geste reste impossible** : les navigateurs le refusent à une première visite.
+  Un clic sur Son, ou n'importe où sur la page, lance la musique. Un clic dans la demi-seconde où elle
+  part d'elle-même ne la coupe plus.
+- **Les cartes** commencent leur texte après la boule ; les noms remplissent la largeur qui reste.
+
 ## 5. Boîte morphologique (P-04)
 
 | Paramètre | Valeurs permises | Ancre |

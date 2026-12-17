@@ -2,7 +2,7 @@
    club (demande d'Eliott du 16.12.2026 : « cette partie aussi doit être plus
    travaillée ») : la règle d'entrée se lit avant tout le reste. Une boule a
    la même matière que celles du mur (navigateur/lumieres/boules.ts) ; les
-   boules allumées prennent la couleur de la pastille (enseigne.css). Le
+   boules allumées prennent le rose du site (pratique.css). Le
    dessin est caché aux lecteurs d'écran : le texte d'à côté dit l'âge. */
 
 /** Les signes, boule par boule : « # » allumée, « . » éteinte. */

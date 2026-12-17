@@ -13,11 +13,5 @@
   const SECOURS_MS = 4000;
   const racine = document.documentElement;
   racine.classList.add("mur-a-allumer", "avec-script");
-  /* La couleur choisie avec la pastille lors d'une visite précédente (theme.ts), posée avant le premier affichage : pas d'éclair rose avant le vert. */
-  try {
-    if (localStorage.getItem("noname-couleur") === "vert") racine.dataset["couleur"] = "vert";
-  } catch {
-    /* Stockage refusé : le rose. */
-  }
   setTimeout(() => racine.classList.remove("mur-a-allumer"), SECOURS_MS);
 }

@@ -1,7 +1,7 @@
 /* La page entière, la même pour les deux vues (commun/vues.ts) : l'en-tête
    HTML (titre, description, partage), le mur qui remplit l'écran, le nom
-   du club et la prochaine nuit pour les lecteurs d'écran, puis le bouton
-   NO NAME et les blocs d'infos posés sur le mur, et le bouton Son. Sur
+   du club et la prochaine nuit pour les lecteurs d'écran, le bouton Son,
+   puis le bouton NO NAME et les blocs d'infos posés sur le mur. Sur
    l'accueil, les blocs sont cachés (infos.css) ; le navigateur passe d'une vue à
    l'autre sans recharger la page. Tous les fichiers sont liés depuis la
    racine du site : les adresses restent justes quand la vue change
@@ -28,7 +28,7 @@ export interface DonneesDocument {
   readonly phrase: string;
   readonly valableJusquA?: Date;
   readonly blocs: string;
-  /** La page d'arrivée (gabarits/arrivee.ts) : adresse, horaires, e-mail, Instagram, pastille rose / vert. */
+  /** La page d'arrivée (gabarits/arrivee.ts) : adresse, horaires, e-mail, Instagram. */
   readonly arrivee: string;
   /** Le pied de page (gabarits/rubriques.ts). */
   readonly pied: string;
@@ -79,6 +79,7 @@ ${entete(d, titre, adresse)}
 <h1 class="visuellement-cache">No Name</h1>
 <p class="tete__phrase visuellement-cache">${echapper(d.phrase)}</p>
 </header>
+${d.son}
 ${d.arrivee}
 <main id="contenu" class="infos ${TEINTE_DE_DEPART}" tabindex="-1">
 ${gabaritNom(d.vue)}
@@ -86,7 +87,6 @@ ${gabaritNom(d.vue)}
 ${d.blocs}
 </main>
 ${d.pied}
-${d.son}
 <p class="visuellement-cache" id="annonce-vue" aria-live="polite"></p>
 <script type="module" src="/js/navigateur/main.js"></script>
 </body>

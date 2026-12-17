@@ -4,7 +4,7 @@
 --blanc | --nuit | courant
 # Lien d'évitement (focus clavier)
 --nuit | --blanc | courant
-# Page introuvable et bouton Son : lettres dans la teinte claire sur le noir, et noires sur la teinte claire (courant)
+# Page introuvable : lettres dans la teinte claire sur le noir, et noires sur la teinte claire (courant)
 --nuit | oklch(0.822 0.16 152.6) | courant
 oklch(0.822 0.16 152.6) | --nuit | courant
 --nuit | oklch(0.83 0.13 204.6) | courant
@@ -33,22 +33,16 @@ oklch(0.846 0.074 266.5) | #26282d | contenu
 oklch(0.856 0.107 317.4) | #26282d | contenu
 oklch(0.856 0.087 354.1) | #26282d | contenu
 oklch(0.853 0.078 22.7) | #26282d | contenu
-# Bouton NO NAME, en verre depuis le 16.12.2026 (nom.css) : le nom, rose ou vert selon la pastille, sur le cœur du verre
+# Bouton NO NAME, en verre depuis le 16.12.2026 (nom.css) : le nom, rose, sur le cœur du verre ; et les points roses du bouton Son, même verre (son.css)
 # (clarté 0.33, l'endroit le plus clair sous les lettres), dans chacune des quatre couleurs du mur : bleu, rose, jaune, vert (gros)
 --rose | oklch(0.33 0.09 250) | gros
---vert | oklch(0.33 0.09 250) | gros
 --rose | oklch(0.33 0.09 355) | gros
---vert | oklch(0.33 0.09 355) | gros
 --rose | oklch(0.33 0.068 100) | gros
---vert | oklch(0.33 0.068 100) | gros
 --rose | oklch(0.33 0.09 150) | gros
---vert | oklch(0.33 0.09 150) | gros
-# Cartes des soirées et des rendez-vous (16.12.2026, cartes.css), à côté de la photo, jamais dessus : le nom, rose ou vert (gros),
-# les infos en blanc (contenu) sur le noir ; « [Photo à fournir] » sur le gris de sa place ; le bouton, noir sur la couleur de la pastille, et blanc au survol
+# Cartes des soirées et des rendez-vous (16.12.2026, cartes.css), à côté de la photo, jamais dessus : le nom, rose (gros),
+# les infos en blanc (contenu) sur le noir ; « [Photo à fournir] » sur le gris de sa place ; le bouton, noir sur rose, et blanc au survol
 --rose | #000 | gros
---vert | #000 | gros
 --blanc | #000 | contenu
 --blanc | #2b2b2b | contenu
 --nuit | --rose | contenu
---nuit | --vert | contenu
 --nuit | --blanc | contenu

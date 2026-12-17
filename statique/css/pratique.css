@@ -81,6 +81,6 @@
 
   /* « RÉSERVATION DE TABLE » (11,4 em) tient sur une ligne : les deux cartes s'alignent. */
   .carte--demi .carte__titre {
-    font-size: clamp(1.75rem, 6.9cqi, 4.375rem);
+    font-size: clamp(1.5rem, calc((100cqi - 2 * var(--carte-gauche)) / 11.5), 4.375rem);
   }
 }

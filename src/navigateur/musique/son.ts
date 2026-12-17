@@ -1,5 +1,5 @@
-/* La musique du site (demande d'Eliott du 07.12.2026) et le bouton Son, dans
-   le coin de l'écran. Elle s'annonce par un cœur qui bat au milieu du mur ; quand elle
+/* La musique du site (demande d'Eliott du 07.12.2026) et le bouton Son, en
+   haut à gauche de l'écran. Elle s'annonce par un cœur qui bat au milieu du mur ; quand elle
    part, il explose et le son part d'un coup avec lui (lumieres/coeur.ts).
    La plupart des navigateurs refusent le son avant un premier geste du
    visiteur : elle part donc au premier clic ou toucher sur la page. Ceux
@@ -19,6 +19,8 @@ import { creerLecteur } from "./lecteur.ts";
 
 const CLE_PREFERENCE = "no-name:musique";
 const COUPEE = "coupee";
+/** Le temps (ms) qu'il faut pour voir que la musique vient de partir seule : un clic plus rapide voulait la lancer, pas la couper. */
+const TEMPS_DE_REACTION = 600;
 
 /** Ce que le mur reçoit de la musique. */
 export interface EcouteDuMur {
@@ -99,6 +101,8 @@ export function initSon(mur: EcouteDuMur): void {
   let cesserDAttendre = (): void => {};
   /** Le cœur du mur bat en attendant la musique : le son partira d'un coup, avec son explosion. */
   let coeurEnAttente = false;
+  /** L'instant où la musique a essayé de partir d'elle-même, sans geste. */
+  let partieSeule = Number.NEGATIVE_INFINITY;
 
   const afficher = (joue: boolean): void => bouton.setAttribute("aria-pressed", String(joue));
   const renoncer = (): void => {
@@ -129,7 +133,9 @@ export function initSon(mur: EcouteDuMur): void {
   };
   /** Une fois que le cœur a assez battu, la musique part d'elle-même si le navigateur le permet ; sinon, le cœur attend un geste. */
   const partirSansGeste = (): void => {
-    if (coeurEnAttente) lecteur.jouer(true).catch(abandonner);
+    if (!coeurEnAttente) return;
+    partieSeule = performance.now();
+    lecteur.jouer(true).catch(abandonner);
   };
   const basculer = (jouer: boolean): void => {
     cesserDAttendre();
@@ -157,7 +163,10 @@ export function initSon(mur: EcouteDuMur): void {
     mur.suivre(joue ? cadence : null);
   });
   lecteur.surErreur(abandonner);
-  bouton.addEventListener("click", () => basculer(bouton.getAttribute("aria-pressed") !== "true"));
+  bouton.addEventListener("click", () => {
+    const vientDePartir = performance.now() - partieSeule < TEMPS_DE_REACTION;
+    basculer(vientDePartir || bouton.getAttribute("aria-pressed") !== "true");
+  });
 
   /* Sans son rythme, la musique joue quand même : le mur garde sa propre cadence. */
   chargerPiste(new URL(rythme, document.baseURI))

@@ -40,7 +40,7 @@
 }
 
 /* Où le bouton mène : le haut des infos, juste sous le premier écran ; un
-   peu d'air avant le premier bloc (la pastille est en haut à gauche). */
+   peu d'air avant le premier bloc (le bouton Son est en haut à gauche). */
 /* Moins d'espace au-dessus de la première bande (demande d'Anaïs du 14.12.2026). */
 .infos__debut {
   height: calc(var(--gouttiere) * 3);

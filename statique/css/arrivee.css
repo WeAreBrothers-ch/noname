@@ -1,7 +1,7 @@
 /* La page d'arrivée (maquette d'Anaïs du 12.12.2026, gabarits/arrivee.ts) :
    une grille de huit colonnes, marges et gouttières de 20 px,
    blanc sur noir : le site est toujours sombre depuis le 14.12.2026 (le
-   mode clair est supprimé ; la pastille passe du rose au vert). La pastille en haut à gauche ; l'adresse sur
+   mode clair est supprimé). Le bouton Son en haut à gauche (son.css) ; l'adresse sur
    la 4e colonne, les horaires à côté, sur la 7e ; en bas, l'e-mail sous
    l'adresse et Instagram sous les horaires. Le bouton NO NAME au milieu.
    Le mur de boules reste caché ici : il revient sur la page des infos. */
@@ -25,10 +25,6 @@ body {
   background: var(--papier);
   color: var(--encre);
   scrollbar-color: var(--encre) var(--papier);
-}
-
-[data-vue="accueil"] .son {
-  visibility: hidden;
 }
 
 .grand-mur {
@@ -75,88 +71,6 @@ body {
     text-decoration: underline;
     text-decoration-thickness: 0.08em;
   }
-}
-
-/* La pastille : un rond coupé en deux, moitié rose, moitié verte, sans
-   contour (demandes d'Anaïs du 14.12.2026) ; la couleur du site est à
-   gauche, elle tourne d'un demi-tour quand on passe au vert. Fixe en haut
-   à gauche, sur toutes les pages. */
-.pastille {
-  position: fixed;
-  top: var(--gouttiere);
-  left: var(--gouttiere);
-  z-index: 4;
-  width: calc(var(--taille-arrivee) * 1.15);
-  min-width: 1.25rem;
-  aspect-ratio: 1;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background: linear-gradient(90deg, #e85dc8 50%, #3fd47e 50%);
-  color: var(--encre);
-  cursor: pointer;
-  transition:
-    transform var(--duree-pression) var(--ease-out),
-    rotate 400ms var(--ease-out);
-}
-
-.pastille[aria-pressed="true"] {
-  rotate: 180deg;
-}
-
-/* Le même grain léger que les bandes et les cartes (demande d'Anaïs du 14.12.2026). */
-.pastille::after {
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  background: var(--grain);
-  content: "";
-  image-rendering: pixelated;
-  mix-blend-mode: soft-light;
-  opacity: 0.6;
-  pointer-events: none;
-}
-
-.pastille:focus-visible {
-  outline: var(--filet) solid var(--encre);
-  outline-offset: var(--filet);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .pastille:active {
-    transform: scale(0.94);
-  }
-}
-
-/* La pastille ne marche qu'avec le script. */
-/* Un tour complet au survol et au clic (demande d'Anaïs du 14.12.2026) :
-   le survol par la règle ci-dessous, le clic par la classe que pose
-   navigateur/theme.ts. Deux noms d'animation, pour qu'un clic pendant le
-   survol relance bien le tour. */
-@media (prefers-reduced-motion: no-preference) {
-  @media (hover: hover) and (pointer: fine) {
-    .pastille:hover {
-      animation: pastille-tour 600ms var(--ease-in-out);
-    }
-  }
-
-  .pastille.pastille--tour {
-    animation: pastille-tour-clic 600ms var(--ease-in-out);
-  }
-}
-
-@keyframes pastille-tour {
-  from { transform: rotate(0turn); }
-  to { transform: rotate(1turn); }
-}
-
-@keyframes pastille-tour-clic {
-  from { transform: rotate(0turn); }
-  to { transform: rotate(1turn); }
-}
-
-html:not(.avec-script) .pastille {
-  visibility: hidden;
 }
 
 .arrivee__adresse {

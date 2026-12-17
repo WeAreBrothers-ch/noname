@@ -122,7 +122,7 @@ Le site joue « Everybody Dance (12" Mix) » de Chic (demande d'Eliott du 07.12.
   et disparaît d'un coup. Si le son part pendant que le mur est hors de l'écran, le cœur
   n'explose pas plus tard : on retrouve le mur qui danse.
 - Elle continue pendant qu'on navigue, et reprend où elle en était si on recharge la page.
-- Le bouton Son, en haut à droite, la coupe et la remet. Coupée, elle le reste, même en revenant plus
+- Le bouton Son, en haut à gauche et visible dès l'arrivée, la lance, la coupe et la remet. Coupée, elle le reste, même en revenant plus
   tard. Avec l'économiseur de données du téléphone, elle attend le bouton.
 
 Pendant qu'elle joue, le mur suit ses temps. Il reste presque noir et des boules s'allument d'un

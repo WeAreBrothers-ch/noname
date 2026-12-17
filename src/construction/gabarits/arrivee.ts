@@ -1,11 +1,11 @@
 /* La page d'arrivée (maquette d'Anaïs du 12.12.2026) : une grille de huit
-   colonnes, marges et gouttières de 20 px. En haut à gauche, la pastille
-   qui passe le rose du site au vert ; sur la 4e colonne, l'adresse
+   colonnes, marges et gouttières de 20 px. En haut à gauche, le
+   bouton Son (son.ts) ; sur la 4e colonne, l'adresse
    sur deux lignes ; à côté, les horaires, un trait entre l'ouverture et la
    fermeture. En bas, l'e-mail et Instagram, sur les mêmes colonnes que
    l'adresse et les horaires. Le bouton NO NAME, au milieu, est dans la
    page (nom.ts). Les infos sont montrées sur l'accueil seulement ; le mur
-   de boules et la pastille restent sur tout le site (arrivee.css). */
+   de boules et le bouton Son restent sur tout le site (arrivee.css). */
 
 import { heureClub } from "../../commun/dates.ts";
 import type { Reglages } from "../../commun/types.ts";
@@ -25,8 +25,7 @@ function horaires(reglages: Reglages): string {
 export function gabaritArrivee(reglages: Reglages): string {
   const { rue, npa, ville } = reglages.adresse;
   const compte = reglages.instagram;
-  return `<button class="pastille" type="button" aria-pressed="false"><span class="visuellement-cache">Texte vert</span></button>
-<div class="arrivee">
+  return `<div class="arrivee">
 <address class="arrivee__adresse"><a href="${lienCarte(rue, npa, ville)}">${texteClub(rue)}<br>${texteClub(`${npa} ${ville}`)}</a></address>
 ${horaires(reglages)}
 <p class="arrivee__mail"><a href="mailto:${echapper(reglages.email)}">${echapper(reglages.email)}</a></p>
