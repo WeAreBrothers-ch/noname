@@ -1,20 +1,11 @@
-# Publie un exemple du site sur GitHub Pages :
-# https://wearebrothers-ch.github.io/noname/
-# À chaque poussée sur main, chaque matin après la fermeture du club (la
-# prochaine nuit change, comme dans reconstruction-quotidienne.yml) et à la
-# demande (onglet Actions › GitHub Pages › Run workflow).
-# Le contenu vient du dossier contenu/, sans musique (elle n'est pas dans Git).
-# Les pages sont tenues hors des moteurs de recherche (SITE_NOINDEX) : le vrai
-# site reste celui du club, sur Vercel.
-# À faire une fois : Settings › Pages › Build and deployment › Source :
-# « GitHub Actions ».
+# Publie le site sur GitHub Pages (https://wearebrothers-ch.github.io/noname/)
+# à chaque poussée sur main, ou à la demande depuis l'onglet Actions.
+# À faire une fois : Settings › Pages › Source : « GitHub Actions ».
 name: GitHub Pages
 
 on:
   push:
     branches: [main]
-  schedule:
-    - cron: "15 4 * * *"
   workflow_dispatch:
 
 permissions: {}
@@ -36,15 +27,12 @@ jobs:
         with:
           node-version: 24
           cache: npm
-      - name: Lire l'adresse de GitHub Pages
-        id: pages
+      - id: pages
         uses: actions/configure-pages@v6
       - run: npm ci
-      - name: Contrôler et construire (types, tests, site)
-        run: npm run build
+      - run: npm run build
         env:
           SITE_URL: ${{ steps.pages.outputs.base_url }}/
-          SITE_NOINDEX: "1"
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
@@ -60,6 +48,5 @@ jobs:
       name: github-pages
       url: ${{ steps.deploiement.outputs.page_url }}
     steps:
-      - name: Mettre en ligne
-        id: deploiement
+      - id: deploiement
         uses: actions/deploy-pages@v5

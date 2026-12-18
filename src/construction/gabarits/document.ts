@@ -23,8 +23,6 @@ export interface DonneesDocument {
   readonly vue: Vue;
   /** L'adresse du site, avec sa barre finale ; son chemin est la racine des fichiers liés. */
   readonly url: string;
-  /** Une page à tenir hors des moteurs de recherche : l'exemple publié sur GitHub Pages. */
-  readonly horsIndex?: boolean;
   readonly description: string;
   /** La prochaine nuit en une phrase, et l'instant où elle finit (fraicheur.ts la remplace alors). */
   readonly phrase: string;
@@ -39,12 +37,11 @@ export interface DonneesDocument {
 
 function entete(d: DonneesDocument, titre: string, adresse: string): string {
   const racine = racineDuSite(d.url);
-  const indexation = d.horsIndex === true ? `<meta name="robots" content="noindex">` : `<link rel="canonical" href="${echapper(adresse)}">`;
   return `<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${echapper(titre)}</title>
 <meta name="description" content="${echapper(d.description)}">
-${indexation}
+<link rel="canonical" href="${echapper(adresse)}">
 <meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_CH">

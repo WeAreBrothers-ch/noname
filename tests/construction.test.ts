@@ -167,17 +167,15 @@ describe("construction de l'exemple publié dans un dossier (GitHub Pages)", () 
   const URL_EXEMPLE = "https://wearebrothers-ch.github.io/noname/";
   let dossier = "";
   const pages: Record<string, string> = {};
-  let robots = "";
 
   before(async () => {
     dossier = await mkdtemp(join(tmpdir(), "noname-pages-"));
     const contenu = join(dossier, "contenu");
     await mkdir(contenu);
     await Promise.all(Object.entries(CONTENU).map(([nom, valeur]) => writeFile(join(contenu, nom), JSON.stringify(valeur))));
-    const env = { SITE_URL: URL_EXEMPLE, SITE_NOINDEX: "1" };
+    const env = { SITE_URL: URL_EXEMPLE };
     await construire({ maintenant: MAINTENANT, env, dossierContenu: contenu, dossierMusique: join(dossier, "sans-musique"), sortie: join(dossier, "dist") });
     for (const fichier of ["index.html", join("infos", "index.html"), "404.html"]) pages[fichier] = await readFile(join(dossier, "dist", fichier), "utf8");
-    robots = await readFile(join(dossier, "dist", "robots.txt"), "utf8");
   });
 
   after(async () => {
@@ -194,13 +192,5 @@ describe("construction de l'exemple publié dans un dossier (GitHub Pages)", () 
     assert.match(pages["index.html"] ?? "", /<a class="nom [^"]+" href="\/noname\/infos\/">/);
     assert.match(pages[join("infos", "index.html")] ?? "", /<a class="nom [^"]+" href="\/noname\/">/);
     assert.match(pages["404.html"] ?? "", /<a class="lien-action" href="\/noname\/infos\/">/);
-  });
-
-  it("reste hors des moteurs de recherche", () => {
-    for (const page of [pages["index.html"] ?? "", pages[join("infos", "index.html")] ?? ""]) {
-      assert.match(page, /<meta name="robots" content="noindex">/);
-      assert.doesNotMatch(page, /rel="canonical"/);
-    }
-    assert.equal(robots, "User-agent: *\nDisallow: /\n");
   });
 });

@@ -42,11 +42,6 @@ function urlDuSite(env: NodeJS.ProcessEnv): string {
   return brut.endsWith("/") ? brut : `${brut}/`;
 }
 
-/** SITE_NOINDEX=1 : un exemple du site (GitHub Pages), à tenir hors des moteurs de recherche. */
-function horsIndex(env: NodeJS.ProcessEnv): boolean {
-  return env["SITE_NOINDEX"]?.trim() === "1";
-}
-
 async function chargerContenu(env: NodeJS.ProcessEnv, dossier: string): Promise<{ contenu: ContenuClub; origine: string }> {
   const sanity = configurationSanity(env);
   if (sanity === undefined) return { contenu: await chargerContenuLocal(dossier), origine: `fichiers locaux (${dossier})` };
@@ -97,10 +92,8 @@ export async function construire({ maintenant, env, dossierContenu, dossierMusiq
   const aVenir = soireesAVenir(contenu.soirees, maintenant);
   const url = urlDuSite(env);
   const racine = racineDuSite(url);
-  const horsDesMoteurs = horsIndex(env);
   const commun = {
     url,
-    horsIndex: horsDesMoteurs,
     phrase: phraseProchaineNuit(nuit),
     ...(nuit === undefined ? {} : { valableJusquA: nuit.fin }),
     blocs: lesBlocs(contenu, nuit, maintenant),
@@ -118,8 +111,7 @@ export async function construire({ maintenant, env, dossierContenu, dossierMusiq
   await writeFile(join(sortie, "infos", "index.html"), page("infos"), "utf8");
   await writeFile(join(sortie, "404.html"), gabaritIntrouvable(racine), "utf8");
   await writeFile(join(sortie, "programme.json"), donneesNavigateur(contenu, maintenant), "utf8");
-  const robots = horsDesMoteurs ? "User-agent: *\nDisallow: /\n" : `User-agent: *\nAllow: /\nSitemap: ${url}sitemap.xml\n`;
-  await writeFile(join(sortie, "robots.txt"), robots, "utf8");
+  await writeFile(join(sortie, "robots.txt"), `User-agent: *\nAllow: /\nSitemap: ${url}sitemap.xml\n`, "utf8");
   const adresses = Object.values(ADRESSE_DE_LA_VUE).map((chemin) => `<url><loc>${url}${chemin.slice(1)}</loc></url>`).join("");
   await writeFile(join(sortie, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${adresses}</urlset>\n`, "utf8");
 
