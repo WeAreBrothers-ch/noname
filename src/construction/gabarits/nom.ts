@@ -6,7 +6,7 @@
    à l'accueil. Le nom lisible par les lecteurs d'écran est dans le texte,
    le dessin est caché pour eux. */
 
-import { ADRESSE_DE_LA_VUE, autreVue, OU_MENE_LE_NOM, type Vue } from "../../commun/vues.ts";
+import { adresseDeLaVue, autreVue, OU_MENE_LE_NOM, type Vue } from "../../commun/vues.ts";
 
 /** Le mur s'allume en bleu : le bouton commence dans la même teinte (jetons.css). */
 export const TEINTE_DE_DEPART = "teinte-3";
@@ -50,8 +50,9 @@ const DESSIN = `<svg class="nom__dessin" viewBox="0 0 698 213" aria-hidden="true
 </g>
 </svg>`;
 
-export function gabaritNom(vue: Vue): string {
-  return `<a class="nom ${TEINTE_DE_DEPART}" href="${ADRESSE_DE_LA_VUE[autreVue(vue)]}">
+/** `racine` : le chemin du site (outils.ts, racineDuSite). */
+export function gabaritNom(vue: Vue, racine: string): string {
+  return `<a class="nom ${TEINTE_DE_DEPART}" href="${adresseDeLaVue(autreVue(vue), racine)}">
   <span class="nom__mots">No Name</span><span class="visuellement-cache"> : <span class="nom__destination">${OU_MENE_LE_NOM[vue]}</span></span>
 ${DESSIN}
 </a>`;

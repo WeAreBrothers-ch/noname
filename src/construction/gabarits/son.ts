@@ -16,8 +16,8 @@ const ICONE_SON = `<svg class="son__icone" viewBox="0 0 20 14" aria-hidden="true
     .map((y, etage) => `<circle${etage > 0 ? ` class="son__onde"` : ""} cx="${x}" cy="${y}" r="1.6"/>`)).join("")
 }</svg>`;
 
-/** Rien sans musique. Les adresses partent de la racine du site : elles restent justes sur les deux vues. */
-export function gabaritSon(musique: AdressesMusique | undefined): string {
+/** Rien sans musique. Les adresses partent de la racine du site (`racine`, outils.ts) : elles restent justes sur les deux vues. */
+export function gabaritSon(musique: AdressesMusique | undefined, racine: string): string {
   if (musique === undefined) return "";
-  return `<button class="son teinte-3" type="button" aria-pressed="false" data-son="/${echapper(musique.son)}" data-rythme="/${echapper(musique.rythme)}">${ICONE_SON}<span class="son__mot">Son</span></button>`;
+  return `<button class="son teinte-3" type="button" aria-pressed="false" data-son="${echapper(racine + musique.son)}" data-rythme="${echapper(racine + musique.rythme)}">${ICONE_SON}<span class="son__mot">Son</span></button>`;
 }

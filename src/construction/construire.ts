@@ -20,6 +20,7 @@ import { blocNuit, blocsRendezVous, blocsSoirees } from "./gabarits/blocs-nuits.
 import { donneesStructurees } from "./gabarits/donnees-structurees.ts";
 import { gabaritDocument } from "./gabarits/document.ts";
 import { gabaritIntrouvable } from "./gabarits/introuvable.ts";
+import { racineDuSite } from "./gabarits/outils.ts";
 import { gabaritSon } from "./gabarits/son.ts";
 import { adressesMusique, chargerMusique, publierMusique, type MusiqueDuSite } from "./musique.ts";
 import { chargerContenuLocal, chargerContenuSanity, configurationSanity } from "./sources.ts";
@@ -39,6 +40,11 @@ export interface OptionsConstruction {
 function urlDuSite(env: NodeJS.ProcessEnv): string {
   const brut = env["SITE_URL"]?.trim() || "https://chauderon18.ch/";
   return brut.endsWith("/") ? brut : `${brut}/`;
+}
+
+/** SITE_NOINDEX=1 : un exemple du site (GitHub Pages), à tenir hors des moteurs de recherche. */
+function horsIndex(env: NodeJS.ProcessEnv): boolean {
+  return env["SITE_NOINDEX"]?.trim() === "1";
 }
 
 async function chargerContenu(env: NodeJS.ProcessEnv, dossier: string): Promise<{ contenu: ContenuClub; origine: string }> {
@@ -90,13 +96,16 @@ export async function construire({ maintenant, env, dossierContenu, dossierMusiq
   const nuit = prochaineNuit(reglages.horaires, contenu.soirees, maintenant);
   const aVenir = soireesAVenir(contenu.soirees, maintenant);
   const url = urlDuSite(env);
+  const racine = racineDuSite(url);
+  const horsDesMoteurs = horsIndex(env);
   const commun = {
     url,
+    horsIndex: horsDesMoteurs,
     phrase: phraseProchaineNuit(nuit),
     ...(nuit === undefined ? {} : { valableJusquA: nuit.fin }),
     blocs: lesBlocs(contenu, nuit, maintenant),
     arrivee: gabaritArrivee(reglages),
-    son: gabaritSon(musique === undefined ? undefined : adressesMusique(musique)),
+    son: gabaritSon(musique === undefined ? undefined : adressesMusique(musique), racine),
     jsonLd: donneesStructurees(reglages, aVenir, url),
   };
   const page = (vue: Vue): string => gabaritDocument({ ...commun, vue, description: description(contenu, vue) });
@@ -107,9 +116,10 @@ export async function construire({ maintenant, env, dossierContenu, dossierMusiq
   if (musique !== undefined) await publierMusique(musique, sortie);
   await writeFile(join(sortie, "index.html"), page("accueil"), "utf8");
   await writeFile(join(sortie, "infos", "index.html"), page("infos"), "utf8");
-  await writeFile(join(sortie, "404.html"), gabaritIntrouvable(), "utf8");
+  await writeFile(join(sortie, "404.html"), gabaritIntrouvable(racine), "utf8");
   await writeFile(join(sortie, "programme.json"), donneesNavigateur(contenu, maintenant), "utf8");
-  await writeFile(join(sortie, "robots.txt"), `User-agent: *\nAllow: /\nSitemap: ${url}sitemap.xml\n`, "utf8");
+  const robots = horsDesMoteurs ? "User-agent: *\nDisallow: /\n" : `User-agent: *\nAllow: /\nSitemap: ${url}sitemap.xml\n`;
+  await writeFile(join(sortie, "robots.txt"), robots, "utf8");
   const adresses = Object.values(ADRESSE_DE_LA_VUE).map((chemin) => `<url><loc>${url}${chemin.slice(1)}</loc></url>`).join("");
   await writeFile(join(sortie, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${adresses}</urlset>\n`, "utf8");
 

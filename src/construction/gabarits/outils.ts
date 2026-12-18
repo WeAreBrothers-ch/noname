@@ -6,6 +6,13 @@ import type { Entree } from "../../commun/types.ts";
 
 const ENTITES: Readonly<Record<string, string>> = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
 
+/** Le chemin du site dans son adresse, avec ses deux barres : « / » sur le
+    domaine du club, « /noname/ » pour l'exemple publié sur GitHub Pages. Tous
+    les fichiers du site sont liés depuis là. */
+export function racineDuSite(url: string): string {
+  return new URL(url).pathname;
+}
+
 /** Échappe un texte pour le HTML (contenu ou attribut). */
 export function echapper(texte: string): string {
   return texte.replace(/[&<>"']/g, (signe) => ENTITES[signe] ?? signe);

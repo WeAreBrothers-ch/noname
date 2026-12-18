@@ -176,6 +176,24 @@ local.
      (`.github/workflows/reconstruction-quotidienne.yml`).
 4. Brancher le domaine `chauderon18.ch` sur Vercel.
 
+### L'exemple sur GitHub Pages
+
+Une copie du site, pour le montrer : `https://wearebrothers-ch.github.io/noname/`.
+`.github/workflows/github-pages.yml` la construit et la publie à chaque poussée sur `main`,
+chaque matin et à la demande (onglet Actions). Elle est construite à partir de `contenu/`, sans
+musique, et tenue hors des moteurs de recherche.
+
+- À faire une fois : **Settings › Pages › Build and deployment › Source : « GitHub Actions »**.
+  Le dépôt étant privé, GitHub Pages demande un abonnement payant de l'organisation (Team ou
+  Enterprise) ; sinon, rendre le dépôt public.
+- Le site y vit dans un dossier (`/noname/`) : `SITE_URL` donne ce dossier à la construction,
+  qui lie tous les fichiers depuis lui, et le navigateur le retrouve depuis l'adresse de ses
+  scripts (`src/navigateur/racine.ts`). `SITE_NOINDEX=1` remplace l'adresse canonique par
+  `noindex` et ferme `robots.txt`.
+- Pour la voir sur son ordinateur comme sur GitHub Pages :
+  `SITE_URL=https://wearebrothers-ch.github.io/noname/ SITE_NOINDEX=1 npm run construire`,
+  puis servir le dossier parent de `dist/` renommé en `noname/`.
+
 ## Contrôles avant livraison
 
 ```bash
