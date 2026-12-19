@@ -583,8 +583,9 @@ roses identiques, côte à côte, au texte noir.
 - **Trois affiches d'exemple** (demande d'Eliott du 19.12.2026 : « Ajoute ces photos pour l'exemple
   des soirées »), une par carte, dans l'ordre où il les a données, montrées en entier comme toute
   affiche. Elles viennent de tiers (dont l'affiche du film « On the Come Up ») et montrent des
-  personnes reconnaissables : elles restent dans `exemples/`, hors de Git, sur l'aperçu local. Une
-  photo du club déposée dans `statique/images/` prend leur place.
+  personnes reconnaissables : elles restent dans `exemples/`, hors de Git, sur l'aperçu local et sur la
+  maquette montrée au club (« oui ajoute a la version en ligne », 19.12.2026), jamais sur le vrai
+  site. Une photo du club déposée dans `statique/images/` prend leur place.
 
 ### Ajout du 17.12.2026 : les infos pratiques retravaillées
 

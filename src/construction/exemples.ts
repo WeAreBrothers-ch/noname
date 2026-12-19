@@ -1,8 +1,8 @@
 /* Les images d'exemple des rendez-vous (demande d'Eliott du 19.12.2026) :
    elles tiennent la place des photos du club tant qu'elles manquent, pour
    juger la mise en page. Elles ne sont pas au club : le dossier exemples/
-   reste hors de Git, donc hors de la maquette en ligne (voir README), comme
-   la musique. Sans lui, la carte dit « [Photo à fournir] ». Une vraie photo
+   reste hors de Git, donc hors du vrai site ; la maquette à montrer au club
+   le reçoit à part (voir README). Sans lui, la carte dit « [Photo à fournir] ». Une vraie photo
    déposée dans statique/ passe toujours devant l'exemple. */
 
 import { copyFile, mkdir } from "node:fs/promises";

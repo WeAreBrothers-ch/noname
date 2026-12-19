@@ -79,7 +79,7 @@ function rapportPhotos(photos: PhotosVerifiees): string {
 }
 
 function rapportExemples(adresses: readonly string[]): string {
-  return adresses.length === 0 ? "" : ` En attendant, images d'exemple, à ne pas mettre en ligne : ${adresses.join(", ")}.`;
+  return adresses.length === 0 ? "" : ` En attendant, images d'exemple, jamais sur le vrai site : ${adresses.join(", ")}.`;
 }
 
 function rapportMusique(musique: MusiqueDuSite | undefined): string {

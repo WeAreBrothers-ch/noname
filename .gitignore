@@ -13,8 +13,8 @@ studio/.sanity/
 # (src/navigateur/musique/) est publié, lui.
 /musique/
 
-# Les images d'exemple des rendez-vous : elles ne sont pas au club. Elles restent
-# sur l'ordinateur de l'agence, pour juger la mise en page (voir README).
+# Les images d'exemple des rendez-vous : elles ne sont pas au club. Elles servent
+# à l'aperçu local et à la maquette, jamais au vrai site (voir README).
 /exemples/
 
 # Réglages locaux, jamais publiés

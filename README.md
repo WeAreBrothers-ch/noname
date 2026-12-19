@@ -182,9 +182,11 @@ Le projet Vercel `noname-maquette` (équipe WAB) sert une adresse à montrer au 
 à `main`. Les adresses en `vercel.app` restent hors des moteurs de recherche (`vercel.json`) ; le
 vrai domaine n'est pas concerné. L'envoi part d'une copie propre du dernier commit, pour que le
 dossier `musique/`, sous droits d'auteur, ne parte jamais avec : la maquette n'a donc ni musique
-ni bouton Son. Même règle pour `exemples/` : ces affiches tiennent la place des photos du club sur
-l'aperçu local (`images.json` dit laquelle va sur quel rendez-vous) ; en ligne, la carte dit
-« [Photo à fournir] ».
+ni bouton Son. Les affiches d'`exemples/` tiennent la place des photos du club (`images.json` dit
+laquelle va sur quel rendez-vous). Elles ne sont pas au club : hors de Git, elles ne peuvent pas
+arriver sur le vrai site. Pour la maquette seulement (accord d'Eliott du 19.12.2026), copier ce
+dossier dans la copie à envoyer et y retirer la ligne `/exemples/` du `.gitignore`, sinon Vercel
+l'ignore. À retirer dès que le club a donné ses photos.
 
 ## Contrôles avant livraison
 
