@@ -1,0 +1,80 @@
+/* « Une idée pour une future soirée ? » (gabarits/idee.ts), sous les
+   rendez-vous, dans la mise en page d'Anaïs du 16.12.2026 : la phrase en
+   grand, rose et en capitales, sur les deux tiers de la largeur ; à droite,
+   Instagram et Mail en simple texte, sur sa dernière ligne. Dans la police du
+   club (demande d'Eliott du 17.12.2026), plus large que l'Archivo condensée
+   de la maquette : la taille vient de la place que prend la phrase. */
+
+/* Le contenu est rangé directement dans la carte, sans photo à côté : ses
+   marges sont celles de la carte, et 100cqi est la largeur qui reste au texte. */
+.cartes .idee {
+  display: grid;
+  row-gap: calc(var(--gouttiere) * 0.75);
+  min-height: 0;
+  padding: calc(var(--gouttiere) * 1.5) var(--gouttiere) calc(var(--gouttiere) * 1.25) var(--carte-gauche);
+}
+
+/* Sur un téléphone, la taille des noms des rendez-vous (cartes.css), et la phrase va à la ligne où elle peut. */
+.idee__phrase {
+  color: var(--rose);
+  font-size: clamp(1.75rem, calc(100cqi / 7.7), 4.375rem);
+  line-height: 1;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.idee__phrase br {
+  display: none;
+}
+
+.idee__liens {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: calc(var(--gouttiere) * 1.5);
+  font-size: var(--texte-heure);
+  line-height: 1.1;
+}
+
+/* Assez haut pour le doigt. */
+.idee__lien {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: inherit;
+  text-decoration: none;
+  transition: color var(--duree-survol) ease;
+}
+
+.idee__lien:focus-visible {
+  outline: var(--filet) solid var(--encre);
+  outline-offset: var(--filet);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .idee__lien:hover {
+    color: var(--rose);
+  }
+}
+
+@media (min-width: 900px) {
+  .cartes .idee {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    grid-template-rows: auto;
+    column-gap: var(--gouttiere);
+    align-items: last baseline;
+    padding-block: calc(var(--gouttiere) * 2);
+  }
+
+  /* « UNE IDÉE POUR UNE » tient sur une ligne, dans ses deux tiers. */
+  .idee__phrase {
+    font-size: clamp(3.2rem, 6.6cqi, 8rem);
+  }
+
+  .idee__phrase br {
+    display: inline;
+  }
+
+  .idee__liens {
+    font-size: var(--texte-pied);
+  }
+}

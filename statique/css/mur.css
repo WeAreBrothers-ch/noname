@@ -1,12 +1,12 @@
 /* Le grand mur de boules de verre (D1, l'ancien site ; choix d'Eliott du
    04.12.2026), qui remplit l'écran derrière l'accueil comme derrière la
-   page des infos (08.12.2026) : quatorze boules sur la largeur d'un écran
-   moyen, de 4 à 8rem. Il reste en place quand la page des infos défile.
+   page des infos (08.12.2026) : treize boules sur la largeur d'un écran
+   moyen, de 4 à 8,5rem. Il reste en place quand la page des infos défile.
    Sur un téléphone, il est aussi haut que l'écran barres repliées, pour
    ne jamais laisser de trou ; sa boule du milieu est au milieu de l'écran
    barres dépliées, mesuré par la sonde, sous le bouton NO NAME.
    Le navigateur y dessine ses lumières sur une toile (src/navigateur/
-   lumieres/). Sans elle, le mur est dessiné ici, allumé en bleu : les
+   lumieres/). Sans elle, le mur est dessiné ici, allumé en violet : les
    boules sont un motif répété, centré comme celles de la toile, pour
    qu'elles ne bougent pas quand la toile prend le relais. */
 
@@ -35,7 +35,7 @@
 /* Les boules en CSS, posées sur le panneau : le verre allumé, puis deux
    reflets allongés des projecteurs. */
 .grand-mur::before {
-  --boule: clamp(4rem, 100cqw / 14, 8rem);
+  --boule: clamp(4rem, 100cqw / 13, 8.5rem);
   position: absolute;
   inset: 0;
   background-image:
@@ -46,9 +46,9 @@
   background-size: var(--boule) calc(var(--boule) * 0.94);
   content: "";
   --reflet: oklch(0.99 0 0 / 0.9);
-  --verre-coeur: oklch(0.42 0.2 266.5);
-  --verre-milieu: oklch(0.38 0.19 266.5);
-  --verre-bord: oklch(0.2 0.09 266.5);
+  --verre-coeur: oklch(0.42 0.2 295);
+  --verre-milieu: oklch(0.38 0.19 295);
+  --verre-bord: oklch(0.2 0.09 295);
   /* Le flou léger d'une image vidéo, comme celui de la toile. */
   filter: blur(0.5px);
 }

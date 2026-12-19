@@ -645,6 +645,20 @@ bouton du son, parce que là quand on arrive il n'y a pas de son, ça ça ne va 
   part d'elle-même ne la coupe plus.
 - **Les cartes** commencent leur texte après la boule ; les noms remplissent la largeur qui reste.
 
+### Ajout du 19.12.2026 : le travail d'Anaïs du 16.12.2026 réuni avec celui d'Eliott
+
+**Demande d'Eliott** : « pull les modifications ». Anaïs (commit 2110e34) et Eliott (16 et 17.12.2026)
+avaient repris les mêmes parties chacun de leur côté.
+
+- **Repris d'Anaïs** : des boules un peu plus grandes (treize sur la largeur, 136 px au plus) ; les
+  couleurs du mur, vert et rose du site, violet et ambre, sans bleu ; les bandes en grand, plus
+  lentes ; « Une idée pour une future soirée ? » sous les rendez-vous, avec Instagram et Mail.
+- **Gardé d'Eliott**, plus récent sur les mêmes parties : les cartes avec photo et leur ligne du temps,
+  les infos pratiques en cartes, Special Elite partout, le bouton Son à la place de la pastille.
+- **Laissé de côté**, et gardé dans l'historique Git : la pastille qui tourne au défilement,
+  l'Archivo italique, les trois colonnes au contour rose, les boutons « Réserver » et « Site ».
+- **À trancher** : l'ambre est proche de l'orange et du jaune, qu'Eliott avait exclus le 04.12.2026.
+
 ## 5. Boîte morphologique (P-04)
 
 | Paramètre | Valeurs permises | Ancre |

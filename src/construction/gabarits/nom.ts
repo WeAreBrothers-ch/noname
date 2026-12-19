@@ -7,7 +7,7 @@
 
 import { ADRESSE_DE_LA_VUE, OU_MENE_LE_NOM, type Vue } from "../../commun/vues.ts";
 
-/** Le mur s'allume en bleu : le bouton commence dans la même teinte (jetons.css). */
+/** Le mur s'allume en violet : le bouton commence dans la même teinte (jetons.css). */
 export const TEINTE_DE_DEPART = "teinte-3";
 
 /* Le verre, aux proportions d'une boule du mur (navigateur/lumieres/boules.ts) :

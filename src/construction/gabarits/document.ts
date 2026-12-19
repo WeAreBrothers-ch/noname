@@ -12,7 +12,7 @@ import { ADRESSE_DE_LA_VUE, TITRE_DE_LA_VUE, type Vue } from "../../commun/vues.
 import { gabaritNom, TEINTE_DE_DEPART } from "./nom.ts";
 import { echapper } from "./outils.ts";
 
-const FEUILLES = ["polices", "jetons", "base", "mur", "nom", "son", "infos", "bloc", "bloc-image", "signes", "arrivee", "rubriques", "pied", "cartes", "cartes-bas", "pratique"] as const;
+const FEUILLES = ["polices", "jetons", "base", "mur", "nom", "son", "infos", "bloc", "bloc-image", "signes", "arrivee", "rubriques", "pied", "cartes", "cartes-bas", "idee", "pratique"] as const;
 
 /** Les feuilles de style, liées une par une depuis la racine du site. */
 export function feuillesDeStyle(feuilles: readonly string[] = FEUILLES): string {

@@ -2,14 +2,16 @@
    07.12.2026 (demande du 14.12.2026 : « comme la version verte, mais sans
    le style ; on garde le style actuel, et les bandes qui défilent de droite
    à gauche ») : une bande qui défile, puis les soirées à venir s'il y en a ;
-   la bande « NOS RENDEZ-VOUS » et les rendez-vous, une carte avec sa photo
-   par soirée et par rendez-vous (cartes.ts) ; la bande « INFOS PRATIQUES »
-   et ses trois cartes (pratique.ts) ; enfin le pied de page sur une grille de six colonnes (liens,
-   adresse, numéros et horaires). Le style est celui du site (rubriques.css). */
+   la bande « Nos rendez-vous » et les rendez-vous, une carte avec sa photo
+   par soirée et par rendez-vous (cartes.ts), puis l'appel aux idées de
+   soirées (idee.ts) ; la bande « Infos pratiques » et ses trois cartes
+   (pratique.ts) ; enfin le pied de page sur une grille de six colonnes
+   (liens, adresse, numéros et horaires). Le style est celui du site (rubriques.css). */
 
 import { heureClub } from "../../commun/dates.ts";
 import type { Horaire, Reglages, RendezVous, Soiree, Telephone } from "../../commun/types.ts";
 import { carteRendezVous, carteSoiree } from "./cartes.ts";
+import { carteIdee } from "./idee.ts";
 import { echapper, lienCarte, lienTelephone, texteClub } from "./outils.ts";
 import { gabaritPratique } from "./pratique.ts";
 
@@ -35,16 +37,17 @@ export interface ContenuRubriques {
 }
 
 export function gabaritRubriques({ soirees, rendezVous, photosAttendues, reglages }: ContenuRubriques): string {
-  const blocSoirees = soirees.length === 0 ? "" : `${bande("SOIRÉES", "soirees")}
+  const blocSoirees = soirees.length === 0 ? "" : `${bande("Soirées", "soirees")}
 <div class="cartes">
 ${soirees.map((soiree) => carteSoiree(soiree, reglages)).join("\n")}
 </div>
 `;
-  return `${blocSoirees}${bande("NOS RENDEZ-VOUS", "rendez-vous")}
+  return `${blocSoirees}${bande("Nos rendez-vous", "rendez-vous")}
 <div class="cartes">
 ${rendezVous.map((rdv) => carteRendezVous(rdv, reglages, photosAttendues.has(rdv.id))).join("\n")}
+${carteIdee(reglages)}
 </div>
-${bande("INFOS PRATIQUES", "infos-pratiques")}
+${bande("Infos pratiques", "infos-pratiques")}
 ${gabaritPratique(reglages)}`;
 }
 

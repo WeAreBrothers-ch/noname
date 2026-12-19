@@ -6,7 +6,8 @@
   /* Le même espace au-dessus et au-dessous de chaque bande, et avant le pied
      de page (demande d'Anaïs du 14.12.2026). */
   --espace: clamp(56px, 4vw + 40px, 112px);
-  --texte-bande: 22px;
+  /* Le texte des bandes, en grand (demande d'Anaïs du 16.12.2026). */
+  --texte-bande: clamp(28px, 4.5vw + 4px, 65px);
 }
 
 /* Les bandes et le pied vont d'un bord à l'autre de l'écran. */
@@ -22,7 +23,7 @@
 
 .bande {
   position: relative;
-  height: calc(var(--texte-bande) * 1.4);
+  height: calc(var(--texte-bande) * 1.5);
   overflow: hidden;
   background: var(--rose);
   color: #000;
@@ -46,7 +47,8 @@
   display: flex;
   width: max-content;
   height: 100%;
-  animation: defiler 18s linear infinite;
+  /* Plus lente (demande d'Anaïs du 16.12.2026) : 100 px par seconde sur un écran de 1440 px, comme dans sa version. */
+  animation: defiler 53s linear infinite;
 }
 
 .bande__morceau {
@@ -55,7 +57,7 @@
 }
 
 .bande__morceau span {
-  padding-right: 48px;
+  padding-right: 1.2em;
   font-size: var(--texte-bande);
   line-height: 1;
   text-transform: uppercase;

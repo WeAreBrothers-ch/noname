@@ -24,8 +24,8 @@ export const DUREE_TABLEAU = 16;
 const DUREE_PASSAGE = 2;
 
 /* Les paires de couleurs qui se répondent, une par tableau, dans l'ordre
-   (rangs dans TEINTES) : bleu et rose, jaune et vert, rose et jaune,
-   vert et bleu, bleu et jaune, rose et vert. */
+   (rangs dans TEINTES) : violet et rose, ambre et vert, rose et ambre,
+   vert et violet, violet et ambre, rose et vert. */
 const PAIRES: readonly (readonly [number, number])[] = [[0, 1], [2, 3], [1, 2], [3, 0], [0, 2], [1, 3]];
 
 /** Les deux teintes du tableau k ; « base » avance d'une paire à chaque toucher. */

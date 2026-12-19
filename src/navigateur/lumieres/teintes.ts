@@ -15,11 +15,11 @@ export interface Teinte {
 }
 
 export const TEINTES: readonly Teinte[] = [
-  /* Bleu, rose, jaune, vert (demande d'Anaïs du 14.12.2026). Clartés voisines (0,68 à 0,84 ; plus haut, le jaune fait clignoter le mur) : une boule qui change de couleur ne change presque pas de lumière (WCAG 2.3.1, tests/lumieres-eclats.test.ts). */
-  { nom: "bleu", teinte: 250, clarte: 0.68, chroma: 0.16, classe: 3 },
-  { nom: "rose", teinte: 355, clarte: 0.74, chroma: 0.24, classe: 5 },
-  { nom: "jaune", teinte: 100, clarte: 0.84, chroma: 0.19, classe: 4 },
-  { nom: "vert", teinte: 150, clarte: 0.74, chroma: 0.17, classe: 0 },
+  /* Le rose et le vert du site (--rose #e85dc8, --vert #3fd47e, jetons.css), avec un violet et un ambre qui s'accordent (demande d'Anaïs du 16.12.2026). Clartés voisines (0,68 à 0,78) : une boule qui change de couleur ne change presque pas de lumière (WCAG 2.3.1, tests/lumieres-eclats.test.ts). */
+  { nom: "violet", teinte: 295, clarte: 0.68, chroma: 0.19, classe: 3 },
+  { nom: "rose", teinte: 337.7, clarte: 0.69, chroma: 0.208, classe: 5 },
+  { nom: "ambre", teinte: 65, clarte: 0.78, chroma: 0.16, classe: 6 },
+  { nom: "vert", teinte: 153.4, clarte: 0.772, chroma: 0.175, classe: 0 },
 ];
 
 /** La boule blanche des éclats, un blanc chaud d'ampoule. */

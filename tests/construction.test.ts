@@ -74,7 +74,15 @@ describe("construction du site", () => {
     assert.ok(places.every((place) => place > 0), `absent : ${reperes.filter((_, rang) => (places[rang] ?? -1) < 0).join(", ")}`);
     assert.deepEqual([...places].sort((a, b) => a - b), places);
     assert.equal(blocs(infos).length, 0, "plus de blocs en escalier");
-    assert.match(infos, /<h2 class="visuellement-cache">NOS RENDEZ-VOUS<\/h2>/);
+    assert.match(infos, /<h2 class="visuellement-cache">Nos rendez-vous<\/h2>/);
+  });
+
+  it("demande une idée de soirée sous les rendez-vous, avec Instagram et l'e-mail du club", () => {
+    const idee = /<section class="carte idee">[^]*?<\/section>/.exec(infos)?.[0] ?? "";
+    assert.match(idee, /Une idée pour une <br>future soirée\u202F\?/);
+    assert.match(idee, /href="https:\/\/www\.instagram\.com\/[^"]+"[^>]*>Instagram<\/a>/);
+    assert.match(idee, /href="mailto:[^"]+"[^>]*>Mail<\/a>/);
+    assert.ok(infos.indexOf(idee) > infos.indexOf('id="rendez-vous"') && infos.indexOf(idee) < infos.indexOf('id="infos-pratiques"'));
   });
 
   it("met chaque lien sur son texte seulement : les numéros, le compte, l'e-mail", () => {

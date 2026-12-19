@@ -1,5 +1,5 @@
 /* Ce que le cœur fait à chaque boule, phase par phase (coeur.ts) : le mur
-   sombre en bleu électrique, le cœur en rose vif. Chaque boule s'allume au
+   sombre en violet, le cœur en rose vif. Chaque boule s'allume au
    plus une fois par battement de cœur (le cœur au premier coup, son bord
    au second), puis une fois dans l'explosion, et ne fait ensuite que
    retomber : jamais plus de trois éclats par seconde (WCAG 2.3.1). */

@@ -1,4 +1,4 @@
-/* La grille du grand mur : des boules de 64 à 128 pixels, quatorze sur la
+/* La grille du grand mur : des boules de 64 à 136 pixels, treize sur la
    largeur d'un écran moyen, avec une rangée et une colonne qui débordent de
    chaque côté pour que le mur continue au-delà du bord. Une boule est
    toujours au milieu de l'écran visible, comme dans le mur dessiné en CSS
@@ -9,9 +9,10 @@
 
 import type { BouleMur, GrilleMur } from "./types.ts";
 
+/* Un peu plus grandes qu'avant (14 sur la largeur, 128 px au plus), demande d'Anaïs du 16.12.2026. */
 const COTE_MIN = 64;
-const COTE_MAX = 128;
-const BOULES_SUR_LA_LARGEUR = 14;
+const COTE_MAX = 136;
+const BOULES_SUR_LA_LARGEUR = 13;
 /** Une boule est un peu plus large que haute, comme celles du vrai mur. */
 export const RAPPORT_HAUTEUR = 0.94;
 
