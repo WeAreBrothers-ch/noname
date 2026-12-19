@@ -176,6 +176,14 @@ local.
      (`.github/workflows/reconstruction-quotidienne.yml`).
 4. Brancher le domaine `chauderon18.ch` sur Vercel.
 
+### La maquette à montrer au club
+
+Le projet Vercel `noname-maquette` (équipe WAB) sert une adresse à montrer au club, sans toucher
+à `main`. Les adresses en `vercel.app` restent hors des moteurs de recherche (`vercel.json`) ; le
+vrai domaine n'est pas concerné. L'envoi part d'une copie propre du dernier commit, pour que le
+dossier `musique/`, sous droits d'auteur, ne parte jamais avec : la maquette n'a donc ni musique
+ni bouton Son.
+
 ## Contrôles avant livraison
 
 ```bash
