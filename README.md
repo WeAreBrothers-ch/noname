@@ -182,7 +182,9 @@ Le projet Vercel `noname-maquette` (équipe WAB) sert une adresse à montrer au 
 à `main`. Les adresses en `vercel.app` restent hors des moteurs de recherche (`vercel.json`) ; le
 vrai domaine n'est pas concerné. L'envoi part d'une copie propre du dernier commit, pour que le
 dossier `musique/`, sous droits d'auteur, ne parte jamais avec : la maquette n'a donc ni musique
-ni bouton Son.
+ni bouton Son. Même règle pour `exemples/` : ces affiches tiennent la place des photos du club sur
+l'aperçu local (`images.json` dit laquelle va sur quel rendez-vous) ; en ligne, la carte dit
+« [Photo à fournir] ».
 
 ## Contrôles avant livraison
 

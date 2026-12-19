@@ -5,9 +5,10 @@
    musique ni bouton Son. Un fichier abîmé arrête la construction, avec la
    raison et la commande qui le refait. */
 
-import { access, copyFile, mkdir, readFile } from "node:fs/promises";
+import { access, copyFile, mkdir } from "node:fs/promises";
 import { join } from "node:path";
 import { FICHIER_RYTHME, validerPiste, type Piste } from "../commun/piste.ts";
+import { lireSiPresent } from "./fichiers.ts";
 
 /** Le dossier de la musique dans le site construit, relatif à la page. */
 const DOSSIER_PUBLIE = "musique";
@@ -24,19 +25,10 @@ export interface AdressesMusique {
   readonly rythme: string;
 }
 
-function absent(erreur: unknown): boolean {
-  return erreur instanceof Error && "code" in erreur && erreur.code === "ENOENT";
-}
-
 /** La musique préparée dans `dossier`, ou undefined s'il n'y en a pas. */
 export async function chargerMusique(dossier: string): Promise<MusiqueDuSite | undefined> {
-  let brut: string;
-  try {
-    brut = await readFile(join(dossier, FICHIER_RYTHME), "utf8");
-  } catch (erreur) {
-    if (absent(erreur)) return undefined;
-    throw erreur;
-  }
+  const brut = await lireSiPresent(join(dossier, FICHIER_RYTHME));
+  if (brut === undefined) return undefined;
   let piste: Piste;
   try {
     piste = validerPiste(JSON.parse(brut));

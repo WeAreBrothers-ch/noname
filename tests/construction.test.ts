@@ -19,7 +19,7 @@ describe("construction du site", () => {
     const contenu = join(dossier, "contenu");
     await mkdir(contenu);
     await Promise.all(Object.entries(CONTENU).map(([nom, valeur]) => writeFile(join(contenu, nom), JSON.stringify(valeur))));
-    await construire({ maintenant: MAINTENANT, env: {}, dossierContenu: contenu, dossierMusique: join(dossier, "sans-musique"), sortie: join(dossier, "dist") });
+    await construire({ maintenant: MAINTENANT, env: {}, dossierContenu: contenu, dossierMusique: join(dossier, "sans-musique"), dossierExemples: join(dossier, "sans-exemples"), sortie: join(dossier, "dist") });
     html = await readFile(join(dossier, "dist", "index.html"), "utf8");
     infos = await readFile(join(dossier, "dist", "infos", "index.html"), "utf8");
     introuvable = await readFile(join(dossier, "dist", "404.html"), "utf8");

@@ -19,6 +19,7 @@ import { donneesStructurees } from "./gabarits/donnees-structurees.ts";
 import { gabaritDocument } from "./gabarits/document.ts";
 import { gabaritIntrouvable } from "./gabarits/introuvable.ts";
 import { gabaritSon } from "./gabarits/son.ts";
+import { avecExemples, chargerExemples, publierExemples } from "./exemples.ts";
 import { adressesMusique, chargerMusique, publierMusique, type MusiqueDuSite } from "./musique.ts";
 import { verifierPhotos, type PhotosVerifiees } from "./photos.ts";
 import { chargerContenuLocal, chargerContenuSanity, configurationSanity } from "./sources.ts";
@@ -32,6 +33,8 @@ export interface OptionsConstruction {
   readonly dossierContenu: string;
   /** Dossier de la musique préparée par npm run musique ; s'il n'existe pas, le site n'a pas de musique. */
   readonly dossierMusique: string;
+  /** Dossier des images d'exemple ; s'il n'existe pas, une photo manquante laisse sa place vide et le dit. */
+  readonly dossierExemples: string;
   readonly sortie: string;
 }
 
@@ -75,14 +78,19 @@ function rapportPhotos(photos: PhotosVerifiees): string {
   return photos.manquantes.size === 0 ? "" : ` Photos à déposer dans statique/ : ${[...photos.manquantes.values()].join(", ")}.`;
 }
 
+function rapportExemples(adresses: readonly string[]): string {
+  return adresses.length === 0 ? "" : ` En attendant, images d'exemple, à ne pas mettre en ligne : ${adresses.join(", ")}.`;
+}
+
 function rapportMusique(musique: MusiqueDuSite | undefined): string {
   return musique === undefined ? "sans musique" : `avec la musique : ${musique.piste.artiste}, « ${musique.piste.titre} »`;
 }
 
-export async function construire({ maintenant, env, dossierContenu, dossierMusique, sortie }: OptionsConstruction): Promise<string> {
+export async function construire({ maintenant, env, dossierContenu, dossierMusique, dossierExemples, sortie }: OptionsConstruction): Promise<string> {
   const { contenu, origine } = await chargerContenu(env, dossierContenu);
   const musique = await chargerMusique(dossierMusique);
-  const photos = await verifierPhotos(contenu.rendezVous, join(RACINE, "statique"));
+  const exemples = await chargerExemples(dossierExemples);
+  const photos = avecExemples(await verifierPhotos(contenu.rendezVous, join(RACINE, "statique")), exemples);
   const { reglages } = contenu;
   const nuit = prochaineNuit(reglages.horaires, contenu.soirees, maintenant);
   const aVenir = soireesAVenir(contenu.soirees, maintenant);
@@ -103,6 +111,7 @@ export async function construire({ maintenant, env, dossierContenu, dossierMusiq
   await mkdir(join(sortie, "infos"), { recursive: true });
   await cp(join(RACINE, "statique"), sortie, { recursive: true });
   if (musique !== undefined) await publierMusique(musique, sortie);
+  const exemplesMontres = await publierExemples(photos, exemples, sortie);
   await writeFile(join(sortie, "index.html"), page("accueil"), "utf8");
   await writeFile(join(sortie, "infos", "index.html"), page("infos"), "utf8");
   await writeFile(join(sortie, "404.html"), gabaritIntrouvable(), "utf8");
@@ -112,11 +121,11 @@ export async function construire({ maintenant, env, dossierContenu, dossierMusiq
   await writeFile(join(sortie, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${adresses}</urlset>\n`, "utf8");
 
   const archives = piecesArchives(soireesPassees(contenu.soirees, maintenant), contenu.archives).length;
-  return `Site construit dans ${sortie} à partir de ${origine} : ${aVenir.length} soirée(s) à venir, ${contenu.rendezVous.length} rendez-vous régulier(s), ${archives} affiche(s) d'archives, ${rapportMusique(musique)}.${rapportPhotos(photos)}\n`;
+  return `Site construit dans ${sortie} à partir de ${origine} : ${aVenir.length} soirée(s) à venir, ${contenu.rendezVous.length} rendez-vous régulier(s), ${archives} affiche(s) d'archives, ${rapportMusique(musique)}.${rapportPhotos(photos)}${rapportExemples(exemplesMontres)}\n`;
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  construire({ maintenant: new Date(), env: process.env, dossierContenu: join(RACINE, "contenu"), dossierMusique: join(RACINE, "musique"), sortie: join(RACINE, "dist") })
+  construire({ maintenant: new Date(), env: process.env, dossierContenu: join(RACINE, "contenu"), dossierMusique: join(RACINE, "musique"), dossierExemples: join(RACINE, "exemples"), sortie: join(RACINE, "dist") })
     .then((rapport) => process.stdout.write(rapport))
     .catch((erreur: unknown) => {
       process.stderr.write(`Construction impossible : ${erreur instanceof Error ? erreur.message : String(erreur)}\n`);

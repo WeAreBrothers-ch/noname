@@ -22,7 +22,7 @@ describe("construction du site avec sa musique", () => {
     await writeFile(join(musique, "piste.json"), rythme ?? serialiserPiste(pisteDeSynthese({ bpm: 120, duree: 60 })));
     if (avecSon) await writeFile(join(musique, "piste.m4a"), SON);
     const sortie = join(dossier, `dist-${nom}`);
-    const rapport = await construire({ maintenant: MAINTENANT, env: {}, dossierContenu: join(dossier, "contenu"), dossierMusique: musique, sortie });
+    const rapport = await construire({ maintenant: MAINTENANT, env: {}, dossierContenu: join(dossier, "contenu"), dossierMusique: musique, dossierExemples: join(dossier, "sans-exemples"), sortie });
     return { rapport, sortie };
   }
 
