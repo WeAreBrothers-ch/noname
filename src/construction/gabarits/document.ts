@@ -53,7 +53,7 @@ function entete(d: DonneesDocument, titre: string, adresse: string): string {
 <meta property="og:image" content="${echapper(`${d.url}partage.jpg`)}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Le mur de boules du No Name, qui écrit NO NAME.">
+<meta property="og:image:alt" content="Le bouton NO NAME, rose, sur le mur de boules lumineuses du club.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
