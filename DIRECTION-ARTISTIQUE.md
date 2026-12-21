@@ -6,9 +6,9 @@ cases de la page des infos par du texte libre en escalier, fait arriver les info
 au clic sur NO NAME et baisse le mur derrière elles. La forme du site en vigueur est celle de
 la neuvième lecture (R17, « On part là-dessus »), avec la gélule, la police et les anneaux de
 la dixième (R18) et la page des infos de la douzième (section 4) : elles remplacent la barre,
-le menu et les rubriques des lectures précédentes, puis les cases de la onzième. Depuis le soir du 09.12.2026, tout le texte est en
-**Special Elite**, la police du site actuel du club (D9, section 6), à la place de Fredoka et
-de Doto.
+le menu et les rubriques des lectures précédentes, puis les cases de la onzième. Depuis le
+21.12.2026, les titres, les bandes et le nom NO NAME sont en **OffBit Dot**, et le texte
+courant en **Swissposters** Semi Bold, droit (voir section 6).
 
 ---
 
@@ -688,7 +688,7 @@ avaient repris les mêmes parties chacun de leur côté.
 
 ## 6. Typographie
 
-> **En vigueur depuis le soir du 09.12.2026 : Special Elite, partout.** Eliott : « reprends
+> **Choix du 09.12.2026, remplacé le 21.12.2026 : Special Elite partout.** Eliott : « reprends
 > la police du site actuel » (chauderon18.ch). Le relevé mesuré du site (D9) donne une seule
 > famille pour tout le texte : Special Elite (Brian J. Bonislawsky, Astigmatic, 2010, licence
 > Apache 2.0, fichiers du paquet `@fontsource/special-elite`), une machine à écrire aux
@@ -712,7 +712,15 @@ avaient repris les mêmes parties chacun de leur côté.
 > - **Anti-slop** : la police est quasi à chasse fixe (CT-28), mais c'est l'identité existante
 >   du club, pour tout le texte, pas un habillage de labels : exception écrite.
 >
-> Ce qui suit garde l'historique : Anybody, puis Fredoka (dixième lecture, principe 18) et
+> **En vigueur depuis le 21.12.2026 : OffBit Dot partout** (demande d'Anaïs). Version complète
+> fournie par Anaïs (accents, latin étendu), en `statique/polices/offbit-dot.woff2`. Elle remplace
+> Helvetica, OffBit Trial et Special Elite, retirées du code. Plus tard le même jour, le texte
+> courant passe en **Swissposters** (`statique/polices/swissposters-vf.woff2`), Semi Bold (600),
+> droit, à sa largeur maximale (wdth 100), avec 0,04 em entre les lettres ; OffBit reste pour
+> les titres, les bandes et NO NAME. Le même jour, la pastille rose / vert revient en haut à gauche ; le bouton
+> Son passe juste dessous.
+
+Ce qui suit garde l'historique : Anybody, puis Fredoka (dixième lecture, principe 18) et
 > Doto.
 
 **Procédure TYPO-20 :**

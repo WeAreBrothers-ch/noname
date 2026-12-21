@@ -6,9 +6,7 @@
      du 04.12.2026 ;
    - noir : le noir des alvéoles du mur (D1), relevé #040404 ;
    - panneau : le bleu nuit du panneau qui porte les boules (D1, l'ancien site) ;
-   - police : Special Elite (Astigmatic, licence Apache 2.0), celle du site
-     actuel du club, chauderon18.ch (D2), reprise à la demande d'Eliott du
-     09.12.2026 ; elle remplace Fredoka et Doto. */
+   - typographie : OffBit Dot partout (demande d'Anaïs du 21.12.2026). */
 
 /* Propriétés enregistrées : le navigateur sait les interpoler, ce qui permet
    au bouton NO NAME de suivre le mur en douceur. */
@@ -45,6 +43,8 @@
 :root {
   /* Le rose du bouton NO NAME, des bandes et des cartes (maquette d'Anaïs du 14.12.2026). */
   --rose: #e85dc8;
+  /* Le vert de la pastille (navigateur/theme.ts), qui remplace le rose quand on la touche. */
+  --vert: #3fd47e;
   /* Le grain léger posé sur ces éléments roses et sur le bouton. */
   --grain: url("../grain.png") 0 0 / 160px 160px;
   /* Couleurs fixes */
@@ -53,23 +53,28 @@
   --blanc-doux: oklch(0.87 0.004 95);
   --panneau: oklch(0.12 0.02 265);
 
-  /* Typographie : Special Elite, la police du site actuel du club, pour tout
-     le site (demandes d'Eliott du 17.12.2026). */
-  --police: "Special Elite", "Special Elite repli", monospace;
+  /* Texte courant en Swissposters, titres et nom du club en OffBit Dot (21.12.2026). */
+  --police: "Swissposters", sans-serif;
+  --police-titre: "OffBit", sans-serif;
+  --police-nom: "OffBit", sans-serif;
+  /* Swissposters est étroite, même à sa largeur maximale (wdth 100, déjà
+     utilisée) : un peu d'air entre les lettres la rend moins serrée
+     (demande d'Anaïs du 21.12.2026). OffBit garde son espacement (base.css). */
+  --interlettre: 0.04em;
   --taille-texte: clamp(1rem, 0.946rem + 0.268vw, 1.1875rem);
   --taille-petit: clamp(0.875rem, 0.857rem + 0.089vw, 0.9375rem);
   /* Les trois tailles des blocs d'infos (maquette validée le 08.12.2026) :
      l'info en très grand (la date), en grand (un titre, une heure, un
      numéro, une adresse), et le texte qui l'accompagne. */
-  /* La date suit la largeur de son bloc (cqi : la largeur du bloc, bloc.css). « 04.04 », la plus longue, fait 2,8 em en Special Elite : à 33 cqi, elle remplit le bloc sur une seule ligne, d'un téléphone au grand écran. */
+  /* La date suit la largeur de son bloc (cqi : la largeur du bloc, bloc.css). « 04.04 », la plus longue, fait 2,5 em en OffBit : à 33 cqi, elle remplit le bloc sur une seule ligne, d'un téléphone au grand écran. */
   --taille-grosse: clamp(4rem, 33cqi, 9rem);
   --taille-moyenne: clamp(1.75rem, 1rem + 2vw, 2.75rem);
   --taille-info: clamp(1.0625rem, 0.95rem + 0.5vw, 1.375rem);
   --taille-titre: clamp(2.25rem, 1.6rem + 3.2vw, 4.5rem);
 
-  /* Special Elite n'a qu'une graisse : la hiérarchie passe par la taille et
-     la place, jamais par un gras imité par le navigateur (base.css). */
-  --graisse: 400;
+  /* Le texte courant en Swissposters Semi Bold (demande d'Anaïs du 21.12.2026) ;
+     OffBit n'a qu'une graisse, les titres restent à 400 (base.css). */
+  --graisse: 600;
 
   /* Espacements : multiples de l'interligne du texte courant (COMPO-01) */
   --ligne: calc(var(--taille-texte) * 1.5);
@@ -126,6 +131,11 @@
   --vive: oklch(var(--clarte-vive) var(--chroma-vive) var(--teinte));
 }
 
+/* La pastille passe le rose au vert (navigateur/theme.ts). */
+[data-couleur="vert"] {
+  --rose: var(--vert);
+}
+
 /* Le verre des boutons posés sur le mur (NO NAME, Son), du cœur au bord, dans
    la teinte du mur. Assez sombre pour que le rose s'y lise toujours (paires.txt). */
 .nom,
@@ -137,7 +147,7 @@
   --verre-bord: oklch(0.1 calc(var(--chroma-verre) * 0.2) var(--teinte));
 }
 
-/* L'ambre sombre a moins de couleur à donner sur un écran courant (sRGB). */
+/* Le jaune sombre a moins de couleur à donner sur un écran courant (sRGB). */
 .nom.teinte-6,
 .son.teinte-6 {
   --chroma-verre: 0.074;
@@ -162,12 +172,11 @@
   }
 }
 
-/* Les quatre couleurs du mur (src/navigateur/lumieres/teintes.ts ; demande
-   d'Anaïs du 16.12.2026 : le vert et le rose du site, un violet, un ambre,
-   plus de bleu), en clair pour les titres
+/* Les trois couleurs du mur (src/navigateur/lumieres/teintes.ts ; demandes
+   d'Anaïs du 16 et du 21.12.2026 : le vert et le rose du site, un jaune,
+   plus de violet ni de bleu), en clair pour les titres
    des blocs d'infos et le bouton Son, en vif pour les lettres du bouton
    NO NAME et les signes du mélange. */
 .teinte-0 { --teinte: 153.4; --clarte-fond: 0.86; --chroma-fond: 0.1; --clarte-vive: 0.772; --chroma-vive: 0.175; }
-.teinte-3 { --teinte: 295; --clarte-fond: 0.84; --chroma-fond: 0.088; --clarte-vive: 0.68; --chroma-vive: 0.19; }
 .teinte-5 { --teinte: 337.7; --clarte-fond: 0.86; --chroma-fond: 0.1; --clarte-vive: 0.69; --chroma-vive: 0.208; }
-.teinte-6 { --teinte: 65; --clarte-fond: 0.88; --chroma-fond: 0.08; --clarte-vive: 0.78; --chroma-vive: 0.16; }
+.teinte-6 { --teinte: 104; --clarte-fond: 0.93; --chroma-fond: 0.12; --clarte-vive: 0.88; --chroma-vive: 0.19; }

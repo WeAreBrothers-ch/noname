@@ -26,6 +26,9 @@ body {
   font-size: var(--taille-texte);
   font-weight: var(--graisse);
   font-synthesis: none;
+  font-style: normal;
+  letter-spacing: var(--interlettre);
+  font-stretch: 100%;
   line-height: 1.5;
   font-kerning: normal;
   -webkit-tap-highlight-color: transparent;
@@ -45,13 +48,14 @@ address {
   margin: 0;
 }
 
-/* Une seule graisse partout : les titres ne passent pas en gras, pas même
-   dans la police de repli, le temps que Special Elite arrive. */
+/* Les titres en OffBit, dans son unique graisse. */
 h1,
 h2,
 h3,
 h4 {
-  font-weight: inherit;
+  font-weight: 400;
+  letter-spacing: normal;
+  font-family: var(--police-titre);
   text-wrap: balance;
 }
 

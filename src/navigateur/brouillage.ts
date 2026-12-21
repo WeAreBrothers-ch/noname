@@ -30,7 +30,7 @@ function signeAuHasard(): string {
 }
 
 function teinteAuHasard(): string {
-  return `teinte-${auHasard(TEINTES)?.classe ?? 3}`;
+  return `teinte-${auHasard(TEINTES)?.classe ?? 5}`;
 }
 
 /** L'instant où la lettre de rang `rang` sur `nombre` retrouve sa forme, en ms. */

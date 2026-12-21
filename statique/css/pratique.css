@@ -45,7 +45,21 @@
 
 .carte__visuel--enseigne {
   overflow: hidden;
-  background: #050609;
+  /* Le noir de la carte : seul le motif sépare le texte de l'enseigne (demande d'Anaïs du 21.12.2026). */
+  background: var(--papier);
+}
+
+/* Le grain des cartes, par-dessus l'enseigne : sur ses boules roses comme
+   sur le noir (demande d'Anaïs du 21.12.2026). */
+.carte__visuel--enseigne::after {
+  position: absolute;
+  inset: 0;
+  background: var(--grain);
+  content: "";
+  image-rendering: pixelated;
+  mix-blend-mode: screen;
+  opacity: 0.1;
+  pointer-events: none;
 }
 
 /* Les signes tiennent toujours dans leur place ; le mur déborde autour et la remplit. */
@@ -57,16 +71,18 @@
   overflow: visible;
 }
 
+/* Le verre allumé, du cœur au bord, dans le rose du site. Ombres plus
+   douces qu'avant le 21.12.2026 (72 % et 36 % de rose au flanc et au bord). */
 .enseigne__coeur {
   stop-color: var(--rose);
 }
 
 .enseigne__flanc {
-  stop-color: color-mix(in oklab, var(--rose) 72%, #000);
+  stop-color: color-mix(in oklab, var(--rose) 82%, #000);
 }
 
 .enseigne__bord {
-  stop-color: color-mix(in oklab, var(--rose) 36%, #000);
+  stop-color: color-mix(in oklab, var(--rose) 56%, #000);
 }
 
 @media (min-width: 900px) {

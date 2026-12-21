@@ -22,10 +22,29 @@
 
 .carte {
   container-type: inline-size;
+  position: relative;
+  /* Le grain reste sous le contenu de la carte, au-dessus de son noir. */
+  isolation: isolate;
   overflow: hidden;
   border-radius: var(--carte-arrondi);
   background: var(--papier);
   color: var(--encre);
+}
+
+/* Toutes les cartes noires ont du grain (demande d'Anaïs du 21.12.2026) :
+   le grain du site (--grain), éclairci sur le noir comme dans le pied
+   (pied.css). Il passe sous le texte, les photos et les boutons : le texte
+   reste net et rien n'est couvert. */
+.carte::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--grain);
+  content: "";
+  image-rendering: pixelated;
+  mix-blend-mode: screen;
+  opacity: 0.1;
+  pointer-events: none;
 }
 
 /* ---- La photo ---- */
@@ -72,7 +91,7 @@
 
 .carte__titre {
   color: var(--rose);
-  /* Le plus long mot (« INTERNATIONAL », 7,63 em en Special Elite) tient dans la carte, même à 320 px. */
+  /* Le plus long mot (« INTERNATIONAL », 6,46 em en OffBit) tient dans la carte, même à 320 px. */
   font-size: clamp(1.75rem, calc((100cqi - var(--carte-gauche) - var(--gouttiere)) / 7.7), 4.6875rem);
   overflow-wrap: break-word;
   line-height: 1;

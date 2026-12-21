@@ -1,5 +1,5 @@
-/* Le bouton Son, en haut à gauche, à la place de la pastille rose / vert
-   (demande d'Eliott du 17.12.2026) : une boule du mur, dans le même verre que
+/* Le bouton Son, en haut à gauche, juste sous la pastille rose / vert
+   (remise le 21.12.2026, arrivee.css) : une boule du mur, dans le même verre que
    le bouton NO NAME (jetons.css), avec trois colonnes de points allumés comme
    un égaliseur. À l'arrivée, le mot « Son » est écrit à côté, à la taille de
    l'adresse et sur sa ligne ; quand on descend, il ne reste que la boule, et
@@ -13,8 +13,8 @@
   /* Le doigt a 44 px même quand la boule est plus petite ; c'est la boule qui s'aligne sur la marge. */
   --son-air: calc((var(--son-cible) - var(--son-boule)) / 2);
   position: fixed;
-  /* Le milieu de la boule est au milieu de la première ligne de l'adresse (arrivee.css). */
-  top: max(calc(var(--gouttiere) + var(--taille-arrivee) * 0.6 - var(--son-cible) / 2), env(safe-area-inset-top));
+  /* Sous la pastille (arrivee.css), au milieu de la deuxième ligne de l'adresse. */
+  top: max(calc(var(--gouttiere) + var(--taille-arrivee) * 1.8 - var(--son-cible) / 2), env(safe-area-inset-top));
   left: max(calc(var(--gouttiere) - var(--son-air)), env(safe-area-inset-left));
   z-index: 4;
   display: none;

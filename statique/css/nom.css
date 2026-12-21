@@ -8,7 +8,11 @@
    tout bas : un verre plus clair au cœur, dans la teinte du mur, qu'elle suit ;
    le rebord éclairé en haut, l'ombre du verre en bas, le noir de son alvéole
    autour ; le reflet du mur en haut à droite (dessiné dans gabarits/nom.ts) ;
-   le grain du mur par-dessus. */
+   le grain du mur par-dessus.
+   Essai du 21.12.2026 (demande d'Anaïs) : le bouton sans fond, juste le nom
+   en rose, même taille, même place. Le verre, son ombre, son grain et son
+   éclat au survol ne s'appliquent plus qu'à .nom--verre, que gabarits/nom.ts
+   ne pose plus (AVEC_VERRE) : pour les remettre, il suffit de l'y rallumer. */
 
 .nom {
   grid-column: var(--colonne-nom, auto) / span var(--largeur-nom, 5);
@@ -21,14 +25,7 @@
   max-width: 100%;
   height: calc(var(--haut) * 2);
   margin-top: calc(var(--haut) / 2);
-  overflow: hidden;
   border-radius: 999px;
-  /* Le verre, du cœur au bord (jetons.css). */
-  background: radial-gradient(ellipse 58% 78% at 52% 38%, var(--verre-coeur), var(--verre-milieu) 50%, var(--verre-bas) 82%, var(--verre-bord));
-  /* L'ombre du verre en bas, et le noir de l'alvéole autour, comme chaque boule. */
-  box-shadow:
-    inset 0 calc(var(--haut) * -0.1) calc(var(--haut) * 0.2) oklch(0.04 0.01 265 / 0.6),
-    0 0 calc(var(--cote) * 0.07) calc(var(--cote) * 0.035) oklch(0.04 0.01 265 / 0.9);
   color: transparent;
   text-decoration: none;
   view-transition-name: nom;
@@ -57,6 +54,17 @@
   pointer-events: none;
 }
 
+/* La gélule de verre (essai sans fond du 21.12.2026 : plus posée, gabarits/nom.ts). */
+.nom--verre {
+  overflow: hidden;
+  /* Le verre, du cœur au bord (jetons.css). */
+  background: radial-gradient(ellipse 58% 78% at 52% 38%, var(--verre-coeur), var(--verre-milieu) 50%, var(--verre-bas) 82%, var(--verre-bord));
+  /* L'ombre du verre en bas, et le noir de l'alvéole autour, comme chaque boule. */
+  box-shadow:
+    inset 0 calc(var(--haut) * -0.1) calc(var(--haut) * 0.2) oklch(0.04 0.01 265 / 0.6),
+    0 0 calc(var(--cote) * 0.07) calc(var(--cote) * 0.035) oklch(0.04 0.01 265 / 0.9);
+}
+
 /* Le rebord éclairé et le reflet du verre, sous le nom (gabarits/nom.ts). */
 .nom__rebord {
   fill: url("#nom-epaule");
@@ -66,10 +74,11 @@
   fill: url("#nom-reflet");
 }
 
-/* Le nom dans Special Elite, la police du site actuel du club, dans sa seule
-   graisse. Ses capitales (0,69 em) sont au milieu exact de la gélule. */
+/* Le nom en OffBit Dot, comme tout le site (demande d'Anaïs du 21.12.2026).
+   Ses capitales (0,7 em) sont au milieu exact de la gélule. */
 .nom__texte {
-  font-family: var(--police);
+  font-family: var(--police-nom);
+  letter-spacing: normal;
   font-size: 124px;
   font-weight: 400;
 }
@@ -81,7 +90,7 @@
 
 /* Un grain léger sur la gélule (demande d'Anaïs du 14.12.2026) : celui du
    mur (mur.css), même carreau, même dosage, pour qu'ils soient de la même image. */
-.nom::before {
+.nom--verre::before {
   position: absolute;
   inset: 0;
   z-index: 1;
@@ -97,7 +106,7 @@
    de lumière traverse la gélule en biais : il part tout près du bord, entre
    aussitôt, puis glisse, en 1,4 s (demandes d'Anaïs du
    14.12.2026). Quand la souris part, il revient à sa place sans se voir. */
-.nom::after {
+.nom--verre::after {
   position: absolute;
   inset: 0;
   background: linear-gradient(
@@ -116,7 +125,7 @@
 
 @media (prefers-reduced-motion: no-preference) {
   @media (hover: hover) and (pointer: fine) {
-    .nom:hover::after {
+    .nom--verre:hover::after {
       transform: translateX(70%);
       transition: transform 1400ms cubic-bezier(0.2, 0.6, 0.4, 1);
     }
