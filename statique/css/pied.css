@@ -3,7 +3,7 @@
 :root {
   /* 2 px de moins que la version du 07.12.2026 (demande d'Anaïs du 14.12.2026). */
   --texte-grand: clamp(20px, 2.6vw + 4px, 38px);
-  /* La ligne du tableau (19 em en Special Elite) tient dans sa moitié de page dès 761 px. */
+  /* La ligne du tableau  tient dans sa moitié de page dès 761 px. */
   --texte-pied: clamp(15px, 2.6vw - 4px, 25px);
 }
 
@@ -40,12 +40,9 @@
   pointer-events: none;
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .pied a:hover {
-    text-decoration: underline;
-    text-decoration-thickness: 0.08em;
-  }
-}
+/* Plus de trait au survol des liens du pied (demande d'Anaïs du 21.12.2026 :
+   « il n'y a pas de sens »). Les lettres qui changent (navigateur/brouillage.ts)
+   restent. */
 
 .pied__haut {
   display: grid;

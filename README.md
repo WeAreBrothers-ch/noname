@@ -159,7 +159,7 @@ local.
 | `src/navigateur/` | Le JavaScript de la page : le mur de lumières (`lumieres/` : allumage, cœur qui attend la musique, tableaux sans musique et sur la musique, anneaux, rayons du bouton), la musique (`musique/` : lecteur, bouton Son, horloge, cadence que le mur suit), le calage des infos sur les boules et leur escalier (`calage.ts`, `escalier.ts`, `placement.ts`), leurs signes de machine à écrire (`melange/` : tirage des signes, mesure des lettres, pose dans les blocs, mélange au clic et traces qui changent sur les temps du mur), le passage d'une vue à l'autre (`vues.ts`), le retrait des soirées passées (`fraicheur.ts`) |
 | `src/outils/` | La préparation de la musique (`npm run musique`) : conversion pour le web avec ffmpeg, analyse du rythme (`rythme/`) |
 | `musique/` | Le morceau préparé et son rythme, hors Git (voir « La musique ») |
-| `statique/` | CSS (un fichier par partie, jetons dans `jetons.css`), police Special Elite (celle du site actuel du club) et sa licence, icônes, image de partage |
+| `statique/` | CSS (un fichier par partie, jetons dans `jetons.css`), polices OffBit Dot (titres, bandes, NO NAME) et Swissposters (texte courant, Semi Bold), icônes, image de partage |
 | `contenu/` | Le contenu de départ, repris de l'ancien site |
 | `studio/` | L'interface d'administration Sanity |
 | `tests/` | Les tests (`npm test`) |
@@ -204,8 +204,8 @@ node ~/.claude/skills/anti-slop/scripts/scan.mjs .
 
 `paires.txt` liste chaque couple couleur du texte / couleur du fond utilisé sur le site.
 `.anti-slop-exceptions` justifie le mur de boules et son dessin en CSS (choix écrits d'Eliott
-des 29.11.2026, 04.12.2026 et 08.12.2026), la police Special Elite reprise du site actuel du
-club (demande du 09.12.2026), la couleur des titres qui suit le mur et les six teintes du
+des 29.11.2026, 04.12.2026 et 08.12.2026), les polices OffBit Trial Dot (titres), Helvetica
+(texte courant) et Special Elite (nom du club), la couleur des titres qui suit le mur et les six teintes des
 signes posés sur les infos (demandes des 01.12.2026, 09.12.2026, 10.12.2026 et 11.12.2026), le
 survol des blocs, les traces qui changent seules sur les temps du mur (demande du 11.12.2026) et les
 lumières du mur qui bougent seules, sur la musique, avec le cœur et les

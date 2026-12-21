@@ -3,9 +3,8 @@
    bord, sans ombre, posé à même le mur, qui baisse la lumière derrière lui
    (mur.css). D'abord ce dont il parle, dans la teinte claire du mur, qui
    change avec lui (navigateur/lumieres/suiveurs.ts, infos.css) ; dessous,
-   l'info en blanc, de la plus grande à la plus petite. Tout à la machine à
-   écrire du club (Special Elite, jetons.css), dans sa seule graisse : la
-   taille fait la hiérarchie. Seul le texte d'un lien se touche, souligné ;
+   l'info en blanc, de la plus grande à la plus petite. Seul le texte d'un
+   lien se touche, souligné ;
    au survol, il prend la teinte du mur. */
 
 .bloc {

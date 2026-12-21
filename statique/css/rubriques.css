@@ -58,7 +58,10 @@
 
 .bande__morceau span {
   padding-right: 1.2em;
+  font-family: var(--police-titre);
   font-size: var(--texte-bande);
+  font-weight: 400;
+  letter-spacing: normal;
   line-height: 1;
   text-transform: uppercase;
   white-space: nowrap;
