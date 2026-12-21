@@ -66,11 +66,11 @@ function classesCadrage(point: PointFocal | undefined): string {
   return ` class="cadre-x-${cran(point.x)} cadre-y-${cran(point.y)}"`;
 }
 
-/** L'image d'un visuel du club, chargée quand on s'en approche, servie à `largeurImage` pixels de large au plus. */
-export function baliseImage(visuel: Visuel, largeurImage: number): string {
+/** L'image d'un visuel du club, chargée quand on s'en approche, servie à `largeurImage` pixels de large au plus ; `racine` : le chemin du site (outils.ts). */
+export function baliseImage(visuel: Visuel, largeurImage: number, racine = "/"): string {
   const hauteurImage = Math.round((largeurImage * visuel.hauteur) / visuel.largeur);
   const cadrage = visuel.genre === "affiche" ? "" : classesCadrage(visuel.pointFocal);
-  return `<img${cadrage} ${sourcesImage(visuel.url, largeurImage, 75)} width="${largeurImage}" height="${hauteurImage}" loading="lazy" decoding="async" alt="${texteClub(visuel.texteAlternatif)}">`;
+  return `<img${cadrage} ${sourcesImage(visuel.url, largeurImage, 75, racine)} width="${largeurImage}" height="${hauteurImage}" loading="lazy" decoding="async" alt="${texteClub(visuel.texteAlternatif)}">`;
 }
 
 /** Une affiche debout sur deux boules sur trois ; une photo couchée sur trois sur deux. */

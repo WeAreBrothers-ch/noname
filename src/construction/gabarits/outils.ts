@@ -6,6 +6,13 @@ import type { Entree } from "../../commun/types.ts";
 
 const ENTITES: Readonly<Record<string, string>> = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
 
+/** Le chemin du site dans son adresse, avec ses deux barres : « / » sur le
+    domaine du club, « /noname/ » pour l'exemple publié sur GitHub Pages. Tous
+    les fichiers du site sont liés depuis là. */
+export function racineDuSite(url: string): string {
+  return new URL(url).pathname;
+}
+
 /** Échappe un texte pour le HTML (contenu ou attribut). */
 export function echapper(texte: string): string {
   return texte.replace(/[&<>"']/g, (signe) => ENTITES[signe] ?? signe);
@@ -42,11 +49,11 @@ export function lienTelephone(numero: string): string {
 /**
  * Les attributs src et srcset d'une image affichée à `largeur` pixels. Les
  * images de Sanity sont recadrées et compressées par son serveur d'images ;
- * une image du site est servie telle quelle, depuis la racine, pour que les
- * deux adresses (/ et /infos/) la trouvent.
+ * une image du site est servie telle quelle, depuis la racine du site (`racine`,
+ * racineDuSite), pour que les deux adresses (/ et /infos/) la trouvent.
  */
-export function sourcesImage(url: string, largeur: number, qualite: number): string {
-  if (!estSurSanity(url)) return `src="${echapper(url.startsWith("https:") ? url : `/${url}`)}"`;
+export function sourcesImage(url: string, largeur: number, qualite: number, racine = "/"): string {
+  if (!estSurSanity(url)) return `src="${echapper(url.startsWith("https:") ? url : `${racine}${url}`)}"`;
   const taille = (l: number): string => `${url}?w=${l}&auto=format&q=${qualite}`;
   return `src="${echapper(taille(largeur))}" srcset="${echapper(`${taille(largeur)} 1x, ${taille(largeur * 2)} 2x`)}"`;
 }

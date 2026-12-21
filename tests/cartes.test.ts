@@ -28,6 +28,10 @@ describe("cartes des rendez-vous", () => {
     assert.doesNotMatch(html, /Photo à fournir/);
   });
 
+  it("sert la photo depuis le dossier du site quand il est publié dans un dossier (GitHub Pages)", () => {
+    assert.match(carteRendezVous(RENDEZ_VOUS, REGLAGES, false, "/noname/"), /src="\/noname\/images\/26-minutes\.jpg"/);
+  });
+
   it("déroule la soirée dans l'ordre des heures", () => {
     const heures = [...carteRendezVous(RENDEZ_VOUS, REGLAGES, false).matchAll(/<time datetime="(.*?)">/g)].map((m) => m[1]);
     assert.deepEqual(heures, ["19:00", "20:00"]);

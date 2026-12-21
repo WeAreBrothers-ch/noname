@@ -141,3 +141,35 @@ describe("construction du site", () => {
     assert.doesNotMatch(html, /class="son/, "sans musique préparée, pas de bouton Son");
   });
 });
+
+describe("construction de l'exemple publié dans un dossier (GitHub Pages)", () => {
+  const URL_EXEMPLE = "https://wearebrothers-ch.github.io/noname/";
+  let dossier = "";
+  const pages: Record<string, string> = {};
+
+  before(async () => {
+    dossier = await mkdtemp(join(tmpdir(), "noname-pages-"));
+    const contenu = join(dossier, "contenu");
+    await mkdir(contenu);
+    await Promise.all(Object.entries(CONTENU).map(([nom, valeur]) => writeFile(join(contenu, nom), JSON.stringify(valeur))));
+    const env = { SITE_URL: URL_EXEMPLE };
+    await construire({ maintenant: MAINTENANT, env, dossierContenu: contenu, dossierMusique: join(dossier, "sans-musique"), dossierExemples: join(dossier, "sans-exemples"), sortie: join(dossier, "dist") });
+    for (const fichier of ["index.html", join("infos", "index.html"), "404.html"]) pages[fichier] = await readFile(join(dossier, "dist", fichier), "utf8");
+  });
+
+  after(async () => {
+    await rm(dossier, { recursive: true, force: true });
+  });
+
+  it("lie tous ses fichiers et ses deux vues depuis le dossier du site", () => {
+    for (const page of Object.values(pages)) {
+      const adresses = [...page.matchAll(/(?:href|src)="([^"]+)"/g)].map((m) => m[1] ?? "");
+      const locales = adresses.filter((a) => !/^(https?:|tel:|mailto:|#)/.test(a));
+      assert.ok(locales.length > 5);
+      assert.deepEqual(locales.filter((a) => !a.startsWith("/noname/")), []);
+    }
+    assert.match(pages["index.html"] ?? "", /<a class="nom [^"]+" href="\/noname\/infos\/">/);
+    assert.match(pages[join("infos", "index.html")] ?? "", /<a class="nom [^"]+" href="\/noname\/infos\/">/);
+    assert.match(pages["404.html"] ?? "", /<a class="lien-action" href="\/noname\/infos\/">/);
+  });
+});

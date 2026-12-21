@@ -18,6 +18,7 @@ import { piecesArchives } from "./gabarits/archives.ts";
 import { donneesStructurees } from "./gabarits/donnees-structurees.ts";
 import { gabaritDocument } from "./gabarits/document.ts";
 import { gabaritIntrouvable } from "./gabarits/introuvable.ts";
+import { racineDuSite } from "./gabarits/outils.ts";
 import { gabaritSon } from "./gabarits/son.ts";
 import { avecExemples, chargerExemples, publierExemples } from "./exemples.ts";
 import { adressesMusique, chargerMusique, publierMusique, type MusiqueDuSite } from "./musique.ts";
@@ -65,12 +66,13 @@ function description(contenu: ContenuClub, vue: Vue): string {
 }
 
 /** Sous l'accueil : les soirées à venir, les rendez-vous et les infos pratiques, dans la disposition du 07.12.2026. */
-function lesBlocs(contenu: ContenuClub, photos: PhotosVerifiees, maintenant: Date): string {
+function lesBlocs(contenu: ContenuClub, photos: PhotosVerifiees, maintenant: Date, racine: string): string {
   return gabaritRubriques({
     soirees: soireesAVenir(contenu.soirees, maintenant),
     rendezVous: photos.rendezVous,
     photosAttendues: photos.manquantes,
     reglages: contenu.reglages,
+    racine,
   });
 }
 
@@ -95,14 +97,15 @@ export async function construire({ maintenant, env, dossierContenu, dossierMusiq
   const nuit = prochaineNuit(reglages.horaires, contenu.soirees, maintenant);
   const aVenir = soireesAVenir(contenu.soirees, maintenant);
   const url = urlDuSite(env);
+  const racine = racineDuSite(url);
   const commun = {
     url,
     phrase: phraseProchaineNuit(nuit),
     ...(nuit === undefined ? {} : { valableJusquA: nuit.fin }),
-    blocs: lesBlocs(contenu, photos, maintenant),
+    blocs: lesBlocs(contenu, photos, maintenant, racine),
     pied: gabaritPied(reglages),
     arrivee: gabaritArrivee(reglages),
-    son: gabaritSon(musique === undefined ? undefined : adressesMusique(musique)),
+    son: gabaritSon(musique === undefined ? undefined : adressesMusique(musique), racine),
     jsonLd: donneesStructurees(reglages, aVenir, url),
   };
   const page = (vue: Vue): string => gabaritDocument({ ...commun, vue, description: description(contenu, vue) });
@@ -114,7 +117,7 @@ export async function construire({ maintenant, env, dossierContenu, dossierMusiq
   const exemplesMontres = await publierExemples(photos, exemples, sortie);
   await writeFile(join(sortie, "index.html"), page("accueil"), "utf8");
   await writeFile(join(sortie, "infos", "index.html"), page("infos"), "utf8");
-  await writeFile(join(sortie, "404.html"), gabaritIntrouvable(), "utf8");
+  await writeFile(join(sortie, "404.html"), gabaritIntrouvable(racine), "utf8");
   await writeFile(join(sortie, "programme.json"), donneesNavigateur(contenu, maintenant), "utf8");
   await writeFile(join(sortie, "robots.txt"), `User-agent: *\nAllow: /\nSitemap: ${url}sitemap.xml\n`, "utf8");
   const adresses = Object.values(ADRESSE_DE_LA_VUE).map((chemin) => `<url><loc>${url}${chemin.slice(1)}</loc></url>`).join("");

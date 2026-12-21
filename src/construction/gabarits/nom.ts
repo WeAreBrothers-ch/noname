@@ -5,7 +5,7 @@
    du 17.12.2026). Il mène aux infos. Le nom lisible par les lecteurs d'écran est dans le texte,
    le dessin est caché pour eux. */
 
-import { ADRESSE_DE_LA_VUE, OU_MENE_LE_NOM, type Vue } from "../../commun/vues.ts";
+import { adresseDeLaVue, OU_MENE_LE_NOM } from "../../commun/vues.ts";
 
 /** Le mur s'allume en violet : le bouton commence dans la même teinte (jetons.css). */
 export const TEINTE_DE_DEPART = "teinte-3";
@@ -27,9 +27,10 @@ ${VERRE}
 <text class="nom__texte" x="349" y="149.3" text-anchor="middle">NO NAME</text>
 </svg>`;
 
-/* Une seule page (navigateur/vues.ts) : depuis l'accueil comme depuis /infos/, il mène aux infos. */
-export function gabaritNom(_vue: Vue): string {
-  return `<a class="nom ${TEINTE_DE_DEPART}" href="${ADRESSE_DE_LA_VUE.infos}">
+/* Une seule page (navigateur/vues.ts) : depuis l'accueil comme depuis /infos/, il mène aux infos.
+   `racine` : le chemin du site (outils.ts, racineDuSite). */
+export function gabaritNom(racine: string): string {
+  return `<a class="nom ${TEINTE_DE_DEPART}" href="${adresseDeLaVue("infos", racine)}">
   <span class="nom__mots">No Name</span><span class="visuellement-cache"> : <span class="nom__destination">${OU_MENE_LE_NOM.accueil}</span></span>
 ${DESSIN}
 </a>`;

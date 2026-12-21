@@ -48,8 +48,8 @@ function deroule(moments: readonly Moment[]): string {
   return `<ol class="deroule">${etapes.join("")}</ol>`;
 }
 
-function visuel(image: Visuel): string {
-  return `<div class="carte__visuel${image.genre === "affiche" ? " carte__visuel--affiche" : ""}">${baliseImage(image, LARGEUR_PHOTO)}</div>`;
+function visuel(image: Visuel, racine: string): string {
+  return `<div class="carte__visuel${image.genre === "affiche" ? " carte__visuel--affiche" : ""}">${baliseImage(image, LARGEUR_PHOTO, racine)}</div>`;
 }
 
 const PHOTO_A_FOURNIR = `<div class="carte__visuel carte__visuel--attendu"><p>[Photo à fournir]</p></div>`;
@@ -93,13 +93,13 @@ function carte({ attributs, nom, quand, visuel: image, detail, moments, lien }: 
 </article>`;
 }
 
-/** `photoAttendue` : la photo est annoncée dans le contenu, mais son fichier n'est pas encore là (construction/photos.ts). */
-export function carteRendezVous(rdv: RendezVous, reglages: Reglages, photoAttendue: boolean): string {
+/** `photoAttendue` : la photo est annoncée dans le contenu, mais son fichier n'est pas encore là (construction/photos.ts) ; `racine` : le chemin du site (outils.ts). */
+export function carteRendezVous(rdv: RendezVous, reglages: Reglages, photoAttendue: boolean, racine = "/"): string {
   return carte({
     attributs: "",
     nom: rdv.nom,
     quand: frequenceAffichee(rdv.frequence),
-    visuel: rdv.photo !== undefined ? visuel(rdv.photo) : photoAttendue ? PHOTO_A_FOURNIR : "",
+    visuel: rdv.photo !== undefined ? visuel(rdv.photo, racine) : photoAttendue ? PHOTO_A_FOURNIR : "",
     detail: "",
     moments: DEROULES[rdv.id] ?? momentsParDefaut(rdv.ouverture, rdv.fermeture),
     lien: rdv.lien === undefined ? boutonReserver(reglages) : bouton(rdv.lien, nomDuSite(rdv.lien)),
@@ -111,14 +111,14 @@ export function carteRendezVous(rdv: RendezVous, reglages: Reglages, photoAttend
  * nuit (navigateur/fraicheur.ts), et le moteur de recherche la trouve à son
  * adresse (#soiree-…).
  */
-export function carteSoiree(soiree: Soiree, reglages: Reglages): string {
+export function carteSoiree(soiree: Soiree, reglages: Reglages, racine = "/"): string {
   const fin = finDeNuit(soiree.date, soiree.ouverture, soiree.fermeture).toISOString();
   const entree = libelleEntree(soiree.entree);
   return carte({
     attributs: ` id="soiree-${echapper(soiree.id)}" data-fin="${fin}"`,
     nom: soiree.nom,
     quand: dateLongue(soiree.date).toLocaleUpperCase("fr-CH"),
-    visuel: soiree.affiche === undefined ? "" : visuel(soiree.affiche),
+    visuel: soiree.affiche === undefined ? "" : visuel(soiree.affiche, racine),
     detail: entree === undefined ? "" : `<dl class="carte__entree"><dt>Entrée</dt><dd>${echapper(entree.replace(/^entrée /, ""))}</dd></dl>`,
     moments: momentsParDefaut(soiree.ouverture, soiree.fermeture),
     lien: soiree.billetterie === undefined ? boutonReserver(reglages) : bouton(soiree.billetterie, `Billets sur ${nomDuSite(soiree.billetterie)}`),

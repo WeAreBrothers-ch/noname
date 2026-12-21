@@ -7,7 +7,8 @@
    par /infos/ pose la lecture directement sur les infos. Sans mouvement
    (réglage du système), la page saute au lieu de glisser. */
 
-import { ADRESSE_DE_LA_VUE, TITRE_DE_LA_VUE, type Vue } from "../commun/vues.ts";
+import { adresseDeLaVue, TITRE_DE_LA_VUE, type Vue } from "../commun/vues.ts";
+import { RACINE_DU_SITE } from "./racine.ts";
 
 /** Au-delà de cette part de l'écran défilée, on lit les infos. */
 const SEUIL = 0.4;
@@ -25,7 +26,8 @@ export function initVues(apres: (vue: Vue) => void): void {
     vue = nouvelle;
     racine.dataset["vue"] = vue;
     document.title = TITRE_DE_LA_VUE[vue];
-    if (location.pathname !== ADRESSE_DE_LA_VUE[vue]) history.replaceState(null, "", ADRESSE_DE_LA_VUE[vue]);
+    const adresse = adresseDeLaVue(vue, RACINE_DU_SITE);
+    if (location.pathname !== adresse) history.replaceState(null, "", adresse);
     apres(vue);
   }
 

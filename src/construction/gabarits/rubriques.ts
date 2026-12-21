@@ -34,17 +34,19 @@ export interface ContenuRubriques {
   readonly rendezVous: readonly RendezVous[];
   readonly photosAttendues: ReadonlyMap<string, string>;
   readonly reglages: Reglages;
+  /** Le chemin du site (outils.ts, racineDuSite) : les photos sont liées depuis là. */
+  readonly racine: string;
 }
 
-export function gabaritRubriques({ soirees, rendezVous, photosAttendues, reglages }: ContenuRubriques): string {
+export function gabaritRubriques({ soirees, rendezVous, photosAttendues, reglages, racine }: ContenuRubriques): string {
   const blocSoirees = soirees.length === 0 ? "" : `${bande("Soirées", "soirees")}
 <div class="cartes">
-${soirees.map((soiree) => carteSoiree(soiree, reglages)).join("\n")}
+${soirees.map((soiree) => carteSoiree(soiree, reglages, racine)).join("\n")}
 </div>
 `;
   return `${blocSoirees}${bande("Nos rendez-vous", "rendez-vous")}
 <div class="cartes">
-${rendezVous.map((rdv) => carteRendezVous(rdv, reglages, photosAttendues.has(rdv.id))).join("\n")}
+${rendezVous.map((rdv) => carteRendezVous(rdv, reglages, photosAttendues.has(rdv.id), racine)).join("\n")}
 ${carteIdee(reglages)}
 </div>
 ${bande("Infos pratiques", "infos-pratiques")}

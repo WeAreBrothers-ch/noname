@@ -20,8 +20,8 @@ const POINTS = HAUTEURS_DES_COLONNES.flatMap((hauteur, colonne) =>
 
 const BOULE = `<span class="son__boule"><svg class="son__icone" viewBox="0 0 14 14" aria-hidden="true" focusable="false">${POINTS}</svg></span>`;
 
-/** Rien sans musique. Les adresses partent de la racine du site : elles restent justes sur les deux vues. */
-export function gabaritSon(musique: AdressesMusique | undefined): string {
+/** Rien sans musique. Les adresses partent de la racine du site (`racine`, outils.ts) : elles restent justes sur les deux vues. */
+export function gabaritSon(musique: AdressesMusique | undefined, racine: string): string {
   if (musique === undefined) return "";
-  return `<button class="son ${TEINTE_DE_DEPART}" type="button" aria-pressed="false" data-son="/${echapper(musique.son)}" data-rythme="/${echapper(musique.rythme)}">${BOULE}<span class="son__mot">Son</span></button>`;
+  return `<button class="son ${TEINTE_DE_DEPART}" type="button" aria-pressed="false" data-son="${echapper(racine + musique.son)}" data-rythme="${echapper(racine + musique.rythme)}">${BOULE}<span class="son__mot">Son</span></button>`;
 }

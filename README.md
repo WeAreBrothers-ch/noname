@@ -188,6 +188,12 @@ arriver sur le vrai site. Pour la maquette seulement (accord d'Eliott du 19.12.2
 dossier dans la copie à envoyer et y retirer la ligne `/exemples/` du `.gitignore`, sinon Vercel
 l'ignore. À retirer dès que le club a donné ses photos.
 
+### Sur GitHub Pages
+
+`.github/workflows/github-pages.yml` publie le site sur `https://wearebrothers-ch.github.io/noname/`
+à chaque poussée sur `main`. À faire une fois : **Settings › Pages › Source : « GitHub Actions »**.
+Le site y vit dans un dossier : `SITE_URL` donne ce dossier à la construction.
+
 ## Contrôles avant livraison
 
 ```bash

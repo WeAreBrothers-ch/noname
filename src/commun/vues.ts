@@ -25,8 +25,15 @@ export function autreVue(vue: Vue): Vue {
   return vue === "accueil" ? "infos" : "accueil";
 }
 
-/** La vue d'une adresse du site, ou undefined si l'adresse n'est pas l'une des deux. */
-export function vueDeLAdresse(chemin: string): Vue | undefined {
+/** L'adresse d'une vue sur le site publié à `racine` : « / » sur le domaine
+    du club, « /noname/ » pour l'exemple publié sur GitHub Pages. */
+export function adresseDeLaVue(vue: Vue, racine = "/"): string {
+  return `${racine}${ADRESSE_DE_LA_VUE[vue].slice(1)}`;
+}
+
+/** La vue d'une adresse du site publié à `racine`, ou undefined si l'adresse n'est pas l'une des deux. */
+export function vueDeLAdresse(adresse: string, racine = "/"): Vue | undefined {
+  const chemin = adresse === racine.slice(0, -1) ? "/" : adresse.startsWith(racine) ? `/${adresse.slice(racine.length)}` : undefined;
   if (chemin === "/" || chemin === "/index.html") return "accueil";
   if (chemin === "/infos" || chemin === "/infos/" || chemin === "/infos/index.html") return "infos";
   return undefined;
