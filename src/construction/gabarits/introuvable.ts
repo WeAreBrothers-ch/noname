@@ -19,7 +19,7 @@ export function gabaritIntrouvable(racine: string): string {
 ${feuillesDeStyle(racine, ["polices", "jetons", "base", "introuvable"])}
 </head>
 <body>
-<main class="introuvable teinte-3">
+<main class="introuvable teinte-5">
   <h1 class="introuvable__titre">Cette page n’existe pas</h1>
   <p class="introuvable__texte">Les horaires, l’adresse et la prochaine nuit du No Name sont sur la page des infos.</p>
   <a class="lien-action" href="${adresseDeLaVue("infos", racine)}">Voir les infos</a>

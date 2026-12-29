@@ -19,7 +19,7 @@
 
 /* Tout le site prend le papier et l'encre de l'accueil (demande d'Anaïs du
    14.12.2026). Derrière, le mur de boules du début, qui réagit à la musique
-   (mur.css, lumieres/), posé sur le papier, en quatre couleurs calmes. */
+   (mur.css, lumieres/), posé sur le papier, en trois couleurs. */
 html,
 body {
   background: var(--papier);

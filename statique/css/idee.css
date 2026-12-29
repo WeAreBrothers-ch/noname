@@ -30,7 +30,12 @@
 .idee__liens {
   display: flex;
   flex-wrap: wrap;
-  column-gap: calc(var(--gouttiere) * 1.5);
+  /* Instagram et Mail collés à la marge de droite de la carte (demande d'Anaïs du 21.12.2026). */
+  justify-content: flex-end;
+  /* Moins serrés (demande d'Anaïs du 21.12.2026) : plus d'écart entre les deux. */
+  column-gap: calc(var(--gouttiere) * 2.5);
+  /* Un peu d'air avant la marge de droite. */
+  padding-right: var(--gouttiere);
   font-size: var(--texte-heure);
   line-height: 1.1;
 }

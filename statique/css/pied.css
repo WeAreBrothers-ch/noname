@@ -40,12 +40,9 @@
   pointer-events: none;
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .pied a:hover {
-    text-decoration: underline;
-    text-decoration-thickness: 0.08em;
-  }
-}
+/* Plus de trait au survol des liens du pied (demande d'Anaïs du 21.12.2026 :
+   « il n'y a pas de sens »). Les lettres qui changent (navigateur/brouillage.ts)
+   restent. */
 
 .pied__haut {
   display: grid;

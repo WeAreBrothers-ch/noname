@@ -61,9 +61,9 @@ describe("construction du site", () => {
   });
 
   it("met le gros bouton NO NAME, qui mène aux infos, depuis l'accueil comme depuis /infos/", () => {
-    assert.match(html, /<a class="nom teinte-3" href="\/infos\/">\s*<span class="nom__mots">No Name<\/span><span class="visuellement-cache">\u202F: <span class="nom__destination">les infos, les horaires et l’adresse<\/span><\/span>/);
+    assert.match(html, /<a class="nom nom--verre teinte-5" href="\/infos\/">\s*<span class="nom__mots">No Name<\/span><span class="visuellement-cache">\u202F: <span class="nom__destination">les infos, les horaires et l’adresse<\/span><\/span>/);
     /* Une seule page qui défile : depuis /infos/ aussi, le bouton mène aux infos. */
-    assert.match(infos, /<a class="nom teinte-3" href="\/infos\/">[^]*?<span class="nom__destination">les infos, les horaires et l’adresse<\/span>/);
+    assert.match(infos, /<a class="nom nom--verre teinte-5" href="\/infos\/">[^]*?<span class="nom__destination">les infos, les horaires et l’adresse<\/span>/);
     assert.ok(html.indexOf('class="nom ') < html.indexOf('class="bande'), "le bouton vient avant les infos");
   });
 

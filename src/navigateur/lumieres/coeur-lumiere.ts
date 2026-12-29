@@ -1,5 +1,5 @@
 /* Ce que le cœur fait à chaque boule, phase par phase (coeur.ts) : le mur
-   sombre en violet, le cœur en rose vif. Chaque boule s'allume au
+   sombre en rose (plus de violet, 21.12.2026), le cœur en rose vif. Chaque boule s'allume au
    plus une fois par battement de cœur (le cœur au premier coup, son bord
    au second), puis une fois dans l'explosion, et ne fait ensuite que
    retomber : jamais plus de trois éclats par seconde (WCAG 2.3.1). */
@@ -10,7 +10,7 @@ import type { BouleMur, Sortie } from "./types.ts";
 
 /** Les teintes du cœur, en rangs dans TEINTES : le mur sombre et le cœur. */
 export const TEINTE_MUR = 0;
-export const TEINTE_COEUR = 1;
+export const TEINTE_COEUR = 0;
 /** Un cœur au repos : 64 battements par minute, soit un peu moins d'une seconde. */
 export const PERIODE_COEUR = 60 / 64;
 /** Le mur autour du cœur, à peine allumé. */

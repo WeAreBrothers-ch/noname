@@ -665,6 +665,22 @@ avaient repris les mêmes parties chacun de leur côté.
   l'Archivo italique, les trois colonnes au contour rose, les boutons « Réserver » et « Site ».
 - **À trancher** : l'ambre est proche de l'orange et du jaune, qu'Eliott avait exclus le 04.12.2026.
 
+### Ajout du 29.12.2026 : le travail d'Anaïs du 21.12.2026 réuni, sauf deux points
+
+**Décision d'Eliott** : tout reprendre du travail d'Anaïs (commit 4959b58), « sauf ces deux » : les
+polices et la pastille.
+
+- **Repris d'Anaïs** : le mur en rose, jaune vif et vert, sans violet ni ambre, qui s'allume en rose ;
+  des boules parfaitement rondes, aux ombres plus douces, sur le mur comme dans l'enseigne « +21 » ;
+  un grain léger sur les cartes noires et les boutons roses ; Instagram et Mail alignés à droite sous
+  « Une idée pour une future soirée ? » ; plus de trait au survol dans le pied ; le numéro de téléphone
+  qui passe sur le noir au survol ; « carte d'identité ou passeport » dans le texte d'« Âge et accès ».
+- **Gardé d'Eliott** : Special Elite partout, la police du site actuel du club ; le bouton Son seul en
+  haut à gauche, le site toujours rose.
+- **Laissé de côté**, et gardé dans l'historique Git : OffBit Dot (titres, bandes, NO NAME),
+  Swissposters Semi Bold (texte), la pastille rose / vert.
+- **Tranché** : le jaune, qu'Eliott avait exclu le 04.12.2026, est accepté.
+
 ## 5. Boîte morphologique (P-04)
 
 | Paramètre | Valeurs permises | Ancre |

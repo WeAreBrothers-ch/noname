@@ -1,7 +1,7 @@
 /* Les couleurs du mur : un entre-deux entre les couleurs de fête d'Eliott
    (04.12.2026 : bleu électrique, rose vif, magenta, turquoise, rouge, vert)
    et les boules irisées pastel d'Anaïs (12.12.2026), à sa demande du
-   14.12.2026 : « calmons un peu les couleurs », trois ou quatre couleurs en
+   14.12.2026 : « calmons un peu les couleurs », trois couleurs en
    tout, une seule par boule à la fois (boules.ts). « classe » est la
    teinte du site (teinte-N, jetons.css) que reprennent les signes posés sur
    les infos et le bouton Son. */
@@ -15,10 +15,15 @@ export interface Teinte {
 }
 
 export const TEINTES: readonly Teinte[] = [
-  /* Le rose et le vert du site (--rose #e85dc8, --vert #3fd47e, jetons.css), avec un violet et un ambre qui s'accordent (demande d'Anaïs du 16.12.2026). Clartés voisines (0,68 à 0,78) : une boule qui change de couleur ne change presque pas de lumière (WCAG 2.3.1, tests/lumieres-eclats.test.ts). */
-  { nom: "violet", teinte: 295, clarte: 0.68, chroma: 0.19, classe: 3 },
+  /* Trois couleurs seulement, le rose, le jaune et le vert : plus de violet
+     (demande d'Anaïs du 21.12.2026). Le rose et le vert sont ceux du site
+     (--rose #e85dc8, --vert #3fd47e, jetons.css). Clartés assez voisines
+     (0,69 à 0,88) : une boule qui change de couleur ne change presque pas de
+     lumière (WCAG 2.3.1, tests/lumieres-eclats.test.ts). Le rose vient en
+     premier : c'est la couleur dans laquelle le mur s'allume. */
   { nom: "rose", teinte: 337.7, clarte: 0.69, chroma: 0.208, classe: 5 },
-  { nom: "ambre", teinte: 65, clarte: 0.78, chroma: 0.16, classe: 6 },
+  /* Un jaune pétant à la place de l'ambre (demande d'Anaïs du 21.12.2026). */
+  { nom: "jaune", teinte: 104, clarte: 0.88, chroma: 0.19, classe: 6 },
   { nom: "vert", teinte: 153.4, clarte: 0.772, chroma: 0.175, classe: 0 },
 ];
 

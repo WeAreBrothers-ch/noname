@@ -6,7 +6,7 @@
    ne jamais laisser de trou ; sa boule du milieu est au milieu de l'écran
    barres dépliées, mesuré par la sonde, sous le bouton NO NAME.
    Le navigateur y dessine ses lumières sur une toile (src/navigateur/
-   lumieres/). Sans elle, le mur est dessiné ici, allumé en violet : les
+   lumieres/). Sans elle, le mur est dessiné ici, allumé en rose : les
    boules sont un motif répété, centré comme celles de la toile, pour
    qu'elles ne bougent pas quand la toile prend le relais. */
 
@@ -32,34 +32,35 @@
   pointer-events: none;
 }
 
-/* Les boules en CSS, posées sur le panneau : le verre allumé, puis deux
-   reflets allongés des projecteurs. */
+/* Les boules en CSS, posées sur le panneau : rondes, comme celles de la
+   toile (lumieres/boules.ts) et de l'enseigne +21 ; le verre allumé et un
+   petit reflet discret, plus de lumière des projecteurs (21.12.2026). */
 .grand-mur::before {
   --boule: clamp(4rem, 100cqw / 13, 8.5rem);
   position: absolute;
   inset: 0;
+  /* Le rayon de la boule : 0,47 de la hauteur de sa case. */
+  --rayon: calc(var(--boule) * 0.94 * 0.47);
   background-image:
-    radial-gradient(ellipse 11% 6.5% at 34% 25%, var(--reflet) 25%, transparent 100%),
-    radial-gradient(ellipse 13% 4.5% at 66% 24%, var(--reflet) 25%, transparent 100%),
-    radial-gradient(ellipse 47% 47% at 50% 50%, var(--verre-coeur), var(--verre-milieu) 55%, var(--verre-bord) 95%, var(--panneau) 99%);
+    radial-gradient(ellipse calc(var(--rayon) * 0.36) calc(var(--rayon) * 0.2) at calc(50% + var(--rayon) * 0.36) calc(50% - var(--rayon) * 0.5), var(--reflet), transparent),
+    radial-gradient(circle var(--rayon) at 50% 50%, var(--verre-coeur), var(--verre-coeur) 55%, var(--verre-milieu) 80%, var(--verre-bord) calc(100% - 1px), var(--panneau));
   background-position: 50% calc(50svh - var(--boule) * 0.47);
   background-size: var(--boule) calc(var(--boule) * 0.94);
   content: "";
-  --reflet: oklch(0.99 0 0 / 0.9);
-  --verre-coeur: oklch(0.42 0.2 295);
-  --verre-milieu: oklch(0.38 0.19 295);
-  --verre-bord: oklch(0.2 0.09 295);
-  /* Le flou léger d'une image vidéo, comme celui de la toile. */
-  filter: blur(0.5px);
+  --reflet: oklch(0.99 0 0 / 0.3);
+  /* Le rose du mur (teintes.ts), plus sombre au flanc et au bord, comme sur la toile. */
+  --verre-coeur: oklch(0.69 0.208 337.7);
+  --verre-milieu: oklch(0.566 0.17 337.7);
+  --verre-bord: oklch(0.386 0.116 337.7);
 }
 
 /* Le navigateur va allumer le mur lui-même (avant.ts) : jusque-là, les
    boules restent éteintes, pour ne pas s'allumer deux fois. */
 .mur-a-allumer .grand-mur::before {
-  --reflet: oklch(0.99 0 0 / 0.45);
-  --verre-coeur: oklch(0.26 0.015 265);
-  --verre-milieu: oklch(0.15 0.01 265);
-  --verre-bord: oklch(0.09 0.006 265);
+  /* Le verre éteint de l'enseigne +21 et de la toile. */
+  --verre-coeur: #23262c;
+  --verre-milieu: #121418;
+  --verre-bord: #0e1013;
 }
 
 .grand-mur--anime::before {

@@ -19,13 +19,7 @@ function carteAge(): string {
   <div class="carte__visuel carte__visuel--enseigne">${gabaritEnseigne("+21")}</div>
   <div class="carte__tete">
     <h3 class="carte__titre">${texteClub("Âge et accès")}</h3>
-    <p class="carte__texte">${texteClub("Tous les événements du No Name sont accessibles uniquement aux personnes de + 21 ans. Des contrôles d’âge sont opérés à l’entrée.")}</p>
-  </div>
-  <div class="carte__bas">
-    <div>
-      <p class="carte__fort">${texteClub("Carte d’identité ou passeport")}</p>
-      <p class="carte__texte">${texteClub("Merci de vous munir d’un document officiel. Les documents imprimés ne sont pas acceptés.")}</p>
-    </div>
+    <p class="carte__texte">${texteClub("Tous les événements du No Name sont accessibles uniquement aux personnes de + 21 ans. Des contrôles d’âge sont opérés à l’entrée. Merci de vous munir d’un document officiel (carte d’identité ou passeport). Les documents imprimés ne sont pas acceptés.")}</p>
   </div>
 </section>`;
 }
